@@ -101,9 +101,32 @@ own idea, as long as it is not already included in MIMOSA.
     and which existing variables will depend on your new variable?
 3. Using a small literature review, define a simple relationship for your new variable.
     Make an overview of which data you need, where to get it, and how to include it in MIMOSA.
-4. Implement your new component in MIMOSA, following the steps in the guided exercise.
+4. Implement your new component in MIMOSA, following the steps in the guided exercise. You should at least add one or several variables and define their relationship to existing variables. 
+
+    <div class="grid cards" markdown>
+
+    -   Easier:
+
+        ---
+
+        ![](../../assets/fig/stsi/existing_vs_new_simple.svg)
+
+        Including a new variable that has no effect on other variables is easier to implement, but serves as an output-only variable.
+
+    -   More interesting, but harder:
+
+        ---
+
+        ![](../../assets/fig/stsi/existing_vs_new_interesting.svg)
+
+        If the new variable also has an effect on existing variables, the feedbacks in MIMOSA are also affected. This is more interesting, but can also be more difficult to implement.
+
+    </div>
+
 5. Report your findings in a short report, including your causal loop diagram, the literature
     review, and the results of your new component. 
+
+
 
 ## Guided practice exercise: adding a new impact sector
 
