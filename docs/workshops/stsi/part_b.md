@@ -28,12 +28,7 @@ own idea, as long as it is not already included in MIMOSA.
       changes in diet.
     - **Reduce demand?** Represent lower energy or material demand and its effect
       on emissions and mitigation costs.
-    - **More recycled steel?** Estimate how using more scrap to make the same
-      amount of steel changes baseline CO₂ emissions.
-    - **Enough materials for clean power?** Add a cost penalty when the material
-      needed for new wind or solar capacity exceeds an assumed supply.
-    - **How much mitigation at home?** Require regions to make a minimum share
-      of their credited emissions cuts domestically and compare how much they trade.
+    - **Other improvement in mitigation**
 
     **How it works now:** [Mitigation costs and learning](../../components/mitigation.md),
     [effort-sharing](../../components/effortsharing.md),
@@ -44,12 +39,12 @@ own idea, as long as it is not already included in MIMOSA.
 
     ---
 
-    - **A new impact sector?** Add a simple damage relationship for a sector such
-      as infrastructure or ecosystem services, or explore biodiversity loss.
+    - **New impact sector**: Add a damage sector like agriculture, morbidity/health, or 
+      ecosystem services, or explore biodiversity loss.
+    - **Extreme events**: model the occurence of extreme events like heatwaves,
+      droughts, or cyclones, and how they produce damages.
     - **Who is affected?** Explore how the same warming causes different damages
       within regions, or how impacts are distributed across different groups.
-    - **Thresholds and protection?** Explore damages that rise sharply beyond a
-      warming threshold, or add/change assumptions on adaptation measures.
     - **Where does water become scarce?** Compare regional water withdrawals
       with available freshwater under different warming pathways.
     - **Who gets loss and damage funding?** Compare how a fixed fund is split
@@ -66,7 +61,7 @@ own idea, as long as it is not already included in MIMOSA.
       reponse of temperature to cumulative emissions. Explore different alternative
       approaches, for example by adding methane emissions besides CO2.
     - **Climate tipping points?** Add a simplified feedback that starts above a
-      temperature threshold, such as extra emissions or faster ice loss.
+      temperature threshold, such as extra emissions, faster ice loss, or slowing down of AMOC.
     - **Can coastal wetlands move inland?** Estimate how much wetland remains
       as seas rise under different assumptions about available land.
 
@@ -92,6 +87,15 @@ own idea, as long as it is not already included in MIMOSA.
     and [welfare](../../components/welfare.md).
 
 </div>
+
+!!! note "What makes a good extension?"
+
+    The extension you create should be relevant for the model: it should have a strong relation
+    to climate change or climate policy. It should change depending on the variables in the model,
+    or it should change existing variables themselves. 
+
+    An extension like 
+
 
 ### Steps for this assignment
 
