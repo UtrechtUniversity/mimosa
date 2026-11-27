@@ -156,6 +156,37 @@ def test_reference_example_sets_all_required_options(catalogue):
     assert '```python hl_lines="2 3"' in rendered
 
 
+def test_export_card_links_to_inputs_and_opens_from_nested_page(catalogue):
+    output = replace(
+        catalogue[0], name="global_damage_costs", dimensions=("t",),
+        export_calculation="Sum `damage_costs` weighted by `regional_weight`.",
+    )
+    variables = (catalogue[0], output)
+    card = render_variable_reference(variables)
+    assert 'id="variable-coacch--global_damage_costs" class="variable_anchor" data-export-derived' in card
+    assert "Calculated when results are exported." in card
+    assert '<a href="#var__coacch::damage_costs"><code>damage_costs</code></a>' in card
+    assert "<code>regional_weight</code>" in card
+    assert "#var__coacch::regional_weight" not in card
+    for marker in ["var::global_damage_costs", "varref::coacch::global_damage_costs"]:
+        assert 'href="../../../variables/#variable-coacch--global_damage_costs"' in render(marker, variables)
+
+
+def test_same_name_can_be_derived_or_declared_in_different_contexts(catalogue):
+    declared = replace(catalogue[0], dimensions=("t",))
+    derived = replace(declared, context="accreu_sectoral", export_calculation="Sum the regional costs.")
+    variables = (declared, derived)
+    params = {
+        ctx: check_params(variable_docs.DOCUMENTATION_CONFIGS[ctx])
+        for ctx in (declared.context, derived.context)
+    }
+    reference = render_variable_reference(variables, params)
+    assert reference.count("Available when:") == 2
+    assert reference.count("Calculated when results are exported.") == 1
+    assert 'href="#var__coacch::damage_costs"' in render("varref::coacch::damage_costs", variables)
+    assert "#variable-accreu_sectoral--damage_costs" in render("varref::accreu_sectoral::damage_costs", variables)
+
+
 def test_reference_placeholder_expands_only_outside_code_examples(catalogue):
     markdown = (
         "# Reference\n\n{variables::reference}\n\n"

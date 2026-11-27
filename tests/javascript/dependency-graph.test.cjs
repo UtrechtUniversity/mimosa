@@ -21,6 +21,7 @@ function element(children = {}) {
             contains: name => classes.has(name),
         },
         querySelector: selector => children[selector],
+        querySelectorAll: () => [],
         closest: () => null,
         setAttribute(name, value) { this.attributes[name] = value; },
         removeAttribute(name) { delete this.attributes[name]; },
@@ -296,7 +297,9 @@ test("context changes replace the graph, preserve its settings, and offer valid 
         };
     };
     const download = {};
-    const controller = await context.createDependencyGraphController(graphPanel(), {}, null, download);
+    const derivedId = "variable-accreu_sectoral--global_damage_costs";
+    const reference = { getElementById: id => id === derivedId ? { id, dataset: { exportDerived: "" } } : null };
+    const controller = await context.createDependencyGraphController(graphPanel(), reference, null, download);
     await controller.open("accreu_sectoral", "sectoral");
     await controller.open("accreu_sectoral", "shared");
     assert.deepEqual(initialized, ["accreu_sectoral"]);
@@ -316,6 +319,11 @@ test("context changes replace the graph, preserve its settings, and offer valid 
     await new Promise(setImmediate);
     assert.deepEqual(initialized, ["accreu_sectoral", "coacch", "accreu_sectoral"]);
     assert.equal(focused.at(-1), "sectoral");
+    const redirects = [];
+    context.location.hash = "#var__accreu_sectoral::global_damage_costs";
+    context.location.replace = url => redirects.push(url);
+    await controller.open("accreu_sectoral", "global_damage_costs");
+    assert.deepEqual(redirects, [`https://example.org/variables/#${derivedId}`]);
     await controller.open("unknown", "shared");
     assert.match(panels.at(-1).querySelector(".dependency-graph-viewport").textContent, /no documented graph/);
 });
@@ -472,6 +480,14 @@ function documentationTooltips({ waitForReference, localReference = false, local
         },
     };
 }
+
+test("native export-card links show their context-specific card on hover", async () => {
+    const page = documentationTooltips();
+    page.event("pointerover", page.link("#variable-accreu_sectoral--global_damage_costs"));
+    await page.tick(250);
+    assert.deepEqual(page.requestedEntries, ["variable-accreu_sectoral--global_damage_costs"]);
+    assert.equal(page.tooltip.hidden, false);
+});
 
 test("late equation links inherit context, respect overrides, and share cached reference HTML", async () => {
     const page = documentationTooltips();

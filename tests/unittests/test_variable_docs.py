@@ -321,6 +321,10 @@ def test_catalogue_and_graphs_preserve_contexts_and_construct_each_model_once(
     assert variable_docs.get_documentation_context() is contexts["coacch"]
     assert len(constructions) == len(contexts)
     assert {variable.context for variable in catalogue} == set(contexts)
+    assert any(
+        var.name == "global_market_and_non_market_damage_costs" and var.export_calculation
+        for var in catalogue
+    )
     assert sum(variable.name == "NPV" for variable in catalogue) == len(contexts)
     assert (
         contexts["objective_globalcosts"].params["model structure"]["objective module"]

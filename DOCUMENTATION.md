@@ -124,8 +124,10 @@ and component-docstring edits can use the normal live rebuilds.
 
 Models are constructed with `prerun=False`; no simulations or solves
 are performed. Avoided-damage variables are declared separately and marked as
-requiring a baseline, without attaching or evaluating their equations. Parameters
-and series created only during export are excluded from the catalogue.
+requiring a baseline, without attaching or evaluating their equations. The catalogue
+adds the series described by `mimosa/export/derived_outputs.py`,
+which also supplies the CSV writer. Documentation reads the descriptions without
+evaluating the numeric series. Parameters retain their own reference.
 
 ## Variable reference resolution
 
@@ -166,7 +168,7 @@ Use `var::damage_costs` for a linked name, description, units and dimensions, or
 `var::coacch::damage_costs` overrides the page default. These markers also work in
 component docstrings rendered on that page. Markers in inline code, code blocks,
 existing links, HTML attributes, comments, scripts and styles remain literal.
-Both forms generate graph links such as `#var__damage_costs`. An explicit context is preserved in the link, for example
+For model variables, both forms generate graph links such as `#var__damage_costs`. An explicit context is preserved in the link, for example
 `#var__coacch::damage_costs`. Otherwise, the graph uses the page context,
 defaulting to `coacch` when none is supplied.
 
@@ -184,6 +186,9 @@ The reference shows availability only for variable names absent from at least on
 documented configuration. It shows public configuration requirements as assignments
 to `params`, rather than internal context names. Variables present everywhere omit
 availability details, even when their descriptions differ between configurations.
+Export-derived cards show the calculation and link to documented inputs. When
+the calculation differs by configuration, each card identifies where it applies.
+Both marker forms link directly to these cards and support hover previews.
 All anchors are retained.
 
 `variable_availability.py` finds the shortest combination of module choices and

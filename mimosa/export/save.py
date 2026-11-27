@@ -11,12 +11,12 @@ import pandas as pd
 
 import mimosa
 from mimosa.common import (
-    Var,
     get_all_variables,
     get_all_time_dependent_params,
-    quant,
     value,
 )
+
+from .derived_outputs import add_indirect_cost_rows, global_aggregations
 
 
 def save_output_pyomo(
@@ -185,159 +185,10 @@ def add_derived_global_rows(rows, m, all_variables):
     attributes of the model. Global variables that already exist in the model are
     exported normally and are not replaced by this calculation.
     """
-    variables_by_name = {useful_var.name: useful_var for useful_var in all_variables}
-    existing_names = set(variables_by_name)
-
+    variables_by_name = {var.name: var for var in all_variables}
     add_indirect_cost_rows(rows, m, variables_by_name)
-
-    people_dimensionality = quant.unit("people", pyomo=False).dimensionality
-
-    for useful_var in all_variables:
-        source_var = getattr(useful_var.var, "_var", useful_var.var)
-        global_name = f"global_{useful_var.name}"
-
-        if (
-            getattr(source_var, "ctype", None) is not Var
-            or useful_var.indices != ["t", "regions"]
-            or global_name in existing_names
-        ):
-            continue
-
-        unit_str = str(useful_var.unit) if useful_var.unit is not None else ""
-        unit_dimensionality = (
-            quant.unit(unit_str, pyomo=False).dimensionality if unit_str else None
-        )
-
-        if unit_dimensionality == people_dimensionality:
-            global_values = [
-                sum(value(useful_var.var[t, r]) for r in m.regions) for t in m.t
-            ]
-        elif unit_str == "fraction_of_GDP" and "costs" in useful_var.name:
-            absolute_costs = variables_by_name.get(f"{useful_var.name}_abs")
-            global_values = []
-            for t in m.t:
-                if absolute_costs is not None:
-                    numerator = sum(value(absolute_costs.var[t, r]) for r in m.regions)
-                else:
-                    numerator = sum(
-                        value(useful_var.var[t, r]) * value(m.GDP_gross[t, r])
-                        for r in m.regions
-                    )
-                global_values.append(numerator / value(m.global_GDP_gross[t]))
-        elif unit_str == "fraction_of_gross_damages":
-            adapt_level_suffix = "_adaptation_level"
-            if not useful_var.name.endswith(adapt_level_suffix):
-                continue
-
-            sector_name = useful_var.name[: -len(adapt_level_suffix)]
-            gross_damages = variables_by_name.get(f"{sector_name}_damage_costs_gross")
-            if gross_damages is None:
-                continue
-
-            global_values = []
-            for t in m.t:
-                gross_damages_abs = {
-                    r: value(gross_damages.var[t, r]) * value(m.GDP_gross[t, r])
-                    for r in m.regions
-                }
-                denominator = sum(gross_damages_abs.values())
-                numerator = sum(
-                    value(useful_var.var[t, r]) * gross_damages_abs[r]
-                    for r in m.regions
-                )
-                global_values.append(
-                    np.nan if np.isclose(denominator, 0.0) else numerator / denominator
-                )
-        else:
-            continue
-
-        rows.append([global_name, "Global", useful_var.unit, *global_values])
-
-
-def add_indirect_cost_rows(rows, m, variables_by_name):
-    """Attribute indirect costs to direct cost categories in exported rows."""
-    required_names = (
-        "indirect_costs",
-        "damage_costs_abs",
-        "mitigation_costs_abs",
-        "baseline_GDP",
-    )
-    if any(name not in variables_by_name for name in required_names):
-        return
-
-    indirect_costs = variables_by_name["indirect_costs"]
-    cost_variables = {
-        "damage": variables_by_name["damage_costs_abs"].var,
-        "mitigation": variables_by_name["mitigation_costs_abs"].var,
-        "adaptation": (
-            variables_by_name["adaptation_costs_abs"].var
-            if "adaptation_costs_abs" in variables_by_name
-            else None
-        ),
-    }
-    baseline_gdp = variables_by_name["baseline_GDP"].var
-    time_steps = list(m.t)
-    ignore_damages = bool(value(getattr(m, "ignore_damages", False)))
-
-    regional_values = {cost_type: {} for cost_type in cost_variables}
-    for region in m.regions:
-        cumulative_costs = {cost_type: 0.0 for cost_type in cost_variables}
-        values = {cost_type: [] for cost_type in cost_variables}
-
-        for position, t in enumerate(time_steps):
-            cumulative_total_costs = sum(cumulative_costs.values())
-            for cost_type in cost_variables:
-                if np.isclose(cumulative_total_costs, 0.0):
-                    attributed_costs = 0.0
-                else:
-                    cost_share = cumulative_costs[cost_type] / cumulative_total_costs
-                    attributed_costs = value(indirect_costs.var[t, region]) * cost_share
-                values[cost_type].append(attributed_costs)
-
-            if position + 1 < len(time_steps):
-                next_t = time_steps[position + 1]
-                interval_length = value(m.period_length[next_t])
-                for cost_type, cost_var in cost_variables.items():
-                    excluded_by_configuration = ignore_damages and cost_type in (
-                        "damage",
-                        "adaptation",
-                    )
-                    direct_costs = (
-                        0.0
-                        if cost_var is None or excluded_by_configuration
-                        else value(cost_var[t, region])
-                    )
-                    cumulative_costs[cost_type] += interval_length * direct_costs
-
-        for cost_type in cost_variables:
-            regional_values[cost_type][region] = values[cost_type]
-            rows.append(
-                [
-                    f"indirect_{cost_type}_costs",
-                    region,
-                    indirect_costs.unit,
-                    *values[cost_type],
-                ]
-            )
-
-    for cost_type in cost_variables:
-        global_values = []
-        for position, t in enumerate(time_steps):
-            numerator = sum(
-                regional_values[cost_type][region][position]
-                * value(baseline_gdp[t, region])
-                for region in m.regions
-            )
-            global_values.append(numerator / value(m.global_baseline_GDP[t]))
-
-        rows.append(
-            [
-                f"global_indirect_{cost_type}_costs",
-                "Global",
-                indirect_costs.unit,
-                *global_values,
-            ]
-        )
+    for output, values in global_aggregations(m, variables_by_name):
+        rows.append([output.name, "Global", output.unit, *values])
 
 
 def rows_to_dataframe(rows, m):

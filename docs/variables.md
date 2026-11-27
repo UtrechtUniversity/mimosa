@@ -4,7 +4,7 @@ icon: octicons/gear-24
 
 # Variable reference
 
-Each entry lists a model variable's description, units, dimensions and availability.
+Look up a model variable or an output from a results file by name. Each entry gives its description, units, dimensions and availability. For outputs calculated during export, the card also explains the calculation.
 
 ## Dependency graph
 

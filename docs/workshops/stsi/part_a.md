@@ -47,7 +47,7 @@ In the dashboard, a lot of information is already shown in the various tabs. You
     Investigate the following policy-relevant questions:
 
     * **Q1a:** What is the cost-optimal temperature in 2100? And how high does temperature rise in 2100 without any policy?
-    * **Q1b:** How big are the *global* (market and non-market) damages from climate change in 2050 and 2100 in the no-policy run, and in the CBA run? *Hint: look at varref::accreu_sectoral::market_and_non_market_damage_costs.* **TODO: Make global** What does *market* and *non-market* mean in this context?
+    * **Q1b:** How big are the *global* (market and non-market) damages from climate change in 2050 and 2100 in the no-policy run, and in the CBA run? *Hint: look at varref::accreu_sectoral::global_market_and_non_market_damage_costs.* What does *market* and *non-market* mean in this context?
     * **Q1c:** Using the results from Q1b, calculate how much damages are avoided in the CBA run compared to the no-policy run.
     * **Q1d:** How big are the *global* mitigation costs (varref::accreu_sectoral::global_mitigation_costs) in 2050 and 2100 in the CBA run? And how does this compare to the avoided damages? Calculate the benefit-cost ratio (BCR) for 2050 and 2100. What does this say about the distribution of costs and benefits over time?
 

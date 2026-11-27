@@ -10,10 +10,11 @@ from functools import lru_cache
 from typing import Optional, Tuple
 
 from mimosa import MIMOSA
-from mimosa.common import ConcreteModel, Var
+from mimosa.common import ConcreteModel, UsefulVar, Var, get_all_time_dependent_params
 from mimosa.common.config.parseconfig import check_params
 from mimosa.common.pyomo_utils import get_indices, get_unit
 from mimosa.components.after_initialisation import avoided_damages
+from mimosa.export.derived_outputs import global_aggregations, indirect_cost_outputs
 
 
 def _damage_config(module, **options):
@@ -75,7 +76,7 @@ DOCUMENTATION_CONFIGS = {
 
 @dataclass(frozen=True)
 class VariableMetadata:
-    """Declaration metadata, with no model references or variable values."""
+    """Reference card metadata, with no model references or variable values."""
 
     name: str
     description: Optional[str]
@@ -84,6 +85,7 @@ class VariableMetadata:
     context: str
     has_declared_units: bool
     requires_baseline: bool = False
+    export_calculation: str = ""
 
 
 def collect_variables(
@@ -153,14 +155,40 @@ def get_documentation_context(context: str = "default") -> DocumentationContext:
     )
 
 
+def collect_export_variables(model, context):
+    """Describe the exporter's additional rows without consuming their values."""
+    variables = {
+        var.name: UsefulVar(model, var)
+        for var in model.component_objects(Var)
+        if not var.name.startswith("_") and "t" in get_indices(var)
+    }
+    variables.update((p.name, p) for p in get_all_time_dependent_params(model))
+    outputs = [output for output, _ in global_aggregations(model, variables)]
+    for regional, worldwide in indirect_cost_outputs(variables).values():
+        outputs.extend((regional, worldwide))
+    return tuple(
+        VariableMetadata(
+            name=output.name,
+            description=output.description,
+            unit=str(output.unit),
+            dimensions=output.dimensions,
+            context=context,
+            has_declared_units=output.unit is not None,
+            export_calculation=output.calculation,
+        )
+        for output in outputs
+    )
+
+
 @lru_cache(maxsize=1)
 def get_variable_catalogue() -> Tuple[VariableMetadata, ...]:
-    """Collect the configured contexts, preserving entries with the same name."""
-    return tuple(
-        variable
-        for context in DOCUMENTATION_CONFIGS
-        for variable in get_documentation_context(context).variables
-    )
+    """Collect model variables and export-derived series in each configuration."""
+    catalogue = []
+    for name in DOCUMENTATION_CONFIGS:
+        context = get_documentation_context(name)
+        catalogue.extend(context.variables)
+        catalogue.extend(collect_export_variables(context.model, name))
+    return tuple(catalogue)
 
 
 def clear_documentation_cache():
