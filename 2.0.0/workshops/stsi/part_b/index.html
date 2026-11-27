@@ -2163,28 +2163,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#5-make-the-benefit-coefficient-configurable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Make the benefit coefficient configurable
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#6-try-a-stronger-benefit-assumption" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Try a stronger benefit assumption
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2390,28 +2368,6 @@
   
 </li>
         
-          <li class="md-nav__item">
-  <a href="#5-make-the-benefit-coefficient-configurable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Make the benefit coefficient configurable
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#6-try-a-stronger-benefit-assumption" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Try a stronger benefit assumption
-      
-    </span>
-  </a>
-  
-</li>
-        
       </ul>
     </nav>
   
@@ -2459,12 +2415,7 @@ own idea, as long as it is not already included in MIMOSA.</p>
   changes in diet.</li>
 <li><strong>Reduce demand?</strong> Represent lower energy or material demand and its effect
   on emissions and mitigation costs.</li>
-<li><strong>More recycled steel?</strong> Estimate how using more scrap to make the same
-  amount of steel changes baseline CO₂ emissions.</li>
-<li><strong>Enough materials for clean power?</strong> Add a cost penalty when the material
-  needed for new wind or solar capacity exceeds an assumed supply.</li>
-<li><strong>How much mitigation at home?</strong> Require regions to make a minimum share
-  of their credited emissions cuts domestically and compare how much they trade.</li>
+<li><strong>Other improvement in mitigation</strong></li>
 </ul>
 <p><strong>How it works now:</strong> <a href="../../../components/mitigation/">Mitigation costs and learning</a>,
 <a href="../../../components/effortsharing/">effort-sharing</a>,
@@ -2475,12 +2426,12 @@ own idea, as long as it is not already included in MIMOSA.</p>
 <h4 id="impacts-and-adaptation"><span class="twemoji"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.67 19c-1.95 0-2.09 1-3.33 1-1.19 0-1.42-1-3.34-1-1.94 0-2.09 1-3.33 1s-1.38-1-3.33-1-2.1 1-3.34 1v2c1.95 0 2.11-1 3.34-1 1.24 0 1.38 1 3.33 1s2.1-1 3.33-1 1.41 1 3.34 1 2.1-1 3.33-1c1.22 0 1.4 1 3.33 1v-2c-1.24 0-1.38-1-3.33-1m-9.99-1.5c1.95 0 2.09-1 3.32-1 1.2 0 1.43 1 3.34 1 1.95 0 2.09-1 3.33-1 1.19 0 1.4 1 3.33 1v-2c-.65 0-1-.28-1.5-.55l-2-7.53 2.07.85.74-1.86L9.78 2 2 11.61l1.57 1.23 1.39-1.78.93 3.48c-.18-.04-.35-.04-.56-.04-1.95 0-2.09 1-3.33 1v2c1.9 0 2.17-1 3.35-1 1.19 0 1.42 1 3.33 1m5.36-7.32 1.42 5.32c-1.34.08-1.46-1-3.46-1-.37 0-.66.04-.92.1l-.91-3.39z"></path></svg></span> Impacts and adaptation</h4>
 <hr>
 <ul>
-<li><strong>A new impact sector?</strong> Add a simple damage relationship for a sector such
-  as infrastructure or ecosystem services, or explore biodiversity loss.</li>
+<li><strong>New impact sector</strong>: Add a damage sector like agriculture, morbidity/health, or 
+  ecosystem services, or explore biodiversity loss.</li>
+<li><strong>Extreme events</strong>: model the occurence of extreme events like heatwaves,
+  droughts, or cyclones, and how they produce damages.</li>
 <li><strong>Who is affected?</strong> Explore how the same warming causes different damages
   within regions, or how impacts are distributed across different groups.</li>
-<li><strong>Thresholds and protection?</strong> Explore damages that rise sharply beyond a
-  warming threshold, or add/change assumptions on adaptation measures.</li>
 <li><strong>Where does water become scarce?</strong> Compare regional water withdrawals
   with available freshwater under different warming pathways.</li>
 <li><strong>Who gets loss and damage funding?</strong> Compare how a fixed fund is split
@@ -2497,7 +2448,7 @@ and <a href="../../../components/welfare/">welfare and inequality</a>.</p>
   reponse of temperature to cumulative emissions. Explore different alternative
   approaches, for example by adding methane emissions besides CO2.</li>
 <li><strong>Climate tipping points?</strong> Add a simplified feedback that starts above a
-  temperature threshold, such as extra emissions or faster ice loss.</li>
+  temperature threshold, such as extra emissions, faster ice loss, or slowing down of AMOC.</li>
 <li><strong>Can coastal wetlands move inland?</strong> Estimate how much wetland remains
   as seas rise under different assumptions about available land.</li>
 </ul>
@@ -2523,6 +2474,13 @@ and <a href="../../../components/sealevelrise/">sea-level-rise contributions</a>
 and <a href="../../../components/welfare/">welfare</a>.</p>
 </li>
 </ul>
+</div>
+<div class="admonition note">
+<p class="admonition-title">What makes a good extension?</p>
+<p>The extension you create should be relevant for the model: it should have a strong relation
+to climate change or climate policy. It should change depending on the variables in the model,
+or it should change existing variables themselves. </p>
+<p>An extension like </p>
 </div>
 <h3 id="steps-for-this-assignment">Steps for this assignment</h3>
 <ol>
@@ -2735,111 +2693,7 @@ the new file into the dashboard. Check the ice-cream benefit value and compare
 when the ice-cream benefit is included. Each run replaces the previous
 <code>output/guided_exercise.csv</code> file.</p>
 <p>For this exercise, we treat the fictional ice-cream sector as an additional impact
-that is not already included in the ACCREU damage functions.</p>
-<h3 id="5-make-the-benefit-coefficient-configurable">5. Make the benefit coefficient configurable</h3>
-<p>The value <code>0.002</code> is currently written directly in the equation. We will turn it
-into a parameter so you can choose a different value from your run script.</p>
-<p>Open <code>mimosa/inputdata/config/config_default.yaml</code>. Find <code>economics:</code>, then the
-existing <code>damages:</code> section beneath it. Add <code>icecream_benefit_coefficient</code> at the
-same indentation level as <code>scale factor</code>:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="nt">economics</span><span class="p">:</span>
-</span><span id="__span-6-2"><a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="w">  </span><span class="nt">damages</span><span class="p">:</span>
-</span><span id="__span-6-3"><a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="w">    </span><span class="nt">icecream_benefit_coefficient</span><span class="p">:</span>
-</span><span id="__span-6-4"><a href="#__codelineno-6-4" id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">      </span><span class="nt">descr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Fictional ice-cream sales benefit fraction per degree of additional warming</span>
-</span><span id="__span-6-5"><a href="#__codelineno-6-5" id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="w">      </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">float</span>
-</span><span id="__span-6-6"><a href="#__codelineno-6-6" id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="w">      </span><span class="nt">min</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
-</span><span id="__span-6-7"><a href="#__codelineno-6-7" id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="w">      </span><span class="nt">default</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.002</span>
-</span></code></pre></div>
-<p>Keep the existing <code>economics:</code> and <code>damages:</code> headings and all their other entries.
-Only add the new parameter entry.</p>
-<p><code>type: float</code> means the value is a decimal number, and <code>min: 0</code> prevents a negative
-coefficient. We interpret the number as the benefit fraction per additional degree
-of warming. The default remains <code>0.002</code>.</p>
-<p>See <a href="../../../extending/parameters/#config-params">Adding parameters from configuration</a> for more
-detail on defining a new configuration entry.</p>
-<p>In <code>new_component.py</code>, add this declaration <strong>above <code>constraints = [...]</code></strong>, alongside
-your variable declaration:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>    <span class="n">m</span><span class="o">.</span><span class="n">icecream_benefit_coefficient</span> <span class="o">=</span> <span class="n">Param</span><span class="p">(</span>
-</span><span id="__span-7-2"><a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a>        <span class="n">initialize</span><span class="o">=</span><span class="n">inputs</span><span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">"economics.damages.icecream_benefit_coefficient"</span><span class="p">),</span>
-</span><span id="__span-7-3"><a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a>        <span class="n">doc</span><span class="o">=</span><span class="s2">"Fictional ice-cream sales benefit fraction per degree of warming above the model's initial temperature."</span><span class="p">,</span>
-</span><span id="__span-7-4"><a href="#__codelineno-7-4" id="__codelineno-7-4" name="__codelineno-7-4"></a>    <span class="p">)</span>
-</span></code></pre></div>
-<p><code>inputs.config(...)</code> reads the value from the configuration. Its name on the model
-is <code>m.icecream_benefit_coefficient</code>, and it has the same value for every timestep
-and region.</p>
-<p>Finally, replace the <code>constraints = [...]</code> block in <code>new_component.py</code> with:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a>    <span class="n">constraints</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__span-8-2"><a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a>        <span class="n">RegionalEquation</span><span class="p">(</span>
-</span><span id="__span-8-3"><a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a>            <span class="n">m</span><span class="o">.</span><span class="n">icecream_sales_benefit</span><span class="p">,</span>
-</span><span id="__span-8-4"><a href="#__codelineno-8-4" id="__codelineno-8-4" name="__codelineno-8-4"></a>            <span class="k">lambda</span> <span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">icecream_benefit_coefficient</span> <span class="o">*</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">temperature</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">m</span><span class="o">.</span><span class="n">T0</span><span class="p">),</span>
-</span><span id="__span-8-5"><a href="#__codelineno-8-5" id="__codelineno-8-5" name="__codelineno-8-5"></a>        <span class="p">),</span>
-</span><span id="__span-8-6"><a href="#__codelineno-8-6" id="__codelineno-8-6" name="__codelineno-8-6"></a>    <span class="p">]</span>
-</span></code></pre></div>
-<p>Save both files and run the script again. The results should match your previous
-run when you open the new CSV in Excel or the dashboard: you have changed where
-the coefficient comes from, while keeping its value at <code>0.002</code> per degree.</p>
-<h3 id="6-try-a-stronger-benefit-assumption">6. Try a stronger benefit assumption</h3>
-<p>Replace the contents of <code>run_extension.py</code> with the complete script below. The
-highlighted lines change the coefficient and save this run with a different filename:</p>
-<div class="language-python highlight"><span class="filename">run_extension.py</span><pre><span></span><code><span id="__span-9-1"><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mimosa</span><span class="w"> </span><span class="kn">import</span> <span class="n">MIMOSA</span><span class="p">,</span> <span class="n">load_params</span>
-</span><span id="__span-9-2"><a href="#__codelineno-9-2" id="__codelineno-9-2" name="__codelineno-9-2"></a>
-</span><span id="__span-9-3"><a href="#__codelineno-9-3" id="__codelineno-9-3" name="__codelineno-9-3"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-9-4"><a href="#__codelineno-9-4" id="__codelineno-9-4" name="__codelineno-9-4"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s2">"economics"</span><span class="p">][</span><span class="s2">"damages"</span><span class="p">][</span><span class="s2">"icecream_benefit_coefficient"</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.004</span>
-</span></span><span id="__span-9-5"><a href="#__codelineno-9-5" id="__codelineno-9-5" name="__codelineno-9-5"></a>
-</span><span id="__span-9-6"><a href="#__codelineno-9-6" id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
-</span><span id="__span-9-7"><a href="#__codelineno-9-7" id="__codelineno-9-7" name="__codelineno-9-7"></a><span class="n">simulation</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">run_simulation</span><span class="p">()</span>
-</span><span id="__span-9-8"><a href="#__codelineno-9-8" id="__codelineno-9-8" name="__codelineno-9-8"></a>
-</span><span id="__span-9-9"><a href="#__codelineno-9-9" id="__codelineno-9-9" name="__codelineno-9-9"></a><span class="hll"><span class="n">model</span><span class="o">.</span><span class="n">save_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="s2">"guided_exercise_stronger_benefits"</span><span class="p">)</span>
-</span></span></code></pre></div>
-<p>This doubles the benefit fraction assigned to a given amount of additional warming:
-from <code>0.2%</code> to <code>0.4%</code> of GDP per degree. Save and rerun the script. The new results
-are saved to <code>output/guided_exercise_stronger_benefits.csv</code>, keeping the original
-<code>output/guided_exercise.csv</code> available for comparison.</p>
-<p>Open both files in Excel, or drag and drop both into the
-<a href="https://dashboard-mimosa.onrender.com/">MIMOSA Dashboard</a>. Compare
-<code>icecream_sales_benefit</code> and <code>GDP_net</code> for the same region and year. You can now
-change this assumption without editing the component or its configuration defaults.</p>
-<p>As a second check, set the coefficient to <code>0</code> in the parameter line and rerun. In
-the new CSV, <code>icecream_sales_benefit</code> should be zero in every year.</p>
-<p>For more ways to supply parameter values, including regional data, see
-<a href="../../../extending/parameters/">Adding parameters and data</a>.</p>
-<details class="info">
-<summary>Check your completed component</summary>
-<p>Your completed <code>mimosa/components/new_component.py</code> should look like this:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mimosa.common</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-</span><span id="__span-10-2"><a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a>    <span class="n">ConcreteModel</span><span class="p">,</span>
-</span><span id="__span-10-3"><a href="#__codelineno-10-3" id="__codelineno-10-3" name="__codelineno-10-3"></a>    <span class="n">RegionalEquation</span><span class="p">,</span>
-</span><span id="__span-10-4"><a href="#__codelineno-10-4" id="__codelineno-10-4" name="__codelineno-10-4"></a>    <span class="n">GlobalEquation</span><span class="p">,</span>
-</span><span id="__span-10-5"><a href="#__codelineno-10-5" id="__codelineno-10-5" name="__codelineno-10-5"></a>    <span class="n">Var</span><span class="p">,</span>
-</span><span id="__span-10-6"><a href="#__codelineno-10-6" id="__codelineno-10-6" name="__codelineno-10-6"></a>    <span class="n">Param</span><span class="p">,</span>
-</span><span id="__span-10-7"><a href="#__codelineno-10-7" id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="p">)</span>
-</span><span id="__span-10-8"><a href="#__codelineno-10-8" id="__codelineno-10-8" name="__codelineno-10-8"></a>
-</span><span id="__span-10-9"><a href="#__codelineno-10-9" id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mimosa.core.model_inputs</span><span class="w"> </span><span class="kn">import</span> <span class="n">ModelInputs</span>
-</span><span id="__span-10-10"><a href="#__codelineno-10-10" id="__codelineno-10-10" name="__codelineno-10-10"></a>
-</span><span id="__span-10-11"><a href="#__codelineno-10-11" id="__codelineno-10-11" name="__codelineno-10-11"></a>
-</span><span id="__span-10-12"><a href="#__codelineno-10-12" id="__codelineno-10-12" name="__codelineno-10-12"></a><span class="k">def</span><span class="w"> </span><span class="nf">get_constraints</span><span class="p">(</span><span class="n">m</span><span class="p">:</span> <span class="n">ConcreteModel</span><span class="p">,</span> <span class="n">inputs</span><span class="p">:</span> <span class="n">ModelInputs</span><span class="p">):</span>
-</span><span id="__span-10-13"><a href="#__codelineno-10-13" id="__codelineno-10-13" name="__codelineno-10-13"></a><span class="w">    </span><span class="sd">"""Fictional ice-cream sales benefits for the guided exercise."""</span>
-</span><span id="__span-10-14"><a href="#__codelineno-10-14" id="__codelineno-10-14" name="__codelineno-10-14"></a>
-</span><span id="__span-10-15"><a href="#__codelineno-10-15" id="__codelineno-10-15" name="__codelineno-10-15"></a>    <span class="n">m</span><span class="o">.</span><span class="n">icecream_sales_benefit</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span>
-</span><span id="__span-10-16"><a href="#__codelineno-10-16" id="__codelineno-10-16" name="__codelineno-10-16"></a>        <span class="n">m</span><span class="o">.</span><span class="n">t</span><span class="p">,</span>
-</span><span id="__span-10-17"><a href="#__codelineno-10-17" id="__codelineno-10-17" name="__codelineno-10-17"></a>        <span class="n">m</span><span class="o">.</span><span class="n">regions</span><span class="p">,</span>
-</span><span id="__span-10-18"><a href="#__codelineno-10-18" id="__codelineno-10-18" name="__codelineno-10-18"></a>        <span class="n">doc</span><span class="o">=</span><span class="s2">"Fictional economic benefits from increased ice-cream sales, as a fraction of gross GDP, relative to the model start."</span><span class="p">,</span>
-</span><span id="__span-10-19"><a href="#__codelineno-10-19" id="__codelineno-10-19" name="__codelineno-10-19"></a>    <span class="p">)</span>
-</span><span id="__span-10-20"><a href="#__codelineno-10-20" id="__codelineno-10-20" name="__codelineno-10-20"></a>    <span class="n">m</span><span class="o">.</span><span class="n">icecream_benefit_coefficient</span> <span class="o">=</span> <span class="n">Param</span><span class="p">(</span>
-</span><span id="__span-10-21"><a href="#__codelineno-10-21" id="__codelineno-10-21" name="__codelineno-10-21"></a>        <span class="n">initialize</span><span class="o">=</span><span class="n">inputs</span><span class="o">.</span><span class="n">config</span><span class="p">(</span><span class="s2">"economics.damages.icecream_benefit_coefficient"</span><span class="p">),</span>
-</span><span id="__span-10-22"><a href="#__codelineno-10-22" id="__codelineno-10-22" name="__codelineno-10-22"></a>        <span class="n">doc</span><span class="o">=</span><span class="s2">"Fictional ice-cream sales benefit fraction per degree of warming above the model's initial temperature."</span><span class="p">,</span>
-</span><span id="__span-10-23"><a href="#__codelineno-10-23" id="__codelineno-10-23" name="__codelineno-10-23"></a>    <span class="p">)</span>
-</span><span id="__span-10-24"><a href="#__codelineno-10-24" id="__codelineno-10-24" name="__codelineno-10-24"></a>
-</span><span id="__span-10-25"><a href="#__codelineno-10-25" id="__codelineno-10-25" name="__codelineno-10-25"></a>    <span class="n">constraints</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__span-10-26"><a href="#__codelineno-10-26" id="__codelineno-10-26" name="__codelineno-10-26"></a>        <span class="n">RegionalEquation</span><span class="p">(</span>
-</span><span id="__span-10-27"><a href="#__codelineno-10-27" id="__codelineno-10-27" name="__codelineno-10-27"></a>            <span class="n">m</span><span class="o">.</span><span class="n">icecream_sales_benefit</span><span class="p">,</span>
-</span><span id="__span-10-28"><a href="#__codelineno-10-28" id="__codelineno-10-28" name="__codelineno-10-28"></a>            <span class="k">lambda</span> <span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">icecream_benefit_coefficient</span> <span class="o">*</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">temperature</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">m</span><span class="o">.</span><span class="n">T0</span><span class="p">),</span>
-</span><span id="__span-10-29"><a href="#__codelineno-10-29" id="__codelineno-10-29" name="__codelineno-10-29"></a>        <span class="p">),</span>
-</span><span id="__span-10-30"><a href="#__codelineno-10-30" id="__codelineno-10-30" name="__codelineno-10-30"></a>    <span class="p">]</span>
-</span><span id="__span-10-31"><a href="#__codelineno-10-31" id="__codelineno-10-31" name="__codelineno-10-31"></a>
-</span><span id="__span-10-32"><a href="#__codelineno-10-32" id="__codelineno-10-32" name="__codelineno-10-32"></a>    <span class="k">return</span> <span class="n">constraints</span>
-</span></code></pre></div>
-</details><span hidden="" data-documentation-context="accreu_sectoral"></span>
+that is not already included in the ACCREU damage functions.</p><span hidden="" data-documentation-context="accreu_sectoral"></span>
 
 
 
