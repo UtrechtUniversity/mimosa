@@ -11,6 +11,8 @@
         <link rel="prev" href="../part_a/">
       
       
+        <link rel="next" href="../part_b_guided_example/">
+      
       
         
       
@@ -1842,6 +1844,8 @@
       
         
       
+        
+      
     
     
     
@@ -2085,93 +2089,38 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#guided-practice-exercise-adding-a-new-impact-sector" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Guided practice exercise: adding a new impact sector
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Guided practice exercise: adding a new impact sector">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#where-to-work" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Where to work
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#our-fictional-benefit-function" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Our fictional benefit function
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#1-add-a-variable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Add a variable
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-add-the-benefit-equation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Add the benefit equation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-run-the-model-and-check-your-calculation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Run the model and check your calculation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-include-the-new-sector-in-total-damages" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Include the new sector in total damages
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../part_b_guided_example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part B: guided example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2279,89 +2228,6 @@
     <span class="md-ellipsis">
       
         Steps for this assignment
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#guided-practice-exercise-adding-a-new-impact-sector" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Guided practice exercise: adding a new impact sector
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Guided practice exercise: adding a new impact sector">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#where-to-work" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Where to work
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#our-fictional-benefit-function" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Our fictional benefit function
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#1-add-a-variable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Add a variable
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#2-add-the-benefit-equation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Add the benefit equation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#3-run-the-model-and-check-your-calculation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Run the model and check your calculation
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#4-include-the-new-sector-in-total-damages" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Include the new sector in total damages
       
     </span>
   </a>
@@ -2514,186 +2380,7 @@ or it should change existing variables themselves. </p>
     review, and the results of your new component. </p>
 </li>
 </ol>
-<h2 id="guided-practice-exercise-adding-a-new-impact-sector">Guided practice exercise: adding a new impact sector</h2>
-<p>For this exercise, you will add a new impact sector to MIMOSA. Specifically, you will model
-the economic benefits of increased ice-cream sales in a warming climate. The exercise will guide you through the steps to add a new variable, define its relationship to existing variables, and include it in the total damages deducted from GDP. You will also make the benefit coefficient configurable, so you can explore different assumptions.</p>
-<h4 id="where-to-work">Where to work</h4>
-<p>Your course branch already contains <code>mimosa/components/new_component.py</code>, with the
-empty <code>get_constraints(m, inputs)</code> function. It is already connected in
-<code>model_builder.py</code>, so MIMOSA will include your additions automatically.</p>
-<p>You will use these files:</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>mimosa/
-</span><span id="__span-0-2"><a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>├── components/
-</span><span id="__span-0-3"><a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>│   ├── new_component.py        # Add the new sector here
-</span><span id="__span-0-4"><a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>│   └── damages/
-</span><span id="__span-0-5"><a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>│       └── accreu/
-</span><span id="__span-0-6"><a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>            └── all_damages.py  # Include it in total damages
-</span><span id="__span-0-7"><a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>└── inputdata/
-</span><span id="__span-0-8"><a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>    └── config/
-</span><span id="__span-0-9"><a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>        └── config_default.yaml # Define the new parameter here
-</span><span id="__span-0-10"><a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>run_extension.py                # Create this script to run the exercise
-</span></code></pre></div>
-<p>All paths start from MIMOSA's main directory: the folder containing the <code>mimosa</code>
-folder and <code>pyproject.toml</code>.
-This exercise uses the ACCREU damage module and assumes your editable copy of MIMOSA
-is ready to run.</p>
-<p>Inside <code>get_constraints</code>, <code>m</code> is the model. A <strong>variable</strong> holds a model result, a
-<strong>parameter</strong> supplies an assumption, and an <strong>equation</strong> describes how to calculate
-one variable from other model quantities.</p>
-<h3 id="our-fictional-benefit-function">Our fictional benefit function</h3>
-<p>We assume that each additional degree of warming brings extra ice-cream sales
-revenue equal to <strong>0.2% of gross GDP</strong>:</p>
-<div class="arithmatex">\[
-\text{ice-cream benefit fraction}_{t,r}
-= 0.002 \cdot
-\left(\href{./#var__temperature}{T_t}
-- \href{./#param__temperature.initial}{T_0}\right).
-\]</div>
-<p>Here <span class="arithmatex">\(T_t\)</span> is the temperature at timestep <span class="arithmatex">\(t\)</span>, and <span class="arithmatex">\(T_0\)</span> is the temperature at the
-model start. Subtracting <span class="arithmatex">\(T_0\)</span> makes the extra benefits zero in the initial year.
-Under this simple linear relation, cooling below the initial temperature would
-reduce sales, represented by a negative benefit value.</p>
-<p>We store benefits as a <strong>fraction</strong> of GDP, so <code>0.002</code> means <code>0.2%</code>. For example,
-one degree of additional warming gives <code>0.002</code>, and two degrees give <code>0.004</code>, or
-<code>0.4%</code> of GDP. We use the same benefit fraction in every region for this exercise.</p>
-<h3 id="1-add-a-variable">1. Add a variable</h3>
-<p>Open <code>mimosa/components/new_component.py</code>. The names used below, including <code>Var</code>,
-<code>Param</code> and <code>RegionalEquation</code>, are already imported in your starter file.</p>
-<p>Inside <code>get_constraints</code>, add the following code to define a new variable:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>    <span class="c1"># Add your variables and parameters here</span>
-</span><span id="__span-1-2"><a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>
-</span><span id="__span-1-3"><a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a><span class="hll">    <span class="n">m</span><span class="o">.</span><span class="n">icecream_sales_benefit</span> <span class="o">=</span> <span class="n">Var</span><span class="p">(</span>
-</span></span><span id="__span-1-4"><a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="hll">        <span class="n">m</span><span class="o">.</span><span class="n">t</span><span class="p">,</span>
-</span></span><span id="__span-1-5"><a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="hll">        <span class="n">m</span><span class="o">.</span><span class="n">regions</span><span class="p">,</span>
-</span></span><span id="__span-1-6"><a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a><span class="hll">        <span class="n">doc</span><span class="o">=</span><span class="s2">"Fictional economic benefits from increased ice-cream sales, as a fraction of gross GDP, relative to the model start."</span><span class="p">,</span>
-</span></span><span id="__span-1-7"><a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="hll">    <span class="p">)</span>
-</span></span></code></pre></div>
-<table>
-<thead>
-<tr>
-<th>Part</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>m.icecream_sales_benefit</code></td>
-<td>The name of the new variable on the model</td>
-</tr>
-<tr>
-<td><code>Var(m.t, m.regions, ...)</code></td>
-<td>Store a value for every timestep and region</td>
-</tr>
-<tr>
-<td><code>doc=...</code></td>
-<td>A short description of the variable</td>
-</tr>
-</tbody>
-</table>
-<p>See <a href="../../../extending/variables_constraints/#1-variables">Variables</a> for more ways to define variables.</p>
-<h3 id="2-add-the-benefit-equation">2. Add the benefit equation</h3>
-<p>In the same file, replace the empty <code>constraints = [...]</code> block with:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>    <span class="n">constraints</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="__span-2-2"><a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>        <span class="n">RegionalEquation</span><span class="p">(</span>
-</span><span id="__span-2-3"><a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>            <span class="n">m</span><span class="o">.</span><span class="n">icecream_sales_benefit</span><span class="p">,</span>
-</span><span id="__span-2-4"><a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a>            <span class="k">lambda</span> <span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="mf">0.002</span> <span class="o">*</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">temperature</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">-</span> <span class="n">m</span><span class="o">.</span><span class="n">T0</span><span class="p">),</span>
-</span><span id="__span-2-5"><a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>        <span class="p">),</span>
-</span><span id="__span-2-6"><a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a>    <span class="p">]</span>
-</span></code></pre></div>
-<p>Keep the existing <code>return constraints</code> line below it. This returns your equation to
-MIMOSA so it can be used when running the model.</p>
-<p>Read <code>lambda m, t, r: ...</code> as: <strong>“For this timestep and region, calculate the expression
-after the colon.”</strong> MIMOSA applies it to every timestep and region for you.</p>
-<ul>
-<li><code>t</code> identifies a timestep and <code>r</code> identifies a region.</li>
-<li><code>m.temperature[t]</code> is the global temperature at that timestep; it has no region index.</li>
-<li><code>m.T0</code> is the initial temperature, which is the same for all timesteps and regions.</li>
-<li>The first argument, <code>m.icecream_sales_benefit</code>, names the result being calculated
-  and is written without <code>[t, r]</code>.</li>
-</ul>
-<p>See <a href="../../../extending/variables_constraints/#2-equations">Equations</a> for more detail on
-<code>RegionalEquation</code> and the <code>lambda</code> notation.</p>
-<p>Save <code>new_component.py</code> before continuing.</p>
-<h3 id="3-run-the-model-and-check-your-calculation">3. Run the model and check your calculation</h3>
-<p>Create <code>run_extension.py</code> in MIMOSA's main directory and paste in:</p>
-<div class="language-python highlight"><span class="filename">run_extension.py</span><pre><span></span><code><span id="__span-3-1"><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">mimosa</span><span class="w"> </span><span class="kn">import</span> <span class="n">MIMOSA</span><span class="p">,</span> <span class="n">load_params</span>
-</span><span id="__span-3-2"><a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-3-4"><a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a>
-</span><span id="__span-3-5"><a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
-</span><span id="__span-3-6"><a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="n">simulation</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">run_simulation</span><span class="p">()</span>
-</span><span id="__span-3-7"><a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a>
-</span><span id="__span-3-8"><a href="#__codelineno-3-8" id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="n">model</span><span class="o">.</span><span class="n">save_simulation</span><span class="p">(</span><span class="n">simulation</span><span class="p">,</span> <span class="s2">"guided_exercise"</span><span class="p">)</span>
-</span></code></pre></div>
-<p>This is a no-policy simulation using all default parameters, regions and timesteps.
-Calling <code>run_simulation()</code> without control values sets mitigation to zero. This
-exercise uses simulation and does not need IPOPT.</p>
-<p>Run the script from MIMOSA's main directory:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>python<span class="w"> </span>run_extension.py
-</span></code></pre></div>
-<p>The results are saved to <code>output/guided_exercise.csv</code>. You can open this file in
-<strong>Excel</strong>, or open the <a href="https://dashboard-mimosa.onrender.com/">MIMOSA Dashboard</a>
-and <strong>drag and drop the CSV file</strong> onto it to explore the results.</p>
-<p>In the CSV, the <code>Variable</code> and <code>Region</code> columns identify each row, and the year
-columns contain the results. Your new variable is included automatically. Look for:</p>
-<table>
-<thead>
-<tr>
-<th>Variable</th>
-<th>Region</th>
-<th>What to check</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>icecream_sales_benefit</code></td>
-<td><code>WEU</code></td>
-<td>Extra benefits are zero in 2025 and positive in 2050. Values are fractions of GDP, so <code>0.002</code> means <code>0.2%</code>.</td>
-</tr>
-<tr>
-<td><code>temperature</code></td>
-<td><code>Global</code></td>
-<td>The temperature values in 2025 and 2050 show how much additional warming has occurred.</td>
-</tr>
-<tr>
-<td><code>GDP_net</code></td>
-<td><code>WEU</code></td>
-<td>Write down the value in the 2050 column to compare after the next step.</td>
-</tr>
-</tbody>
-</table>
-<p>To check your equation using the CSV, subtract the 2025 temperature from the 2050
-temperature and multiply by <code>0.002</code>. This should match the ice-cream benefit
-fraction in the 2050 column, allowing for rounding in the saved values.</p>
-<p>At this stage, the new benefit variable is calculated and saved. The next step makes
-it part of the damages deducted from GDP.</p>
-<h3 id="4-include-the-new-sector-in-total-damages">4. Include the new sector in total damages</h3>
-<p>Open <code>mimosa/components/damages/accreu/all_damages.py</code>. Inside <code>get_constraints</code>, find the
-<code>RegionalEquation</code> for <code>m.damage_costs</code>. It currently adds <code>m.labourprod_damage_costs_net</code>,
-<code>m.riverine_damage_costs</code> and <code>m.slr_damage_costs</code>.</p>
-<p>Replace <strong>only that equation</strong> with the version below, which subtracts your new
-sector's benefit from the total damages. Keep the other equations and the
-surrounding list in place:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>            <span class="n">RegionalEquation</span><span class="p">(</span>
-</span><span id="__span-5-2"><a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>                <span class="n">m</span><span class="o">.</span><span class="n">damage_costs</span><span class="p">,</span>
-</span><span id="__span-5-3"><a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a>                <span class="k">lambda</span> <span class="n">m</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">:</span> <span class="p">(</span>
-</span><span id="__span-5-4"><a href="#__codelineno-5-4" id="__codelineno-5-4" name="__codelineno-5-4"></a>                    <span class="n">m</span><span class="o">.</span><span class="n">labourprod_damage_costs_net</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">]</span>
-</span><span id="__span-5-5"><a href="#__codelineno-5-5" id="__codelineno-5-5" name="__codelineno-5-5"></a>                    <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="n">riverine_damage_costs</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">]</span>
-</span><span id="__span-5-6"><a href="#__codelineno-5-6" id="__codelineno-5-6" name="__codelineno-5-6"></a>                    <span class="o">+</span> <span class="n">m</span><span class="o">.</span><span class="n">slr_damage_costs</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">]</span>
-</span><span id="__span-5-7"><a href="#__codelineno-5-7" id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="hll">                    <span class="o">-</span> <span class="n">m</span><span class="o">.</span><span class="n">icecream_sales_benefit</span><span class="p">[</span><span class="n">t</span><span class="p">,</span> <span class="n">r</span><span class="p">]</span>
-</span></span><span id="__span-5-8"><a href="#__codelineno-5-8" id="__codelineno-5-8" name="__codelineno-5-8"></a>                <span class="p">),</span>
-</span><span id="__span-5-9"><a href="#__codelineno-5-9" id="__codelineno-5-9" name="__codelineno-5-9"></a>            <span class="p">),</span>
-</span></code></pre></div>
-<p>The total damage fraction now subtracts the new ice-cream benefit, so warming
-lowers the total damages through this sector. The economic module deducts the
-total damage costs from GDP, which affects consumption and welfare as well.</p>
-<p>Save <code>all_damages.py</code> and run <code>run_extension.py</code> again. Reopen the CSV in Excel or load
-the new file into the dashboard. Check the ice-cream benefit value and compare
-<code>GDP_net</code> for the USA in 2050 with the value you wrote down. It should be higher
-when the ice-cream benefit is included. Each run replaces the previous
-<code>output/guided_exercise.csv</code> file.</p>
-<p>For this exercise, we treat the fictional ice-cream sector as an additional impact
-that is not already included in the ACCREU damage functions.</p><span hidden="" data-documentation-context="accreu_sectoral"></span>
+<p><a class="md-button" href="../part_b_guided_example/"><span class="twemoji"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.22 19.03a.75.75 0 0 1 0-1.06L18.19 13H3.75a.75.75 0 0 1 0-1.5h14.44l-4.97-4.97a.749.749 0 0 1 .326-1.275.75.75 0 0 1 .734.215l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0"></path></svg></span> Follow the guided example on how to extend MIMOSA</a></p><span hidden="" data-documentation-context="accreu_sectoral"></span>
 
 
 
@@ -2747,6 +2434,22 @@ that is not already included in the ACCREU damage functions.</p><span hidden="" 
             </div>
           </a>
         
+        
+          
+          <a href="../part_b_guided_example/" class="md-footer__link md-footer__link--next" aria-label="Next: Part B: guided example">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Part B: guided example
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
         
       </nav>
     

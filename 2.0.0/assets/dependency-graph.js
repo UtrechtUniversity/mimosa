@@ -21,6 +21,17 @@ function parseDependencyLink(hash, pageContext = "coacch") {
     return { context: context === "default" ? "coacch" : context, variable: parts.at(-1) };
 }
 
+// A single card may describe the same calculation in several configurations.
+function setExportCardContext(card, anchorId, reference) {
+    const context = anchorId.slice("variable-".length).split("--")[0];
+    for (const link of card.querySelectorAll('a[href^="#var__"]')) {
+        const { variable } = parseDependencyLink(link.hash);
+        if (reference.getElementById(`variable-${context}--${variable}`)) {
+            link.hash = `#var__${context}::${variable}`;
+        }
+    }
+}
+
 function parameterLinkUrl(hash) {
     // Mkdocstrings prefixes fragment-only links with the documented function's ID.
     const match = hash.match(/^#(?:.*--)?param__(.+)$/);
@@ -244,19 +255,23 @@ function initializeReferenceLinkTooltips(content, pageContext) {
                     tooltip.show(link, link, slrCoefficientCard(coefficient));
                     return;
                 }
-                const isVariable = link.hash.startsWith("#var__");
+                const cardLink = link.hash.startsWith("#variable-");
+                const isVariable = cardLink || link.hash.startsWith("#var__");
                 const reference = isVariable
                     ? localReference || await loadVariableReference()
                     : localParameters || await loadParameterReference();
                 if (request !== requestId || !link.isConnected) return;
                 let entry;
-                if (isVariable) {
+                if (cardLink) {
+                    entry = reference.getElementById(link.hash.slice(1))?.closest(".admonition.variable");
+                } else if (isVariable) {
                     const { context, variable } = parseDependencyLink(link.hash, pageContext);
                     entry = reference.getElementById(`variable-${context}--${variable}`)?.closest(".admonition.variable");
                 } else {
                     entry = reference.getElementById(decodeURIComponent(link.hash.slice(1)))?.closest("details.parameter, .admonition.parameter");
                 }
                 const card = tooltip.show(link, link, entry);
+                if (card && cardLink) setExportCardContext(card, link.hash.slice(1), reference);
                 if (card) await renderReferencePlots(card, reference);
             } catch (error) {
                 console.error(error);
@@ -265,8 +280,8 @@ function initializeReferenceLinkTooltips(content, pageContext) {
     }
     function referenceLink(event) {
         const link = event.target.closest("a[href]");
-        if (!link || link.contains(event.relatedTarget)) return null;
-        if (link.hash.startsWith("#var__")) return link;
+        if (!link || tooltip.contains(link) || link.contains(event.relatedTarget)) return null;
+        if (link.hash.startsWith("#var__") || link.hash.startsWith("#variable-")) return link;
         const coefficient = slrCoefficientAnchor(link.hash, content);
         if (coefficient) {
             const url = new URL(location.href);
@@ -542,6 +557,16 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
         context = context === "default" ? "coacch" : context || manifest.default_context;
         const request = ++requestId;
         const config = manifest.contexts[context];
+        // Hand-written equation links can also point to a series calculated at export.
+        const anchor = variable ? reference.getElementById(`variable-${context}--${variable}`) : null;
+        if (anchor?.dataset.exportDerived !== undefined) {
+            dialog?.close();
+            const url = new URL(dependencyGraphPage);
+            url.hash = anchor.id;
+            if (location.hash.startsWith("#var__")) location.replace(url.href);
+            else location.assign(url.href);
+            return;
+        }
         if (context !== activeContext || !viewer) {
             viewer?.destroy();
             viewer = null;
@@ -580,7 +605,9 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
             const text = document.createElement("p");
             text.textContent = `${variable} is unavailable in this configuration.`;
             message.append(text);
-            const alternatives = Object.entries(manifest.contexts).filter(([, entry]) => entry.variables.includes(variable));
+            const alternatives = Object.entries(manifest.contexts).filter(([name, entry]) =>
+                entry.variables.includes(variable) || reference.getElementById(`variable-${name}--${variable}`)
+            );
             if (alternatives.length) {
                 const select = document.createElement("select");
                 select.setAttribute("aria-label", "Available model configurations");
@@ -661,6 +688,12 @@ document$.subscribe(() => {
     function openFromHash() {
         if (!content.isConnected) return;
         const parameter = parameterLinkUrl(location.hash);
+        if (panel && location.hash.startsWith("#variable-")) {
+            const anchor = document.getElementById(location.hash.slice(1));
+            if (anchor?.dataset.exportDerived !== undefined) {
+                setExportCardContext(anchor.closest(".admonition.variable"), anchor.id, document);
+            }
+        }
         if (parameter) location.replace(parameter.href);
         else if (location.hash.startsWith("#var__")) openVariable(location.hash);
     }

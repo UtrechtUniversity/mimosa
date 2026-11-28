@@ -11,6 +11,7 @@ from docs.scripts.variable_docs import get_documentation_context
 from docs.scripts.variable_references import (
     group_variables,
     resolve_variable_reference,
+    variable_reference_url,
 )
 
 REFERENCE_MARKER = "{variables::reference}"
@@ -33,26 +34,33 @@ def _details(variable):
     return f'<span class="variable-metadata">{details}</span>'
 
 
+def _export_calculation(variable, available_contexts):
+    def link_source(match):
+        name = match[1]
+        label = f"<code>{escape(name)}</code>"
+        if variable.context in available_contexts.get(name, ()):
+            return f'<a href="#var__{variable.context}::{name}">{label}</a>'
+        return label
+
+    return re.sub(r"`(\w+)`", link_source, escape(variable.export_calculation))
+
+
 def render_variable_reference(catalogue, context_params=None):
     """Render Markdown admonitions, retaining context-specific anchors."""
     all_contexts = {variable.context for variable in catalogue}
     available_contexts = {}
+    derived_names = {
+        variable.name for variable in catalogue if variable.export_calculation
+    }
     for variable in catalogue:
         available_contexts.setdefault(variable.name, set()).add(variable.context)
-
-    if context_params is None and any(
-        contexts != all_contexts for contexts in available_contexts.values()
-    ):
-        context_params = {
-            context: get_documentation_context(context).params
-            for context in sorted(all_contexts)
-        }
 
     entries = []
     for entry in group_variables(catalogue):
         variable = entry.metadata
+        export_attribute = " data-export-derived" if variable.export_calculation else ""
         anchors = "".join(
-            f'<span id="{escape(anchor, quote=True)}" class="variable_anchor"></span>'
+            f'<span id="{escape(anchor, quote=True)}" class="variable_anchor"{export_attribute}></span>'
             for anchor in entry.anchors
         )
         unit = variable.unit if variable.has_declared_units else "not declared"
@@ -67,10 +75,21 @@ def render_variable_reference(catalogue, context_params=None):
         ]
         if variable.requires_baseline:
             content.append("- Requires a no-policy baseline.")
-        if available_contexts[variable.name] != all_contexts:
-            examples = render_availability_examples(
-                available_contexts[variable.name], context_params
-            )
+        # A name can be derived in one configuration and declared in another.
+        contexts = (
+            set(entry.contexts)
+            if variable.name in derived_names
+            else available_contexts[variable.name]
+        )
+        if variable.export_calculation:
+            calculation = _export_calculation(variable, available_contexts)
+            content.extend(["", f"Calculated when results are exported. {calculation}"])
+        if contexts != all_contexts:
+            if context_params is None:
+                context_params = {
+                    name: get_documentation_context(name).params for name in sorted(all_contexts)
+                }
+            examples = render_availability_examples(contexts, context_params)
             content.append("\nAvailable when:\n")
             content.append(examples)
         title = f'!!! variable "{escape(variable.name)}"\n\n'
@@ -143,6 +162,8 @@ class _VariableHTMLRenderer(HTMLParser):
         if len(marker.split("::")) == 3:
             target = f"{variable.context}::{target}"
         url = f"#var__{quote(target, safe=':_.')}"
+        if variable.export_calculation:
+            url = variable_reference_url(variable, self.page_url, self.reference_url)
         link = f'<a href="{escape(url, quote=True)}"><code>{escape(variable.name)}</code></a>'
         if marker.startswith("varref::"):
             return link + punctuation

@@ -1911,6 +1911,8 @@
       
         
       
+        
+      
     
     
     
@@ -2044,6 +2046,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../workshops/stsi/part_b_guided_example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part B: guided example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2128,7 +2158,7 @@
 
 
 <h1 id="variable-reference">Variable reference</h1>
-<p>Each entry lists a model variable's description, units, dimensions and availability.</p>
+<p>Look up a model variable or an output from a results file by name. Each entry gives its description, units, dimensions and availability. For outputs calculated during export, the card also explains the calculation.</p>
 <h2 id="dependency-graph">Dependency graph</h2>
 <p>This graph shows the variables and dependencies in MIMOSA. The graph is interactive: you can zoom, pan, and click on variables to see their details. Use the controls above the graph to select a variable, zoom in/out, fit the graph to the viewport, or focus on a selected variable.</p>
 <div class="dependency-graph" data-variable-context="coacch" id="dependency-graph-viewer">
@@ -2624,6 +2654,16 @@
 </ul>
 </div>
 <div class="admonition variable">
+<p class="admonition-title">global_indirect_adaptation_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-coacch--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_ability_to_pay--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_cumulative_per_cap--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_mitigation_costs--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_total_costs--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_per_cap_convergence--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-emissiontrade--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-financialtransfer_globaldamagepool--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-objective_globalcosts--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_cost_minimising--global_indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_inequal_aversion_general--global_indirect_adaptation_costs"></span></p>
+<p></p><p>Indirect costs attributed to adaptation, as a fraction of baseline GDP.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_baseline_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::indirect_adaptation_costs"><code>indirect_adaptation_costs</code></a> by <code>baseline_GDP</code> in each region, sum across regions and divide by <code>global_baseline_GDP</code>.</p>
+</div>
+<div class="admonition variable">
 <p class="admonition-title">global_indirect_costs</p>
 <p><span class="variable_anchor" id="variable-accreu_noadaptation--global_indirect_costs"></span><span class="variable_anchor" id="variable-accreu_sectoral--global_indirect_costs"></span><span class="variable_anchor" id="variable-accreu_sectoral_no_mortality_monetisation--global_indirect_costs"></span><span class="variable_anchor" id="variable-coacch--global_indirect_costs"></span><span class="variable_anchor" id="variable-effortsharing_ability_to_pay--global_indirect_costs"></span><span class="variable_anchor" id="variable-effortsharing_equal_cumulative_per_cap--global_indirect_costs"></span><span class="variable_anchor" id="variable-effortsharing_equal_mitigation_costs--global_indirect_costs"></span><span class="variable_anchor" id="variable-effortsharing_equal_total_costs--global_indirect_costs"></span><span class="variable_anchor" id="variable-effortsharing_per_cap_convergence--global_indirect_costs"></span><span class="variable_anchor" id="variable-emissiontrade--global_indirect_costs"></span><span class="variable_anchor" id="variable-financialtransfer_globaldamagepool--global_indirect_costs"></span><span class="variable_anchor" id="variable-objective_globalcosts--global_indirect_costs"></span><span class="variable_anchor" id="variable-welfare_cost_minimising--global_indirect_costs"></span><span class="variable_anchor" id="variable-welfare_inequal_aversion_general--global_indirect_costs"></span></p>
 <p></p><p>Global GDP loss beyond direct costs, calculated as global GDP loss minus total direct costs divided by global baseline GDP.</p><p></p>
@@ -2631,6 +2671,166 @@
 <li>Units: <code>fraction_of_baseline_GDP</code></li>
 <li>Dimensions: <code>t</code></li>
 </ul>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_indirect_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-coacch--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_ability_to_pay--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_cumulative_per_cap--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_mitigation_costs--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_total_costs--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_per_cap_convergence--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-emissiontrade--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-financialtransfer_globaldamagepool--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-objective_globalcosts--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_cost_minimising--global_indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_inequal_aversion_general--global_indirect_damage_costs"></span></p>
+<p></p><p>Indirect costs attributed to damage, as a fraction of baseline GDP.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_baseline_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::indirect_damage_costs"><code>indirect_damage_costs</code></a> by <code>baseline_GDP</code> in each region, sum across regions and divide by <code>global_baseline_GDP</code>.</p>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_indirect_mitigation_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-coacch--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_ability_to_pay--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_cumulative_per_cap--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_mitigation_costs--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_total_costs--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_per_cap_convergence--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-emissiontrade--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-financialtransfer_globaldamagepool--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-objective_globalcosts--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_cost_minimising--global_indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_inequal_aversion_general--global_indirect_mitigation_costs"></span></p>
+<p></p><p>Indirect costs attributed to mitigation, as a fraction of baseline GDP.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_baseline_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::indirect_mitigation_costs"><code>indirect_mitigation_costs</code></a> by <code>baseline_GDP</code> in each region, sum across regions and divide by <code>global_baseline_GDP</code>.</p>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_labourprod_adaptation_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_labourprod_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_labourprod_adaptation_costs"></span></p>
+<p></p><p>Adaptation costs for labour productivity (as a fraction of GDP) (applied only to heat-related damages, not cold-related benefits)</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Sum <a href="#var__accreu_sectoral::labourprod_adaptation_costs_abs"><code>labourprod_adaptation_costs_abs</code></a> across regions and divide by <a href="#var__accreu_sectoral::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-15-2"><a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-15-3"><a href="#__codelineno-15-3" id="__codelineno-15-3" name="__codelineno-15-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-15-4"><a href="#__codelineno-15-4" id="__codelineno-15-4" name="__codelineno-15-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_labourprod_adaptation_level</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_labourprod_adaptation_level"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_labourprod_adaptation_level"></span></p>
+<p></p><p>Adaptation level for labour productivity (applied only to heat-related damages, not cold-related benefits)</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_gross_damages</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Average <a href="#var__accreu_sectoral::labourprod_adaptation_level"><code>labourprod_adaptation_level</code></a> across regions, weighting by <a href="#var__accreu_sectoral::labourprod_damage_costs_gross"><code>labourprod_damage_costs_gross</code></a> times <a href="#var__accreu_sectoral::GDP_gross"><code>GDP_gross</code></a>. The result is undefined when global gross damages are zero.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-16-2"><a href="#__codelineno-16-2" id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-16-3"><a href="#__codelineno-16-3" id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-16-4"><a href="#__codelineno-16-4" id="__codelineno-16-4" name="__codelineno-16-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_labourprod_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_labourprod_damage_costs"></span></p>
+<p></p><p>Gross damages from heat-related labour productivity loss (e.g. hot regions get hotter), without adaptation</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::labourprod_damage_costs"><code>labourprod_damage_costs</code></a> by <a href="#var__accreu_noadaptation::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_noadaptation::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-17-2"><a href="#__codelineno-17-2" id="__codelineno-17-2" name="__codelineno-17-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-17-3"><a href="#__codelineno-17-3" id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'noadaptation'</span>
+</span></span><span id="__span-17-4"><a href="#__codelineno-17-4" id="__codelineno-17-4" name="__codelineno-17-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_labourprod_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_labourprod_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_labourprod_damage_costs"></span></p>
+<p></p><p>Residual damages for labour productivity after adaptation (heat-related component only)</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_sectoral::labourprod_damage_costs"><code>labourprod_damage_costs</code></a> by <a href="#var__accreu_sectoral::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_sectoral::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-18-2"><a href="#__codelineno-18-2" id="__codelineno-18-2" name="__codelineno-18-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-18-3"><a href="#__codelineno-18-3" id="__codelineno-18-3" name="__codelineno-18-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-18-4"><a href="#__codelineno-18-4" id="__codelineno-18-4" name="__codelineno-18-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_labourprod_damage_costs_benefits</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_labourprod_damage_costs_benefits"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_labourprod_damage_costs_benefits"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_labourprod_damage_costs_benefits"></span></p>
+<p></p><p>Benefits from reduced cold days for labour productivity (e.g. cold regions get less cold). No adaptation is applied to these benefits, as they are not related to heat stress.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::labourprod_damage_costs_benefits"><code>labourprod_damage_costs_benefits</code></a> by <a href="#var__accreu_noadaptation::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_noadaptation::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-19-2"><a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-19-3"><a href="#__codelineno-19-3" id="__codelineno-19-3" name="__codelineno-19-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_labourprod_damage_costs_gross</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_labourprod_damage_costs_gross"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_labourprod_damage_costs_gross"></span></p>
+<p></p><p>Gross damages from heat-related labour productivity loss (e.g. hot regions get hotter), without adaptation</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_sectoral::labourprod_damage_costs_gross"><code>labourprod_damage_costs_gross</code></a> by <a href="#var__accreu_sectoral::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_sectoral::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-20-2"><a href="#__codelineno-20-2" id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-20-3"><a href="#__codelineno-20-3" id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-20-4"><a href="#__codelineno-20-4" id="__codelineno-20-4" name="__codelineno-20-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_labourprod_damage_costs_net</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_labourprod_damage_costs_net"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_labourprod_damage_costs_net"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_labourprod_damage_costs_net"></span></p>
+<p></p><p>Sum of heat-related residual damages and cold-related benefits for labour productivity (net damages)</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::labourprod_damage_costs_net"><code>labourprod_damage_costs_net</code></a> by <a href="#var__accreu_noadaptation::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_noadaptation::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-21-2"><a href="#__codelineno-21-2" id="__codelineno-21-2" name="__codelineno-21-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-21-3"><a href="#__codelineno-21-3" id="__codelineno-21-3" name="__codelineno-21-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_market_and_non_market_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_market_and_non_market_damage_costs"></span></p>
+<p></p><p>Total market and non-market damages, as a fraction of GDP.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Sum <a href="#var__accreu_noadaptation::market_and_non_market_damage_costs_abs"><code>market_and_non_market_damage_costs_abs</code></a> across regions and divide by <a href="#var__accreu_noadaptation::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a href="#__codelineno-22-1" id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-22-2"><a href="#__codelineno-22-2" id="__codelineno-22-2" name="__codelineno-22-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-22-3"><a href="#__codelineno-22-3" id="__codelineno-22-3" name="__codelineno-22-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_market_and_non_market_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-coacch--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_ability_to_pay--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_cumulative_per_cap--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_mitigation_costs--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_total_costs--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_per_cap_convergence--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-emissiontrade--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-financialtransfer_globaldamagepool--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-objective_globalcosts--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_cost_minimising--global_market_and_non_market_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_inequal_aversion_general--global_market_and_non_market_damage_costs"></span></p>
+<p></p><p>Total market and non-market damages, as a fraction of GDP.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__coacch::market_and_non_market_damage_costs"><code>market_and_non_market_damage_costs</code></a> by <a href="#var__coacch::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__coacch::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a href="#__codelineno-23-1" id="__codelineno-23-1" name="__codelineno-23-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-23-2"><a href="#__codelineno-23-2" id="__codelineno-23-2" name="__codelineno-23-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'COACCH'</span>
+</span></span><span id="__span-23-3"><a href="#__codelineno-23-3" id="__codelineno-23-3" name="__codelineno-23-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
 </div>
 <div class="admonition variable">
 <p class="admonition-title">global_mitigation_costs</p>
@@ -2642,6 +2842,82 @@
 </ul>
 </div>
 <div class="admonition variable">
+<p class="admonition-title">global_mortality_cold_related</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_mortality_cold_related"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_mortality_cold_related"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_mortality_cold_related"></span></p>
+<p></p><p>Reduced cold-related mortality, in absolute numbers, compared to start year of the run (2025).</p><p></p>
+<ul>
+<li>Units: <code>billion*people</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Sum <a href="#var__accreu_noadaptation::mortality_cold_related"><code>mortality_cold_related</code></a> across regions.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a href="#__codelineno-24-1" id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-24-2"><a href="#__codelineno-24-2" id="__codelineno-24-2" name="__codelineno-24-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-24-3"><a href="#__codelineno-24-3" id="__codelineno-24-3" name="__codelineno-24-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_mortality_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_mortality_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_mortality_damage_costs"></span></p>
+<p></p><p>Mortality damage costs expressed as % of GDP</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Sum <a href="#var__accreu_noadaptation::mortality_damage_costs_abs"><code>mortality_damage_costs_abs</code></a> across regions and divide by <a href="#var__accreu_noadaptation::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a href="#__codelineno-25-1" id="__codelineno-25-1" name="__codelineno-25-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-25-2"><a href="#__codelineno-25-2" id="__codelineno-25-2" name="__codelineno-25-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-25-3"><a href="#__codelineno-25-3" id="__codelineno-25-3" name="__codelineno-25-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'monetise_mortality'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+</span></span><span id="__span-25-4"><a href="#__codelineno-25-4" id="__codelineno-25-4" name="__codelineno-25-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_mortality_heat_related</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_mortality_heat_related"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_mortality_heat_related"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_mortality_heat_related"></span></p>
+<p></p><p>Extra heat-related mortality, in absolute numbers. Extra is compared to start year of the run (2025).</p><p></p>
+<ul>
+<li>Units: <code>billion*people</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Sum <a href="#var__accreu_noadaptation::mortality_heat_related"><code>mortality_heat_related</code></a> across regions.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a href="#__codelineno-26-1" id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-26-2"><a href="#__codelineno-26-2" id="__codelineno-26-2" name="__codelineno-26-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-26-3"><a href="#__codelineno-26-3" id="__codelineno-26-3" name="__codelineno-26-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_mortality_net</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_mortality_net"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_mortality_net"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_mortality_net"></span></p>
+<p></p><p>Sum of extra heat-related mortality and reduced cold-related mortality, in absolute numbers.</p><p></p>
+<ul>
+<li>Units: <code>billion*people</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Sum <a href="#var__accreu_noadaptation::mortality_net"><code>mortality_net</code></a> across regions.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a href="#__codelineno-27-1" id="__codelineno-27-1" name="__codelineno-27-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-27-2"><a href="#__codelineno-27-2" id="__codelineno-27-2" name="__codelineno-27-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-27-3"><a href="#__codelineno-27-3" id="__codelineno-27-3" name="__codelineno-27-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_non_slr_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-coacch--global_non_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_ability_to_pay--global_non_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_cumulative_per_cap--global_non_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_mitigation_costs--global_non_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_total_costs--global_non_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_per_cap_convergence--global_non_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-emissiontrade--global_non_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-financialtransfer_globaldamagepool--global_non_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-objective_globalcosts--global_non_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_cost_minimising--global_non_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_inequal_aversion_general--global_non_slr_damage_costs"></span></p>
+<p></p><p>Temperature-dependent regional damages as a fraction of gross GDP, relative to the model start. Includes sea-level-rise impacts when combined damage curves are selected.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__coacch::non_slr_damage_costs"><code>non_slr_damage_costs</code></a> by <a href="#var__coacch::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__coacch::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a href="#__codelineno-28-1" id="__codelineno-28-1" name="__codelineno-28-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-28-2"><a href="#__codelineno-28-2" id="__codelineno-28-2" name="__codelineno-28-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'COACCH'</span>
+</span></span><span id="__span-28-3"><a href="#__codelineno-28-3" id="__codelineno-28-3" name="__codelineno-28-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
 <p class="admonition-title">global_relative_cumulative_emissions</p>
 <p><span class="variable_anchor" id="variable-accreu_noadaptation--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-accreu_sectoral--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-accreu_sectoral_no_mortality_monetisation--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-coacch--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-effortsharing_ability_to_pay--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-effortsharing_equal_cumulative_per_cap--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-effortsharing_equal_mitigation_costs--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-effortsharing_equal_total_costs--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-effortsharing_per_cap_convergence--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-emissiontrade--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-financialtransfer_globaldamagepool--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-objective_globalcosts--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-welfare_cost_minimising--global_relative_cumulative_emissions"></span><span class="variable_anchor" id="variable-welfare_inequal_aversion_general--global_relative_cumulative_emissions"></span></p>
 <p></p><p>Cumulative global CO2 emissions divided by cumulative SSP baseline emissions since the model start. Set to one at the initial timestep.</p><p></p>
@@ -2649,6 +2925,181 @@
 <li>Units: <code>not declared</code></li>
 <li>Dimensions: <code>t</code></li>
 </ul>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_riverine_adaptation_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_riverine_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_riverine_adaptation_costs"></span></p>
+<p></p><p>Adaptation costs for riverine flooding, as a fraction of GDP.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Sum <a href="#var__accreu_sectoral::riverine_adaptation_costs_abs"><code>riverine_adaptation_costs_abs</code></a> across regions and divide by <a href="#var__accreu_sectoral::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a href="#__codelineno-29-1" id="__codelineno-29-1" name="__codelineno-29-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-29-2"><a href="#__codelineno-29-2" id="__codelineno-29-2" name="__codelineno-29-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-29-3"><a href="#__codelineno-29-3" id="__codelineno-29-3" name="__codelineno-29-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-29-4"><a href="#__codelineno-29-4" id="__codelineno-29-4" name="__codelineno-29-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_riverine_adaptation_level</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_riverine_adaptation_level"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_riverine_adaptation_level"></span></p>
+<p></p><p>Adaptation level for riverine flooding, as a fraction of gross damages. 0 means that no damages are avoided, while 1 means that all damages are avoided.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_gross_damages</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Average <a href="#var__accreu_sectoral::riverine_adaptation_level"><code>riverine_adaptation_level</code></a> across regions, weighting by <a href="#var__accreu_sectoral::riverine_damage_costs_gross"><code>riverine_damage_costs_gross</code></a> times <a href="#var__accreu_sectoral::GDP_gross"><code>GDP_gross</code></a>. The result is undefined when global gross damages are zero.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><a href="#__codelineno-30-1" id="__codelineno-30-1" name="__codelineno-30-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-30-2"><a href="#__codelineno-30-2" id="__codelineno-30-2" name="__codelineno-30-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-30-3"><a href="#__codelineno-30-3" id="__codelineno-30-3" name="__codelineno-30-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-30-4"><a href="#__codelineno-30-4" id="__codelineno-30-4" name="__codelineno-30-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_riverine_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_riverine_damage_costs"></span></p>
+<p></p><p>Gross damages from riverine flooding, without adaptation.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::riverine_damage_costs"><code>riverine_damage_costs</code></a> by <a href="#var__accreu_noadaptation::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_noadaptation::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-31-1"><a href="#__codelineno-31-1" id="__codelineno-31-1" name="__codelineno-31-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-31-2"><a href="#__codelineno-31-2" id="__codelineno-31-2" name="__codelineno-31-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-31-3"><a href="#__codelineno-31-3" id="__codelineno-31-3" name="__codelineno-31-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'noadaptation'</span>
+</span></span><span id="__span-31-4"><a href="#__codelineno-31-4" id="__codelineno-31-4" name="__codelineno-31-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_riverine_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_riverine_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_riverine_damage_costs"></span></p>
+<p></p><p>Residual damages from riverine flooding, after adaptation. If <code>noadaptation</code> is chosen, this variable represents the gross damages.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_sectoral::riverine_damage_costs"><code>riverine_damage_costs</code></a> by <a href="#var__accreu_sectoral::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_sectoral::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a href="#__codelineno-32-1" id="__codelineno-32-1" name="__codelineno-32-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-32-2"><a href="#__codelineno-32-2" id="__codelineno-32-2" name="__codelineno-32-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-32-3"><a href="#__codelineno-32-3" id="__codelineno-32-3" name="__codelineno-32-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-32-4"><a href="#__codelineno-32-4" id="__codelineno-32-4" name="__codelineno-32-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_riverine_damage_costs_gross</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_riverine_damage_costs_gross"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_riverine_damage_costs_gross"></span></p>
+<p></p><p>Gross damages from riverine flooding, without adaptation.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_sectoral::riverine_damage_costs_gross"><code>riverine_damage_costs_gross</code></a> by <a href="#var__accreu_sectoral::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_sectoral::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-33-1"><a href="#__codelineno-33-1" id="__codelineno-33-1" name="__codelineno-33-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-33-2"><a href="#__codelineno-33-2" id="__codelineno-33-2" name="__codelineno-33-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-33-3"><a href="#__codelineno-33-3" id="__codelineno-33-3" name="__codelineno-33-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-33-4"><a href="#__codelineno-33-4" id="__codelineno-33-4" name="__codelineno-33-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_slr_adaptation_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_slr_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_slr_adaptation_costs"></span></p>
+<p></p><p>Adaptation costs for sea-level rise, as a fraction of GDP.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Sum <a href="#var__accreu_sectoral::slr_adaptation_costs_abs"><code>slr_adaptation_costs_abs</code></a> across regions and divide by <a href="#var__accreu_sectoral::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-34-1"><a href="#__codelineno-34-1" id="__codelineno-34-1" name="__codelineno-34-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-34-2"><a href="#__codelineno-34-2" id="__codelineno-34-2" name="__codelineno-34-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-34-3"><a href="#__codelineno-34-3" id="__codelineno-34-3" name="__codelineno-34-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-34-4"><a href="#__codelineno-34-4" id="__codelineno-34-4" name="__codelineno-34-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_slr_adaptation_level</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_slr_adaptation_level"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_slr_adaptation_level"></span></p>
+<p></p><p>Adaptation level for sea-level rise, as a fraction of gross damages. 0 means that no damages are avoided, while 1 means that all damages are avoided.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_gross_damages</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Average <a href="#var__accreu_sectoral::slr_adaptation_level"><code>slr_adaptation_level</code></a> across regions, weighting by <a href="#var__accreu_sectoral::slr_damage_costs_gross"><code>slr_damage_costs_gross</code></a> times <a href="#var__accreu_sectoral::GDP_gross"><code>GDP_gross</code></a>. The result is undefined when global gross damages are zero.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-35-1"><a href="#__codelineno-35-1" id="__codelineno-35-1" name="__codelineno-35-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-35-2"><a href="#__codelineno-35-2" id="__codelineno-35-2" name="__codelineno-35-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-35-3"><a href="#__codelineno-35-3" id="__codelineno-35-3" name="__codelineno-35-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-35-4"><a href="#__codelineno-35-4" id="__codelineno-35-4" name="__codelineno-35-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_slr_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--global_slr_damage_costs"></span></p>
+<p></p><p>Gross damages from sea-level rise, without adaptation</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::slr_damage_costs"><code>slr_damage_costs</code></a> by <a href="#var__accreu_noadaptation::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_noadaptation::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-36-1"><a href="#__codelineno-36-1" id="__codelineno-36-1" name="__codelineno-36-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-36-2"><a href="#__codelineno-36-2" id="__codelineno-36-2" name="__codelineno-36-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-36-3"><a href="#__codelineno-36-3" id="__codelineno-36-3" name="__codelineno-36-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'noadaptation'</span>
+</span></span><span id="__span-36-4"><a href="#__codelineno-36-4" id="__codelineno-36-4" name="__codelineno-36-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_slr_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_slr_damage_costs"></span></p>
+<p></p><p>Residual damages from sea-level rise, after adaptation. If <code>noadaptation</code> is chosen, this variable represents the gross damages.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_sectoral::slr_damage_costs"><code>slr_damage_costs</code></a> by <a href="#var__accreu_sectoral::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_sectoral::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-37-1"><a href="#__codelineno-37-1" id="__codelineno-37-1" name="__codelineno-37-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-37-2"><a href="#__codelineno-37-2" id="__codelineno-37-2" name="__codelineno-37-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-37-3"><a href="#__codelineno-37-3" id="__codelineno-37-3" name="__codelineno-37-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-37-4"><a href="#__codelineno-37-4" id="__codelineno-37-4" name="__codelineno-37-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_slr_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-coacch--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_ability_to_pay--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_cumulative_per_cap--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_mitigation_costs--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_total_costs--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_per_cap_convergence--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-emissiontrade--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-financialtransfer_globaldamagepool--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-objective_globalcosts--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_cost_minimising--global_slr_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_inequal_aversion_general--global_slr_damage_costs"></span></p>
+<p></p><p>Regional sea-level-rise damages as a fraction of gross GDP, relative to initial sea level. Includes adaptation costs when optimal-adaptation curves are selected; zero when combined damage curves are used.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__coacch::slr_damage_costs"><code>slr_damage_costs</code></a> by <a href="#var__coacch::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__coacch::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-38-1"><a href="#__codelineno-38-1" id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-38-2"><a href="#__codelineno-38-2" id="__codelineno-38-2" name="__codelineno-38-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'COACCH'</span>
+</span></span><span id="__span-38-3"><a href="#__codelineno-38-3" id="__codelineno-38-3" name="__codelineno-38-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">global_slr_damage_costs_gross</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--global_slr_damage_costs_gross"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--global_slr_damage_costs_gross"></span></p>
+<p></p><p>Gross damages from sea-level rise, without adaptation</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_GDP</code></li>
+<li>Dimensions: <code>t</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_sectoral::slr_damage_costs_gross"><code>slr_damage_costs_gross</code></a> by <a href="#var__accreu_sectoral::GDP_gross"><code>GDP_gross</code></a> in each region, sum across regions and divide by <a href="#var__accreu_sectoral::global_GDP_gross"><code>global_GDP_gross</code></a>.</p>
+<p>Available when:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-39-1"><a href="#__codelineno-39-1" id="__codelineno-39-1" name="__codelineno-39-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-39-2"><a href="#__codelineno-39-2" id="__codelineno-39-2" name="__codelineno-39-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-39-3"><a href="#__codelineno-39-3" id="__codelineno-39-3" name="__codelineno-39-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-39-4"><a href="#__codelineno-39-4" id="__codelineno-39-4" name="__codelineno-39-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+</span></code></pre></div>
 </div>
 <div class="admonition variable">
 <p class="admonition-title">global_welfare</p>
@@ -2678,6 +3129,16 @@
 </ul>
 </div>
 <div class="admonition variable">
+<p class="admonition-title">indirect_adaptation_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-coacch--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_ability_to_pay--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_cumulative_per_cap--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_mitigation_costs--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_total_costs--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_per_cap_convergence--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-emissiontrade--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-financialtransfer_globaldamagepool--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-objective_globalcosts--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_cost_minimising--indirect_adaptation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_inequal_aversion_general--indirect_adaptation_costs"></span></p>
+<p></p><p>Indirect costs attributed to adaptation, as a fraction of baseline GDP.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_baseline_GDP</code></li>
+<li>Dimensions: <code>t, regions</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::indirect_costs"><code>indirect_costs</code></a> by the adaptation share of cumulative direct costs (<a href="#var__accreu_noadaptation::damage_costs_abs"><code>damage_costs_abs</code></a>, <a href="#var__accreu_noadaptation::mitigation_costs_abs"><code>mitigation_costs_abs</code></a>, <code>adaptation_costs_abs</code>). Each earlier period contributes its annual costs times its duration. Attribution starts at zero and is zero when cumulative direct costs are zero. Damage and adaptation contributions are zero when damages are ignored. Missing adaptation costs count as zero.</p>
+</div>
+<div class="admonition variable">
 <p class="admonition-title">indirect_costs</p>
 <p><span class="variable_anchor" id="variable-accreu_noadaptation--indirect_costs"></span><span class="variable_anchor" id="variable-accreu_sectoral--indirect_costs"></span><span class="variable_anchor" id="variable-accreu_sectoral_no_mortality_monetisation--indirect_costs"></span><span class="variable_anchor" id="variable-coacch--indirect_costs"></span><span class="variable_anchor" id="variable-effortsharing_ability_to_pay--indirect_costs"></span><span class="variable_anchor" id="variable-effortsharing_equal_cumulative_per_cap--indirect_costs"></span><span class="variable_anchor" id="variable-effortsharing_equal_mitigation_costs--indirect_costs"></span><span class="variable_anchor" id="variable-effortsharing_equal_total_costs--indirect_costs"></span><span class="variable_anchor" id="variable-effortsharing_per_cap_convergence--indirect_costs"></span><span class="variable_anchor" id="variable-emissiontrade--indirect_costs"></span><span class="variable_anchor" id="variable-financialtransfer_globaldamagepool--indirect_costs"></span><span class="variable_anchor" id="variable-objective_globalcosts--indirect_costs"></span><span class="variable_anchor" id="variable-welfare_cost_minimising--indirect_costs"></span><span class="variable_anchor" id="variable-welfare_inequal_aversion_general--indirect_costs"></span></p>
 <p></p><p>Regional GDP loss beyond direct costs, expressed as a fraction of baseline GDP. Includes effects of reduced capital accumulation.</p><p></p>
@@ -2685,6 +3146,26 @@
 <li>Units: <code>fraction_of_baseline_GDP</code></li>
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">indirect_damage_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-coacch--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_ability_to_pay--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_cumulative_per_cap--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_mitigation_costs--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_total_costs--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_per_cap_convergence--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-emissiontrade--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-financialtransfer_globaldamagepool--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-objective_globalcosts--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_cost_minimising--indirect_damage_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_inequal_aversion_general--indirect_damage_costs"></span></p>
+<p></p><p>Indirect costs attributed to damage, as a fraction of baseline GDP.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_baseline_GDP</code></li>
+<li>Dimensions: <code>t, regions</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::indirect_costs"><code>indirect_costs</code></a> by the damage share of cumulative direct costs (<a href="#var__accreu_noadaptation::damage_costs_abs"><code>damage_costs_abs</code></a>, <a href="#var__accreu_noadaptation::mitigation_costs_abs"><code>mitigation_costs_abs</code></a>, <code>adaptation_costs_abs</code>). Each earlier period contributes its annual costs times its duration. Attribution starts at zero and is zero when cumulative direct costs are zero. Damage and adaptation contributions are zero when damages are ignored. Missing adaptation costs count as zero.</p>
+</div>
+<div class="admonition variable">
+<p class="admonition-title">indirect_mitigation_costs</p>
+<p><span class="variable_anchor" data-export-derived="" id="variable-accreu_noadaptation--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-accreu_sectoral_no_mortality_monetisation--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-coacch--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_ability_to_pay--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_cumulative_per_cap--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_mitigation_costs--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_equal_total_costs--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-effortsharing_per_cap_convergence--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-emissiontrade--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-financialtransfer_globaldamagepool--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-objective_globalcosts--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_cost_minimising--indirect_mitigation_costs"></span><span class="variable_anchor" data-export-derived="" id="variable-welfare_inequal_aversion_general--indirect_mitigation_costs"></span></p>
+<p></p><p>Indirect costs attributed to mitigation, as a fraction of baseline GDP.</p><p></p>
+<ul>
+<li>Units: <code>fraction_of_baseline_GDP</code></li>
+<li>Dimensions: <code>t, regions</code></li>
+</ul>
+<p>Calculated when results are exported. Multiply <a href="#var__accreu_noadaptation::indirect_costs"><code>indirect_costs</code></a> by the mitigation share of cumulative direct costs (<a href="#var__accreu_noadaptation::damage_costs_abs"><code>damage_costs_abs</code></a>, <a href="#var__accreu_noadaptation::mitigation_costs_abs"><code>mitigation_costs_abs</code></a>, <code>adaptation_costs_abs</code>). Each earlier period contributes its annual costs times its duration. Attribution starts at zero and is zero when cumulative direct costs are zero. Damage and adaptation contributions are zero when damages are ignored. Missing adaptation costs count as zero.</p>
 </div>
 <div class="admonition variable">
 <p class="admonition-title">investments</p>
@@ -2704,10 +3185,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-15-2"><a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-15-3"><a href="#__codelineno-15-3" id="__codelineno-15-3" name="__codelineno-15-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-15-4"><a href="#__codelineno-15-4" id="__codelineno-15-4" name="__codelineno-15-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-40-1"><a href="#__codelineno-40-1" id="__codelineno-40-1" name="__codelineno-40-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-40-2"><a href="#__codelineno-40-2" id="__codelineno-40-2" name="__codelineno-40-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-40-3"><a href="#__codelineno-40-3" id="__codelineno-40-3" name="__codelineno-40-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-40-4"><a href="#__codelineno-40-4" id="__codelineno-40-4" name="__codelineno-40-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2719,10 +3200,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-16-2"><a href="#__codelineno-16-2" id="__codelineno-16-2" name="__codelineno-16-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-16-3"><a href="#__codelineno-16-3" id="__codelineno-16-3" name="__codelineno-16-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-16-4"><a href="#__codelineno-16-4" id="__codelineno-16-4" name="__codelineno-16-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-41-1"><a href="#__codelineno-41-1" id="__codelineno-41-1" name="__codelineno-41-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-41-2"><a href="#__codelineno-41-2" id="__codelineno-41-2" name="__codelineno-41-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-41-3"><a href="#__codelineno-41-3" id="__codelineno-41-3" name="__codelineno-41-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-41-4"><a href="#__codelineno-41-4" id="__codelineno-41-4" name="__codelineno-41-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2734,10 +3215,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-17-2"><a href="#__codelineno-17-2" id="__codelineno-17-2" name="__codelineno-17-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-17-3"><a href="#__codelineno-17-3" id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-17-4"><a href="#__codelineno-17-4" id="__codelineno-17-4" name="__codelineno-17-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-42-1"><a href="#__codelineno-42-1" id="__codelineno-42-1" name="__codelineno-42-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-42-2"><a href="#__codelineno-42-2" id="__codelineno-42-2" name="__codelineno-42-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-42-3"><a href="#__codelineno-42-3" id="__codelineno-42-3" name="__codelineno-42-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-42-4"><a href="#__codelineno-42-4" id="__codelineno-42-4" name="__codelineno-42-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2749,9 +3230,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-18-2"><a href="#__codelineno-18-2" id="__codelineno-18-2" name="__codelineno-18-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-18-3"><a href="#__codelineno-18-3" id="__codelineno-18-3" name="__codelineno-18-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-43-1"><a href="#__codelineno-43-1" id="__codelineno-43-1" name="__codelineno-43-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-43-2"><a href="#__codelineno-43-2" id="__codelineno-43-2" name="__codelineno-43-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-43-3"><a href="#__codelineno-43-3" id="__codelineno-43-3" name="__codelineno-43-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2763,9 +3244,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-19-2"><a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-19-3"><a href="#__codelineno-19-3" id="__codelineno-19-3" name="__codelineno-19-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-44-1"><a href="#__codelineno-44-1" id="__codelineno-44-1" name="__codelineno-44-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-44-2"><a href="#__codelineno-44-2" id="__codelineno-44-2" name="__codelineno-44-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-44-3"><a href="#__codelineno-44-3" id="__codelineno-44-3" name="__codelineno-44-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2777,9 +3258,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-20-2"><a href="#__codelineno-20-2" id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-20-3"><a href="#__codelineno-20-3" id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-45-1"><a href="#__codelineno-45-1" id="__codelineno-45-1" name="__codelineno-45-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-45-2"><a href="#__codelineno-45-2" id="__codelineno-45-2" name="__codelineno-45-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-45-3"><a href="#__codelineno-45-3" id="__codelineno-45-3" name="__codelineno-45-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2791,10 +3272,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-21-2"><a href="#__codelineno-21-2" id="__codelineno-21-2" name="__codelineno-21-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-21-3"><a href="#__codelineno-21-3" id="__codelineno-21-3" name="__codelineno-21-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-21-4"><a href="#__codelineno-21-4" id="__codelineno-21-4" name="__codelineno-21-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-46-1"><a href="#__codelineno-46-1" id="__codelineno-46-1" name="__codelineno-46-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-46-2"><a href="#__codelineno-46-2" id="__codelineno-46-2" name="__codelineno-46-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-46-3"><a href="#__codelineno-46-3" id="__codelineno-46-3" name="__codelineno-46-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-46-4"><a href="#__codelineno-46-4" id="__codelineno-46-4" name="__codelineno-46-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2806,9 +3287,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a href="#__codelineno-22-1" id="__codelineno-22-1" name="__codelineno-22-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-22-2"><a href="#__codelineno-22-2" id="__codelineno-22-2" name="__codelineno-22-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-22-3"><a href="#__codelineno-22-3" id="__codelineno-22-3" name="__codelineno-22-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-47-1"><a href="#__codelineno-47-1" id="__codelineno-47-1" name="__codelineno-47-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-47-2"><a href="#__codelineno-47-2" id="__codelineno-47-2" name="__codelineno-47-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-47-3"><a href="#__codelineno-47-3" id="__codelineno-47-3" name="__codelineno-47-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2838,9 +3319,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a href="#__codelineno-23-1" id="__codelineno-23-1" name="__codelineno-23-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-23-2"><a href="#__codelineno-23-2" id="__codelineno-23-2" name="__codelineno-23-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-23-3"><a href="#__codelineno-23-3" id="__codelineno-23-3" name="__codelineno-23-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-48-1"><a href="#__codelineno-48-1" id="__codelineno-48-1" name="__codelineno-48-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-48-2"><a href="#__codelineno-48-2" id="__codelineno-48-2" name="__codelineno-48-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-48-3"><a href="#__codelineno-48-3" id="__codelineno-48-3" name="__codelineno-48-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2852,9 +3333,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a href="#__codelineno-24-1" id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-24-2"><a href="#__codelineno-24-2" id="__codelineno-24-2" name="__codelineno-24-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'emissiontrade module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'emissiontrade'</span>
-</span></span><span id="__span-24-3"><a href="#__codelineno-24-3" id="__codelineno-24-3" name="__codelineno-24-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-49-1"><a href="#__codelineno-49-1" id="__codelineno-49-1" name="__codelineno-49-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-49-2"><a href="#__codelineno-49-2" id="__codelineno-49-2" name="__codelineno-49-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'emissiontrade module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'emissiontrade'</span>
+</span></span><span id="__span-49-3"><a href="#__codelineno-49-3" id="__codelineno-49-3" name="__codelineno-49-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2893,9 +3374,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a href="#__codelineno-25-1" id="__codelineno-25-1" name="__codelineno-25-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-25-2"><a href="#__codelineno-25-2" id="__codelineno-25-2" name="__codelineno-25-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-25-3"><a href="#__codelineno-25-3" id="__codelineno-25-3" name="__codelineno-25-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-50-1"><a href="#__codelineno-50-1" id="__codelineno-50-1" name="__codelineno-50-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-50-2"><a href="#__codelineno-50-2" id="__codelineno-50-2" name="__codelineno-50-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-50-3"><a href="#__codelineno-50-3" id="__codelineno-50-3" name="__codelineno-50-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2907,10 +3388,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a href="#__codelineno-26-1" id="__codelineno-26-1" name="__codelineno-26-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-26-2"><a href="#__codelineno-26-2" id="__codelineno-26-2" name="__codelineno-26-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-26-3"><a href="#__codelineno-26-3" id="__codelineno-26-3" name="__codelineno-26-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'monetise_mortality'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-</span></span><span id="__span-26-4"><a href="#__codelineno-26-4" id="__codelineno-26-4" name="__codelineno-26-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-51-1"><a href="#__codelineno-51-1" id="__codelineno-51-1" name="__codelineno-51-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-51-2"><a href="#__codelineno-51-2" id="__codelineno-51-2" name="__codelineno-51-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-51-3"><a href="#__codelineno-51-3" id="__codelineno-51-3" name="__codelineno-51-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'monetise_mortality'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+</span></span><span id="__span-51-4"><a href="#__codelineno-51-4" id="__codelineno-51-4" name="__codelineno-51-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2922,10 +3403,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a href="#__codelineno-27-1" id="__codelineno-27-1" name="__codelineno-27-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-27-2"><a href="#__codelineno-27-2" id="__codelineno-27-2" name="__codelineno-27-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-27-3"><a href="#__codelineno-27-3" id="__codelineno-27-3" name="__codelineno-27-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'monetise_mortality'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-</span></span><span id="__span-27-4"><a href="#__codelineno-27-4" id="__codelineno-27-4" name="__codelineno-27-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-52-1"><a href="#__codelineno-52-1" id="__codelineno-52-1" name="__codelineno-52-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-52-2"><a href="#__codelineno-52-2" id="__codelineno-52-2" name="__codelineno-52-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-52-3"><a href="#__codelineno-52-3" id="__codelineno-52-3" name="__codelineno-52-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'monetise_mortality'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+</span></span><span id="__span-52-4"><a href="#__codelineno-52-4" id="__codelineno-52-4" name="__codelineno-52-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2937,9 +3418,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a href="#__codelineno-28-1" id="__codelineno-28-1" name="__codelineno-28-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-28-2"><a href="#__codelineno-28-2" id="__codelineno-28-2" name="__codelineno-28-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-28-3"><a href="#__codelineno-28-3" id="__codelineno-28-3" name="__codelineno-28-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-53-1"><a href="#__codelineno-53-1" id="__codelineno-53-1" name="__codelineno-53-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-53-2"><a href="#__codelineno-53-2" id="__codelineno-53-2" name="__codelineno-53-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-53-3"><a href="#__codelineno-53-3" id="__codelineno-53-3" name="__codelineno-53-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2951,9 +3432,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a href="#__codelineno-29-1" id="__codelineno-29-1" name="__codelineno-29-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-29-2"><a href="#__codelineno-29-2" id="__codelineno-29-2" name="__codelineno-29-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-29-3"><a href="#__codelineno-29-3" id="__codelineno-29-3" name="__codelineno-29-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-54-1"><a href="#__codelineno-54-1" id="__codelineno-54-1" name="__codelineno-54-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-54-2"><a href="#__codelineno-54-2" id="__codelineno-54-2" name="__codelineno-54-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-54-3"><a href="#__codelineno-54-3" id="__codelineno-54-3" name="__codelineno-54-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2965,10 +3446,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><a href="#__codelineno-30-1" id="__codelineno-30-1" name="__codelineno-30-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-30-2"><a href="#__codelineno-30-2" id="__codelineno-30-2" name="__codelineno-30-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-30-3"><a href="#__codelineno-30-3" id="__codelineno-30-3" name="__codelineno-30-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'monetise_mortality'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-</span></span><span id="__span-30-4"><a href="#__codelineno-30-4" id="__codelineno-30-4" name="__codelineno-30-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-55-1"><a href="#__codelineno-55-1" id="__codelineno-55-1" name="__codelineno-55-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-55-2"><a href="#__codelineno-55-2" id="__codelineno-55-2" name="__codelineno-55-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-55-3"><a href="#__codelineno-55-3" id="__codelineno-55-3" name="__codelineno-55-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'monetise_mortality'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+</span></span><span id="__span-55-4"><a href="#__codelineno-55-4" id="__codelineno-55-4" name="__codelineno-55-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2980,10 +3461,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-31-1"><a href="#__codelineno-31-1" id="__codelineno-31-1" name="__codelineno-31-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-31-2"><a href="#__codelineno-31-2" id="__codelineno-31-2" name="__codelineno-31-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-31-3"><a href="#__codelineno-31-3" id="__codelineno-31-3" name="__codelineno-31-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'monetise_mortality'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
-</span></span><span id="__span-31-4"><a href="#__codelineno-31-4" id="__codelineno-31-4" name="__codelineno-31-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-56-1"><a href="#__codelineno-56-1" id="__codelineno-56-1" name="__codelineno-56-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-56-2"><a href="#__codelineno-56-2" id="__codelineno-56-2" name="__codelineno-56-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-56-3"><a href="#__codelineno-56-3" id="__codelineno-56-3" name="__codelineno-56-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'monetise_mortality'</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+</span></span><span id="__span-56-4"><a href="#__codelineno-56-4" id="__codelineno-56-4" name="__codelineno-56-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -2995,9 +3476,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a href="#__codelineno-32-1" id="__codelineno-32-1" name="__codelineno-32-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-32-2"><a href="#__codelineno-32-2" id="__codelineno-32-2" name="__codelineno-32-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'COACCH'</span>
-</span></span><span id="__span-32-3"><a href="#__codelineno-32-3" id="__codelineno-32-3" name="__codelineno-32-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-57-1"><a href="#__codelineno-57-1" id="__codelineno-57-1" name="__codelineno-57-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-57-2"><a href="#__codelineno-57-2" id="__codelineno-57-2" name="__codelineno-57-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'COACCH'</span>
+</span></span><span id="__span-57-3"><a href="#__codelineno-57-3" id="__codelineno-57-3" name="__codelineno-57-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -3045,10 +3526,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-33-1"><a href="#__codelineno-33-1" id="__codelineno-33-1" name="__codelineno-33-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-33-2"><a href="#__codelineno-33-2" id="__codelineno-33-2" name="__codelineno-33-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-33-3"><a href="#__codelineno-33-3" id="__codelineno-33-3" name="__codelineno-33-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-33-4"><a href="#__codelineno-33-4" id="__codelineno-33-4" name="__codelineno-33-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-58-1"><a href="#__codelineno-58-1" id="__codelineno-58-1" name="__codelineno-58-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-58-2"><a href="#__codelineno-58-2" id="__codelineno-58-2" name="__codelineno-58-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-58-3"><a href="#__codelineno-58-3" id="__codelineno-58-3" name="__codelineno-58-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-58-4"><a href="#__codelineno-58-4" id="__codelineno-58-4" name="__codelineno-58-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -3060,10 +3541,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-34-1"><a href="#__codelineno-34-1" id="__codelineno-34-1" name="__codelineno-34-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-34-2"><a href="#__codelineno-34-2" id="__codelineno-34-2" name="__codelineno-34-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-34-3"><a href="#__codelineno-34-3" id="__codelineno-34-3" name="__codelineno-34-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-34-4"><a href="#__codelineno-34-4" id="__codelineno-34-4" name="__codelineno-34-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-59-1"><a href="#__codelineno-59-1" id="__codelineno-59-1" name="__codelineno-59-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-59-2"><a href="#__codelineno-59-2" id="__codelineno-59-2" name="__codelineno-59-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-59-3"><a href="#__codelineno-59-3" id="__codelineno-59-3" name="__codelineno-59-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-59-4"><a href="#__codelineno-59-4" id="__codelineno-59-4" name="__codelineno-59-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -3075,10 +3556,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-35-1"><a href="#__codelineno-35-1" id="__codelineno-35-1" name="__codelineno-35-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-35-2"><a href="#__codelineno-35-2" id="__codelineno-35-2" name="__codelineno-35-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-35-3"><a href="#__codelineno-35-3" id="__codelineno-35-3" name="__codelineno-35-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-35-4"><a href="#__codelineno-35-4" id="__codelineno-35-4" name="__codelineno-35-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-60-1"><a href="#__codelineno-60-1" id="__codelineno-60-1" name="__codelineno-60-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-60-2"><a href="#__codelineno-60-2" id="__codelineno-60-2" name="__codelineno-60-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-60-3"><a href="#__codelineno-60-3" id="__codelineno-60-3" name="__codelineno-60-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-60-4"><a href="#__codelineno-60-4" id="__codelineno-60-4" name="__codelineno-60-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -3090,9 +3571,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-36-1"><a href="#__codelineno-36-1" id="__codelineno-36-1" name="__codelineno-36-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-36-2"><a href="#__codelineno-36-2" id="__codelineno-36-2" name="__codelineno-36-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-36-3"><a href="#__codelineno-36-3" id="__codelineno-36-3" name="__codelineno-36-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-61-1"><a href="#__codelineno-61-1" id="__codelineno-61-1" name="__codelineno-61-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-61-2"><a href="#__codelineno-61-2" id="__codelineno-61-2" name="__codelineno-61-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-61-3"><a href="#__codelineno-61-3" id="__codelineno-61-3" name="__codelineno-61-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -3104,9 +3585,9 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-37-1"><a href="#__codelineno-37-1" id="__codelineno-37-1" name="__codelineno-37-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-37-2"><a href="#__codelineno-37-2" id="__codelineno-37-2" name="__codelineno-37-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-37-3"><a href="#__codelineno-37-3" id="__codelineno-37-3" name="__codelineno-37-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-62-1"><a href="#__codelineno-62-1" id="__codelineno-62-1" name="__codelineno-62-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-62-2"><a href="#__codelineno-62-2" id="__codelineno-62-2" name="__codelineno-62-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-62-3"><a href="#__codelineno-62-3" id="__codelineno-62-3" name="__codelineno-62-3"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -3118,10 +3599,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-38-1"><a href="#__codelineno-38-1" id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-38-2"><a href="#__codelineno-38-2" id="__codelineno-38-2" name="__codelineno-38-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-38-3"><a href="#__codelineno-38-3" id="__codelineno-38-3" name="__codelineno-38-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-38-4"><a href="#__codelineno-38-4" id="__codelineno-38-4" name="__codelineno-38-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-63-1"><a href="#__codelineno-63-1" id="__codelineno-63-1" name="__codelineno-63-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-63-2"><a href="#__codelineno-63-2" id="__codelineno-63-2" name="__codelineno-63-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-63-3"><a href="#__codelineno-63-3" id="__codelineno-63-3" name="__codelineno-63-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-63-4"><a href="#__codelineno-63-4" id="__codelineno-63-4" name="__codelineno-63-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -3133,10 +3614,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-39-1"><a href="#__codelineno-39-1" id="__codelineno-39-1" name="__codelineno-39-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-39-2"><a href="#__codelineno-39-2" id="__codelineno-39-2" name="__codelineno-39-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-39-3"><a href="#__codelineno-39-3" id="__codelineno-39-3" name="__codelineno-39-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-39-4"><a href="#__codelineno-39-4" id="__codelineno-39-4" name="__codelineno-39-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-64-1"><a href="#__codelineno-64-1" id="__codelineno-64-1" name="__codelineno-64-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-64-2"><a href="#__codelineno-64-2" id="__codelineno-64-2" name="__codelineno-64-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-64-3"><a href="#__codelineno-64-3" id="__codelineno-64-3" name="__codelineno-64-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-64-4"><a href="#__codelineno-64-4" id="__codelineno-64-4" name="__codelineno-64-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -3148,10 +3629,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-40-1"><a href="#__codelineno-40-1" id="__codelineno-40-1" name="__codelineno-40-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-40-2"><a href="#__codelineno-40-2" id="__codelineno-40-2" name="__codelineno-40-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-40-3"><a href="#__codelineno-40-3" id="__codelineno-40-3" name="__codelineno-40-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-40-4"><a href="#__codelineno-40-4" id="__codelineno-40-4" name="__codelineno-40-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-65-1"><a href="#__codelineno-65-1" id="__codelineno-65-1" name="__codelineno-65-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-65-2"><a href="#__codelineno-65-2" id="__codelineno-65-2" name="__codelineno-65-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-65-3"><a href="#__codelineno-65-3" id="__codelineno-65-3" name="__codelineno-65-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-65-4"><a href="#__codelineno-65-4" id="__codelineno-65-4" name="__codelineno-65-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -3163,10 +3644,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-41-1"><a href="#__codelineno-41-1" id="__codelineno-41-1" name="__codelineno-41-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-41-2"><a href="#__codelineno-41-2" id="__codelineno-41-2" name="__codelineno-41-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-41-3"><a href="#__codelineno-41-3" id="__codelineno-41-3" name="__codelineno-41-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-41-4"><a href="#__codelineno-41-4" id="__codelineno-41-4" name="__codelineno-41-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-66-1"><a href="#__codelineno-66-1" id="__codelineno-66-1" name="__codelineno-66-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-66-2"><a href="#__codelineno-66-2" id="__codelineno-66-2" name="__codelineno-66-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-66-3"><a href="#__codelineno-66-3" id="__codelineno-66-3" name="__codelineno-66-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-66-4"><a href="#__codelineno-66-4" id="__codelineno-66-4" name="__codelineno-66-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
@@ -3250,10 +3731,10 @@
 <li>Dimensions: <code>t, regions</code></li>
 </ul>
 <p>Available when:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-42-1"><a href="#__codelineno-42-1" id="__codelineno-42-1" name="__codelineno-42-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
-</span><span id="__span-42-2"><a href="#__codelineno-42-2" id="__codelineno-42-2" name="__codelineno-42-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
-</span></span><span id="__span-42-3"><a href="#__codelineno-42-3" id="__codelineno-42-3" name="__codelineno-42-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
-</span></span><span id="__span-42-4"><a href="#__codelineno-42-4" id="__codelineno-42-4" name="__codelineno-42-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-67-1"><a href="#__codelineno-67-1" id="__codelineno-67-1" name="__codelineno-67-1"></a><span class="n">params</span> <span class="o">=</span> <span class="n">load_params</span><span class="p">()</span>
+</span><span id="__span-67-2"><a href="#__codelineno-67-2" id="__codelineno-67-2" name="__codelineno-67-2"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'model structure'</span><span class="p">][</span><span class="s1">'damage module'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'ACCREU'</span>
+</span></span><span id="__span-67-3"><a href="#__codelineno-67-3" id="__codelineno-67-3" name="__codelineno-67-3"></a><span class="hll"><span class="n">params</span><span class="p">[</span><span class="s1">'economics'</span><span class="p">][</span><span class="s1">'damages'</span><span class="p">][</span><span class="s1">'accreu'</span><span class="p">][</span><span class="s1">'adaptation'</span><span class="p">]</span> <span class="o">=</span> <span class="s1">'sectoral'</span>
+</span></span><span id="__span-67-4"><a href="#__codelineno-67-4" id="__codelineno-67-4" name="__codelineno-67-4"></a><span class="n">model</span> <span class="o">=</span> <span class="n">MIMOSA</span><span class="p">(</span><span class="n">params</span><span class="p">)</span>
 </span></code></pre></div>
 </div>
 <div class="admonition variable">
