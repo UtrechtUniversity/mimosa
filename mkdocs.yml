@@ -55,6 +55,7 @@ nav:
         - "Setting up MIMOSA": workshops/stsi/setup.md
         - "Part A: running MIMOSA": workshops/stsi/part_a.md
         - "Part B: extending MIMOSA": workshops/stsi/part_b.md
+        - "Part B: guided example": workshops/stsi/part_b_guided_example.md
 
 repo_url: https://github.com/UtrechtUniversity/mimosa
 site_url: https://utrechtuniversity.github.io/mimosa/
