@@ -342,6 +342,8 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
     const viewport = panel.querySelector(".dependency-graph-viewport");
     const select = panel.querySelector("select");
     const focusButton = panel.querySelector('[data-action="focus"]');
+    // The dialog is already the enlarged view; its own panel needs no fullscreen button.
+    if (fullscreenButton) fullscreenButton.hidden = !!dialog;
 
     const events = new AbortController();
     try {
@@ -630,7 +632,7 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
             }
         }
     }
-    return { open };
+    return { open, destroy: () => viewer?.destroy() };
 }
 
 let referenceLinkTooltips;
@@ -656,12 +658,12 @@ document$.subscribe(() => {
 
     let dialog;
     let graphReady;
+    let dialogSubset;
     // MathJax creates equation links later, so handle clicks on the page itself.
     const content = document.querySelector(".md-content");
     if (!content) return;
     referenceLinkTooltips = initializeReferenceLinkTooltips(content, pageContext);
-    async function openVariable(hash) {
-        const { context, variable } = parseDependencyLink(hash, pageContext);
+    async function openGraph(context, variable, subset = null) {
         if (!dialog) {
             dialog = document.createElement("dialog");
             dialog.className = "dependency-graph-modal";
@@ -674,10 +676,20 @@ document$.subscribe(() => {
                 <p>Loading dependency graph…</p>`;
             dialog.querySelector("button").addEventListener("click", () => dialog.close());
             document.body.append(dialog);
+        }
+        if (dialogSubset !== subset) {
+            // Rebuild the dialog's panel when the requested variable subset changes.
+            dialogSubset = subset;
+            const previous = graphReady;
             graphReady = (async () => {
+                try { (await previous)?.destroy?.(); } catch (error) { console.error(error); }
                 const page = await loadVariableReference();
                 const graphPanel = page.querySelector("#dependency-graph-viewer").cloneNode(true);
-                dialog.querySelector("p").replaceWith(graphPanel);
+                if (subset) graphPanel.dataset.graphSubset = subset;
+                else delete graphPanel.dataset?.graphSubset;
+                const current = dialog.querySelector("#dependency-graph-viewer");
+                if (current) current.replaceWith(graphPanel);
+                else dialog.querySelector("p").replaceWith(graphPanel);
                 return createDependencyGraphController(graphPanel, page, dialog);
             })();
         }
@@ -691,7 +703,23 @@ document$.subscribe(() => {
             if (message) message.textContent = "The graph could not be loaded. Please try the variable reference page.";
         }
     }
+    async function openVariable(hash) {
+        const { context, variable } = parseDependencyLink(hash, pageContext);
+        await openGraph(context, variable);
+    }
     content.addEventListener("click", event => {
+        // The embedded graph's fullscreen button opens the same dialog as a variable
+        // link, keeping the panel's context, variable subset and current selection.
+        const fullscreen = event.target.closest('button[data-action="fullscreen"]');
+        if (fullscreen) {
+            const graphPanel = fullscreen.closest("#dependency-graph-viewer");
+            if (graphPanel && event.button === 0) {
+                event.preventDefault();
+                const variable = new URLSearchParams(location.search).get("graph_variable");
+                openGraph(graphPanel.dataset.variableContext, variable, graphPanel.dataset.graphSubset || null);
+            }
+            return;
+        }
         const link = event.target.closest('a[href*="#var__"]');
         if (!link || !link.hash.startsWith("#var__")) return;
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

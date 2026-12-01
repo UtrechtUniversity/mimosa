@@ -276,9 +276,19 @@ each names its context and a Python file mapping variable names to card set
 numbers (see `docs/workshops/stsi/list_variables_stsi.py`). The subset graph is
 generated automatically from the full dependency analysis: dependencies that run
 through a removed variable are drawn directly between the remaining ones, so
-a -> b -> c with only a and c kept shows a -> c. Nodes are coloured by card set
+a -> b -> c with only a and c kept shows a -> c. A shortcut is only kept when it
+shortens the connection, i.e. when the path through removed nodes is shorter than
+any path using the remaining nodes; this avoids spurious direct edges that a kept
+path already shows (for example `GDP_net -> mitigation_costs` via the baseline
+chain). Nodes are coloured by card set
 through the `set-N` SVG class; the palette is defined once as the `--set-N`
 custom properties in `docs/assets/extra.css`, which also style the legend.
+
+The panel toolbar's fullscreen button (`data-action="fullscreen"`) opens the same
+dialog as a variable link, keeping the panel's context and variable subset (so on
+a subset page the dialog shows the subset graph, not the full one) and the current
+node selected. Plain variable links open the dialog without the subset. The button
+is hidden inside the dialog itself.
 
 Activate the `accreu` Conda environment, then run:
 

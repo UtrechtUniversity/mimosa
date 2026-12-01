@@ -15,7 +15,7 @@ variables = {
     "labourprod_damage_costs_gross": 2,
     "labourprod_damage_costs_net": 2,
     "market_and_non_market_damage_costs": 6,
-    "mitigation_costs": 5,
+    "mitigation_costs_abs": 5,
     "mitigation_level": 5,
     "mortality_cold_related": 6,
     "mortality_damage_costs": 6,

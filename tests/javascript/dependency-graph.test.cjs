@@ -376,6 +376,7 @@ for (const prefix of ["", "/mimosa"]) {
             const click = Object.assign(new Event("click", { cancelable: true }), { button: 0 });
             Object.defineProperty(click, "target", { value: {
                 closest(selector) {
+                    if (selector === 'button[data-action="fullscreen"]') return null;
                     assert.equal(selector, 'a[href*="#var__"]');
                     return link;
                 },
@@ -475,9 +476,11 @@ test("an embedded graph reuses local variable cards or fetches the reference pag
         let onPage;
         const requests = [];
         const selections = [];
-        const graphPanel = { cloneNode() { return this; } };
-        const referencePage = { parsed: true };
+        const graphPanel = { dataset: { variableContext: "accreu_sectoral_solver_adapt", graphSubset: "stsi_variable_subset" }, cloneNode() { return this; } };
+        const referencePage = { parsed: true, dataset: {}, querySelector: () => referencePage, cloneNode: () => referencePage };
         const content = element();
+        const dialog = element({ button: element(), p: { replaceWith() {} } });
+        dialog.showModal = () => { dialog.open = true; };
         const context = {
             URL, URLSearchParams, console,
             location: { href: "https://example.org/mimosa/workshops/stsi/solution_tutorial_cards/", hash: "", search: "" },
@@ -494,12 +497,12 @@ test("an embedded graph reuses local variable cards or fetches the reference pag
                     }
                     return null;
                 },
-                createElement: () => element(),
+                createElement: () => dialog,
                 body: { append() {} },
             },
             fetch: async url => {
                 requests.push(String(url));
-                return { ok: true, text: async () => "reference page" };
+                return { ok: true, text: async () => "reference page", json: async () => ({}) };
             },
             DOMParser: class { parseFromString() { return referencePage; } },
         };
@@ -520,6 +523,36 @@ test("an embedded graph reuses local variable cards or fetches the reference pag
         assert.equal(controllers[0].reference === (localCards ? context.document : referencePage), true);
         assert.deepEqual(requests, localCards ? [] : ["https://example.org/mimosa/variables/"]);
         assert.deepEqual(selections, [["accreu_sectoral_solver_adapt", null]]);
+
+        // The fullscreen button opens the modal with the panel's context and selection.
+        context.location.search = "?graph_variable=shared";
+        const button = { closest: selector => selector === "#dependency-graph-viewer" ? graphPanel : null };
+        const click = Object.assign(new Event("click", { cancelable: true }), { button: 0 });
+        Object.defineProperty(click, "target", { value: {
+            closest: selector => selector === 'button[data-action="fullscreen"]' ? button : null,
+        } });
+        content.dispatchEvent(click);
+        await new Promise(setImmediate);
+        await new Promise(setImmediate);
+        await new Promise(setImmediate);
+        assert.equal(click.defaultPrevented, true);
+        assert.deepEqual(selections.at(-1), ["accreu_sectoral_solver_adapt", "shared"]);
+        assert.equal(controllers.at(-1).dialog, dialog);
+        // The dialog's graph keeps the page panel's variable subset.
+        assert.equal(controllers.at(-1).panel.dataset.graphSubset, "stsi_variable_subset");
+
+        // A plain variable link reopens the dialog without the subset.
+        const link = { hash: "#var__accreu_sectoral_solver_adapt::shared" };
+        const linkClick = Object.assign(new Event("click", { cancelable: true }), { button: 0 });
+        Object.defineProperty(linkClick, "target", { value: {
+            closest: selector => selector === 'a[href*="#var__"]' ? link : null,
+        } });
+        content.dispatchEvent(linkClick);
+        await new Promise(setImmediate);
+        await new Promise(setImmediate);
+        await new Promise(setImmediate);
+        assert.deepEqual(selections.at(-1), ["accreu_sectoral_solver_adapt", "shared"]);
+        assert.equal(controllers.at(-1).panel.dataset.graphSubset, undefined);
     }
 });
 

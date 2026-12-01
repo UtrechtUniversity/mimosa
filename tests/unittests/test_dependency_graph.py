@@ -98,24 +98,43 @@ def test_configuration_example_only_sets_overrides_and_is_executable():
 
 def test_subset_graph_keeps_listed_variables_and_shortcuts_removed_ones():
     graph = nx.DiGraph()
-    for node in ["a", "b", "c", "d", "e"]:
+    for node in ["a", "b", "c", "d", "e", "x"]:
         graph.add_node(node, has_equation=True)
     graph.add_edge("a", "b", type="dependency")
     graph.add_edge("b", "c", type="dependency")
     graph.add_edge("c", "d", type="prev_time_dependency")
     graph.add_edge("a", "e", type="dependency")
+    graph.add_edge("a", "x", type="dependency")
+    graph.add_edge("x", "d", type="dependency")
 
-    sub = subset_graph(graph, {"a": 1, "c": 2, "e": 3})
+    sub = subset_graph(graph, {"a": 1, "c": 2, "e": 3, "d": 4})
 
-    assert set(sub) == {"a", "c", "e"}
-    # b and d are removed, so a -> c is drawn directly and c -> d disappears.
+    assert set(sub) == {"a", "c", "d", "e"}
+    # b is removed and no kept-only path a -> c exists, so a -> c is drawn directly.
     assert ("a", "c") in sub.edges
     assert sub.edges["a", "c"]["type"] == "dependency"
     assert ("a", "e") in sub.edges
-    assert ("c", "d") not in sub.edges
+    assert ("c", "d") in sub.edges
     assert all(data.get("type") for _, _, data in sub.edges(data=True))
     with pytest.raises(ValueError, match="missing from the graph"):
         subset_graph(graph, {"a": 1, "nope": 2})
+
+
+def test_subset_graph_skips_shortcut_when_a_kept_path_is_no_longer():
+    graph = nx.DiGraph()
+    for node in ["a", "b", "c", "d", "x"]:
+        graph.add_node(node, has_equation=True)
+    graph.add_edge("a", "c", type="dependency")
+    graph.add_edge("c", "d", type="dependency")
+    graph.add_edge("a", "x", type="dependency")
+    graph.add_edge("x", "d", type="dependency")
+
+    sub = subset_graph(graph, {"a": 1, "c": 2, "d": 3})
+
+    # a -> x -> d would shortcut through the removed x, but the kept path
+    # a -> c -> d is equally short, so no spurious direct a -> d is added.
+    assert ("a", "d") not in sub.edges
+    assert ("a", "c") in sub.edges and ("c", "d") in sub.edges
 
 
 def test_subset_graph_avoids_self_loops_through_removed_nodes():
@@ -148,6 +167,19 @@ def test_render_with_card_sets_colours_nodes_by_set():
     assert "set-1" in classes["a"]
     assert "set-6" in classes["b"]
     assert "control" not in classes["a"]
+
+
+def test_viewer_panel_has_context_subset_and_fullscreen_button():
+    from docs.scripts.generate_dependency_graph import render_dependency_graph_viewer
+
+    plain = render_dependency_graph_viewer("coacch")
+    assert 'data-variable-context="coacch"' in plain
+    assert "data-graph-subset" not in plain
+    assert 'data-action="fullscreen"' in plain
+
+    subset = render_dependency_graph_viewer("accreu_sectoral_solver_adapt", "stsi_variable_subset")
+    assert 'data-variable-context="accreu_sectoral_solver_adapt"' in subset
+    assert 'data-graph-subset="stsi_variable_subset"' in subset
 
 
 def test_stsi_subset_file_matches_its_documentation_context():

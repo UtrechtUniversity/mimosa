@@ -6,7 +6,9 @@ constraints are inspected; no simulation or optimisation is performed.
 
 import importlib.util
 import json
+import math
 import os
+from collections import deque
 from functools import lru_cache
 from types import SimpleNamespace
 from typing import Optional
@@ -66,8 +68,12 @@ def subset_graph(graph, variables: dict):
     """Keep the listed variables, shortcutting dependencies through removed ones.
 
     If a -> b -> c and b is not kept, the subset gains a direct a -> c edge, so
-    dependencies stay visible without the hidden intermediates. Paths through
-    kept nodes are already represented by the kept nodes' own edges.
+    dependencies stay visible without the hidden intermediates. A shortcut u -> v
+    is only kept when it actually shortens the connection: the shortest path from
+    u to v through removed nodes only must be shorter than any path using kept
+    nodes. Otherwise a kept path already displays the dependency at the same or
+    shorter length, and an extra direct edge would only suggest a spurious direct
+    link (for example through the model's baseline chain).
     """
     unknown = set(variables) - set(graph)
     if unknown:
@@ -80,19 +86,26 @@ def subset_graph(graph, variables: dict):
     for source, target, data in graph.edges(data=True):
         if source in keep and target in keep:
             sub.add_edge(source, target, **data)
+    kept_distance = {
+        node: nx.single_source_shortest_path_length(sub, node) for node in keep
+    }
     for source in keep:
-        stack = list(graph.successors(source))
+        # Breadth-first through removed nodes only, stopping at kept nodes.
+        removed_distance = {}
+        queue = deque((successor, 1) for successor in graph.successors(source))
         seen = set()
-        while stack:
-            node = stack.pop()
+        while queue:
+            node, distance = queue.popleft()
             if node in seen:
                 continue
             seen.add(node)
             if node in keep:
-                if node != source and not sub.has_edge(source, node):
-                    sub.add_edge(source, node, type="dependency")
+                removed_distance[node] = distance
             else:
-                stack.extend(graph.successors(node))
+                queue.extend((successor, distance + 1) for successor in graph.successors(node))
+        for target, distance in removed_distance.items():
+            if target != source and distance < kept_distance[source].get(target, math.inf):
+                sub.add_edge(source, target, type="dependency")
     return sub
 
 
@@ -116,6 +129,7 @@ def render_dependency_graph_viewer(context: str = "coacch", subset: Optional[str
         <button type="button" data-action="zoom-in" aria-label="Zoom in">+</button>
         <button type="button" data-action="fit">Fit graph</button>
         <button type="button" data-action="focus">Focus selected</button>
+        <button type="button" data-action="fullscreen" aria-label="Open the graph in a dialog" title="Open in dialog">⤢</button>
       </div>
       <div class="dependency-graph-legend">
         <span class="dependency-control-key">Control variable</span>
