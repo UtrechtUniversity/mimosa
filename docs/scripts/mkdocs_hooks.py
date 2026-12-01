@@ -171,9 +171,30 @@ def markdown_parse_region_defs(markdown):
     return markdown
 
 
+def markdown_parse_dependency_graph(markdown, page):
+    """Embed the interactive dependency graph where the marker appears.
+
+    The page's variable_context frontmatter chooses the graph configuration,
+    exactly as it does for variable links and the modal graph.
+    """
+    marker = generate_dependency_graph.DEPENDENCY_GRAPH_MARKER
+    if marker not in markdown:
+        return markdown
+    context = (page.meta.get("variable_context") if page else None) or "coacch"
+    if context == "default":
+        context = "coacch"
+    if context not in DOCUMENTATION_CONFIGS:
+        source = page.file.src_uri if page else "unknown page"
+        raise ValueError(f"{source}: Unknown variable context {context!r}")
+    return markdown.replace(
+        marker, generate_dependency_graph.render_dependency_graph_viewer(context)
+    )
+
+
 def on_page_markdown(markdown, **kwargs):
 
     markdown = markdown_parse_param_reference(markdown)
+    markdown = markdown_parse_dependency_graph(markdown, kwargs.get("page"))
     markdown = markdown_parse_regional_param_reference(markdown)
     markdown = markdown_parse_time_regional_param_reference(markdown)
     markdown = markdown_parse_parser_types(markdown)

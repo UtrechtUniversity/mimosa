@@ -235,7 +235,7 @@ function initializeReferenceLinkTooltips(content, pageContext) {
     const tooltip = createReferenceTooltip(content, "reference-link-tooltip");
     const events = new AbortController();
     const options = { signal: events.signal };
-    const localReference = content.querySelector("#dependency-graph-viewer") ? document : null;
+    const localReference = content.querySelector(".admonition.variable") ? document : null;
     const localParameters = content.querySelector(".param_anchor") ? document : null;
     let showTimer;
     let requestId = 0;
@@ -632,7 +632,12 @@ document$.subscribe(() => {
     const pageContext = document.querySelector("[data-documentation-context]")?.dataset.documentationContext || "coacch";
     const panel = document.querySelector("#dependency-graph-viewer");
     if (panel) {
-        const controller = createDependencyGraphController(panel, document, null, document.querySelector("#dependency-graph-source"));
+        // Node cards live on the variable reference page, locally when this page is it.
+        const reference = document.querySelector(".admonition.variable")
+            ? Promise.resolve(document)
+            : loadVariableReference();
+        const controller = reference.then(referencePage =>
+            createDependencyGraphController(panel, referencePage, null, document.querySelector("#dependency-graph-source")));
         function selectFromUrl() {
             const query = new URLSearchParams(location.search);
             controller.then(graph => graph.open(query.get("graph_context") || pageContext, query.get("graph_variable")));

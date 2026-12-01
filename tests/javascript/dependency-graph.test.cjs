@@ -401,6 +401,59 @@ for (const prefix of ["", "/mimosa"]) {
     });
 }
 
+test("an embedded graph reuses local variable cards or fetches the reference page", async () => {
+    for (const localCards of [true, false]) {
+        let onPage;
+        const requests = [];
+        const selections = [];
+        const graphPanel = { cloneNode() { return this; } };
+        const referencePage = { parsed: true };
+        const content = element();
+        const context = {
+            URL, URLSearchParams, console,
+            location: { href: "https://example.org/mimosa/workshops/stsi/solution_tutorial_cards/", hash: "", search: "" },
+            window: new EventTarget(),
+            document$: { subscribe(callback) { onPage = callback; } },
+            document: {
+                currentScript: { src: "https://example.org/mimosa/assets/dependency-graph.js" },
+                querySelector: selector => {
+                    if (selector === "#dependency-graph-viewer") return graphPanel;
+                    if (selector === ".admonition.variable" && localCards) return {};
+                    if (selector === ".md-content") return content;
+                    if (selector === "[data-documentation-context]") {
+                        return { dataset: { documentationContext: "accreu_sectoral_solver_adapt" } };
+                    }
+                    return null;
+                },
+                createElement: () => element(),
+                body: { append() {} },
+            },
+            fetch: async url => {
+                requests.push(String(url));
+                return { ok: true, text: async () => "reference page" };
+            },
+            DOMParser: class { parseFromString() { return referencePage; } },
+        };
+        vm.createContext(context);
+        vm.runInContext(source, context);
+        const controllers = [];
+        context.createDependencyGraphController = async (panel, reference, dialog) => {
+            controllers.push({ panel, reference, dialog });
+            return { open: (configuration, name) => selections.push([configuration, name]) };
+        };
+        context.initializeReferenceLinkTooltips = () => ({ destroy() {} });
+        onPage();
+        await new Promise(setImmediate);
+        await new Promise(setImmediate);
+        assert.equal(controllers.length, 1);
+        assert.equal(controllers[0].panel, graphPanel);
+        assert.equal(controllers[0].dialog, null);
+        assert.equal(controllers[0].reference === (localCards ? context.document : referencePage), true);
+        assert.deepEqual(requests, localCards ? [] : ["https://example.org/mimosa/variables/"]);
+        assert.deepEqual(selections, [["accreu_sectoral_solver_adapt", null]]);
+    }
+});
+
 function documentationTooltips({ waitForReference, localReference = false, localParameters = false, sitePrefix = "/mimosa" } = {}) {
     const content = element();
     const tooltip = element();
@@ -444,7 +497,7 @@ function documentationTooltips({ waitForReference, localReference = false, local
         DOMParser: class { parseFromString() { parsed++; return reference; } },
     };
     content.querySelector = selector =>
-        (selector === "#dependency-graph-viewer" && localReference) ||
+        (selector === ".admonition.variable" && localReference) ||
         (selector === ".param_anchor" && localParameters) ? {} : null;
     vm.createContext(context);
     vm.runInContext(source, context);

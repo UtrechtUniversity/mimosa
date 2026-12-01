@@ -259,6 +259,15 @@ Node hover cards clone the matching variable-reference admonition, using the
 graph panel's `data-variable-context` to choose the metadata variant. They reuse
 the reference page already loaded for the modal, including availability examples.
 
+Any page can embed the graph directly instead of opening it in a dialog, by
+placing the `{dependency_graph::viewer}` marker in its Markdown. The panel is
+rendered with the page's `variable_context` frontmatter as its
+`data-variable-context`, so the embedded graph opens in that configuration,
+for example `accreu_sectoral_solver_adapt` on a workshop page. On pages without
+the variable admonitions (only `variables.md` has them), node cards and
+variable-link hover cards are resolved from the fetched variable reference
+page, exactly as in the modal.
+
 Activate the `accreu` Conda environment, then run:
 
 ```sh
