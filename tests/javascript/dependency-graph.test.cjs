@@ -401,6 +401,75 @@ for (const prefix of ["", "/mimosa"]) {
     });
 }
 
+test("a page graph subset loads the filtered graph, legend and variables", async () => {
+    const panels = [];
+    function graphPanel() {
+        const panel = element({
+            ".dependency-graph-configuration": element(),
+            ".dependency-graph-legend": element(),
+            ".dependency-graph-message": element(),
+            ".dependency-graph-viewport": element(),
+        });
+        panel.dataset.graphSubset = "stsi_variable_subset";
+        panel.cloneNode = graphPanel;
+        panel.replaceWith = next => { panel.isConnected = false; panels.push(next); };
+        return panel;
+    }
+    const manifest = { default_context: "coacch", contexts: {
+        coacch: {
+            label: "damage module: COACCH", configuration_html: "<pre>full</pre>",
+            source: "coacch.svg", variables: ["shared", "full_only"],
+            subsets: { stsi_variable_subset: {
+                label: "damage module: COACCH - STSI tutorial variables",
+                configuration_html: "<pre>full</pre>",
+                legend_html: '<span class="dependency-set-key dependency-set-1">Card set 1</span>',
+                source: "coacch--stsi_variable_subset.svg", variables: ["shared"],
+            } },
+        },
+    } };
+    const initialized = [];
+    const focused = [];
+    const context = {
+        URL, console,
+        document$: { subscribe() {} },
+        location: { href: "https://example.org/workshops/stsi/solution_tutorial_cards/" },
+        history: { replaceState(state, title, url) { context.location.href = String(url); } },
+        document: {
+            currentScript: { src: "https://example.org/assets/dependency-graph.js" },
+            createElement() {
+                const node = element();
+                node.add = option => { node.value ||= option.value; };
+                return node;
+            },
+        },
+        Option: class { constructor(label, value) { this.value = value; } },
+        fetch: async () => ({ ok: true, json: async () => manifest }),
+    };
+    vm.createContext(context);
+    vm.runInContext(source, context);
+    context.initializeDependencyGraph = async panel => {
+        initialized.push(panel.dataset.variableContext);
+        return { focusVariable: name => focused.push(name), destroy() {} };
+    };
+    const download = {};
+    const reference = { getElementById: () => null };
+    const controller = await context.createDependencyGraphController(graphPanel(), reference, null, download);
+    await controller.open("coacch", "shared");
+    assert.equal(download.href, "https://example.org/assets/dependency-graphs/coacch--stsi_variable_subset.svg");
+    const panel = panels.at(-1);
+    assert.equal(panel.dataset.variableContext, "coacch");
+    assert.equal(panel.dataset.graphSubset, "stsi_variable_subset");
+    assert.equal(panel.querySelector(".dependency-graph-legend").innerHTML, manifest.contexts.coacch.subsets.stsi_variable_subset.legend_html);
+    assert.equal(panel.querySelector(".dependency-graph-message").hidden, true);
+    assert.deepEqual(focused, ["shared"]);
+    assert.match(context.location.href, /graph_variable=shared/);
+
+    // Variables outside the subset are reported as unavailable in the subset.
+    await controller.open("coacch", "full_only");
+    assert.equal(panels.at(-1).querySelector(".dependency-graph-message").hidden, false);
+    assert.equal(initialized.length, 1);
+});
+
 test("an embedded graph reuses local variable cards or fetches the reference page", async () => {
     for (const localCards of [true, false]) {
         let onPage;

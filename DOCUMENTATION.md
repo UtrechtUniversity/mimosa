@@ -268,6 +268,18 @@ the variable admonitions (only `variables.md` has them), node cards and
 variable-link hover cards are resolved from the fetched variable reference
 page, exactly as in the modal.
 
+A page can also restrict its embedded graph to a subset of the configuration's
+variables by setting the `graph_subset` frontmatter value, for example
+`graph_subset: stsi_variable_subset`. Subsets are declared in `GRAPH_SUBSETS` in
+[`docs/scripts/generate_dependency_graph.py`](docs/scripts/generate_dependency_graph.py);
+each names its context and a Python file mapping variable names to card set
+numbers (see `docs/workshops/stsi/list_variables_stsi.py`). The subset graph is
+generated automatically from the full dependency analysis: dependencies that run
+through a removed variable are drawn directly between the remaining ones, so
+a -> b -> c with only a and c kept shows a -> c. Nodes are coloured by card set
+through the `set-N` SVG class; the palette is defined once as the `--set-N`
+custom properties in `docs/assets/extra.css`, which also style the legend.
+
 Activate the `accreu` Conda environment, then run:
 
 ```sh

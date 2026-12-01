@@ -363,7 +363,8 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
             node.dataset.variable = name;
             node.classList.add("dependency-node");
             const link = node.querySelector("a");
-            const url = new URL(dependencyGraphPage);
+            // A subset graph links within its own page; full graphs link to the reference page.
+            const url = new URL(panel.dataset.graphSubset ? location.href : dependencyGraphPage);
             url.searchParams.set("graph_context", panel.dataset.variableContext);
             url.searchParams.set("graph_variable", name);
             url.hash = "dependency-graph";
@@ -549,14 +550,17 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
 async function createDependencyGraphController(panel, reference, dialog = null, downloadLink = null) {
     const manifest = await loadDependencyAsset(new URL("index.json", dependencyGraphAssets), "json");
     const template = panel.cloneNode(true);
+    // A page can restrict its embedded graph to a subset of the context's variables.
+    const subset = template.dataset.graphSubset || null;
     let viewer;
-    let activeContext;
+    let activeKey;
     let requestId = 0;
 
     async function open(context, variable = null) {
         context = context === "default" ? "coacch" : context || manifest.default_context;
         const request = ++requestId;
         const config = manifest.contexts[context];
+        const entry = subset ? config?.subsets?.[subset] : config;
         // Hand-written equation links can also point to a series calculated at export.
         const anchor = variable ? reference.getElementById(`variable-${context}--${variable}`) : null;
         if (anchor?.dataset.exportDerived !== undefined) {
@@ -567,20 +571,24 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
             else location.assign(url.href);
             return;
         }
-        if (context !== activeContext || !viewer) {
+        const key = subset ? `${context}--${subset}` : context;
+        if (key !== activeKey || !viewer) {
             viewer?.destroy();
             viewer = null;
             const nextPanel = template.cloneNode(true);
             panel.replaceWith(nextPanel);
             panel = nextPanel;
             panel.dataset.variableContext = context;
-            activeContext = context;
+            activeKey = key;
             const configuration = panel.querySelector(".dependency-graph-configuration");
             // This HTML is generated locally from configuration parameters at build time.
-            if (config) configuration.innerHTML = config.configuration_html;
-            else configuration.textContent = `Unknown configuration: ${context}`;
-            if (config) {
-                const source = new URL(config.source, dependencyGraphAssets);
+            if (entry) configuration.innerHTML = entry.configuration_html;
+            else configuration.textContent = subset
+                ? `Unknown variable subset: ${subset} in configuration ${context}`
+                : `Unknown configuration: ${context}`;
+            if (entry) {
+                if (entry.legend_html) panel.querySelector(".dependency-graph-legend").innerHTML = entry.legend_html;
+                const source = new URL(entry.source, dependencyGraphAssets);
                 if (downloadLink) downloadLink.href = source.href;
                 const nextViewer = await initializeDependencyGraph(panel, source, dialog, reference);
                 if (request !== requestId) { nextViewer?.destroy(); return; }
@@ -591,7 +599,7 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
         }
         if (request !== requestId) return;
         viewer?.focusVariable(variable);
-        if (!dialog && config?.variables.includes(variable)) {
+        if (!dialog && entry?.variables.includes(variable)) {
             const url = new URL(location.href);
             url.searchParams.set("graph_context", context);
             url.searchParams.set("graph_variable", variable);
@@ -600,10 +608,10 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
         }
         const message = panel.querySelector(".dependency-graph-message");
         message.replaceChildren();
-        message.hidden = !variable || !!config?.variables.includes(variable);
+        message.hidden = !variable || !!entry?.variables.includes(variable);
         if (!message.hidden) {
             const text = document.createElement("p");
-            text.textContent = `${variable} is unavailable in this configuration.`;
+            text.textContent = `${variable} is unavailable in this ${subset ? "variable subset" : "configuration"}.`;
             message.append(text);
             const alternatives = Object.entries(manifest.contexts).filter(([name, entry]) =>
                 entry.variables.includes(variable) || reference.getElementById(`variable-${name}--${variable}`)

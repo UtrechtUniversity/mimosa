@@ -8,6 +8,7 @@ import pytest
 
 from docs.scripts.generate_dependency_graph import (
     build_graph, write_graph, configuration_example, context_graph,
+    render_graph, subset_graph, subset_legend_html, load_subset_variables,
 )
 from mimosa.common import ConcreteModel, Set, Var, GlobalEquation, add_constraint
 
@@ -93,6 +94,75 @@ def test_configuration_example_only_sets_overrides_and_is_executable():
         namespace = {"load_params": lambda: deepcopy(defaults), "MIMOSA": lambda p: p}
         exec(code, namespace)
         assert namespace["model"] == check_params(settings)
+
+
+def test_subset_graph_keeps_listed_variables_and_shortcuts_removed_ones():
+    graph = nx.DiGraph()
+    for node in ["a", "b", "c", "d", "e"]:
+        graph.add_node(node, has_equation=True)
+    graph.add_edge("a", "b", type="dependency")
+    graph.add_edge("b", "c", type="dependency")
+    graph.add_edge("c", "d", type="prev_time_dependency")
+    graph.add_edge("a", "e", type="dependency")
+
+    sub = subset_graph(graph, {"a": 1, "c": 2, "e": 3})
+
+    assert set(sub) == {"a", "c", "e"}
+    # b and d are removed, so a -> c is drawn directly and c -> d disappears.
+    assert ("a", "c") in sub.edges
+    assert sub.edges["a", "c"]["type"] == "dependency"
+    assert ("a", "e") in sub.edges
+    assert ("c", "d") not in sub.edges
+    assert all(data.get("type") for _, _, data in sub.edges(data=True))
+    with pytest.raises(ValueError, match="missing from the graph"):
+        subset_graph(graph, {"a": 1, "nope": 2})
+
+
+def test_subset_graph_avoids_self_loops_through_removed_nodes():
+    graph = nx.DiGraph([("x", "y"), ("y", "x")])
+    graph.add_node("x", has_equation=True)
+    graph.add_node("y", has_equation=True)
+
+    sub = subset_graph(graph, {"x": 1})
+
+    assert set(sub) == {"x"}
+    assert set(sub.edges) == set()
+
+
+def test_render_with_card_sets_colours_nodes_by_set():
+    pytest.importorskip("pygraphviz")
+    graph = nx.DiGraph()
+    graph.add_node("a", has_equation=False)
+    graph.add_node("b", has_equation=True)
+    graph.add_edge("a", "b", type="dependency")
+
+    svg = render_graph(graph, "coacch", sets={"a": 1, "b": 6})
+
+    root = ElementTree.fromstring(svg)
+    namespace = {"svg": "http://www.w3.org/2000/svg"}
+    classes = {
+        node.find("svg:title", namespace).text: node.get("class").split()
+        for node in root.findall(".//svg:g", namespace)
+        if "node" in node.get("class", "").split()
+    }
+    assert "set-1" in classes["a"]
+    assert "set-6" in classes["b"]
+    assert "control" not in classes["a"]
+
+
+def test_stsi_subset_file_matches_its_documentation_context():
+    from docs.scripts import generate_dependency_graph, variable_docs
+
+    spec = generate_dependency_graph.GRAPH_SUBSETS["stsi_variable_subset"]
+    sets = load_subset_variables("stsi_variable_subset")
+    context = variable_docs.get_documentation_context(spec["context"])
+    graph = generate_dependency_graph.context_graph(context)
+
+    sub = subset_graph(graph, sets)
+
+    assert set(sub) == set(sets)
+    legend = subset_legend_html(sets)
+    assert "Card set 1" in legend and "Card set 6" in legend
 
 
 def test_failed_graph_analysis_removes_temporary_baseline_constraints(monkeypatch):
