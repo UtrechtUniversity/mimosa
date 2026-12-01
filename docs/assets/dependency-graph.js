@@ -343,6 +343,7 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
     const select = panel.querySelector("select");
     const focusButton = panel.querySelector('[data-action="focus"]');
     // The dialog is already the enlarged view; its own panel needs no fullscreen button.
+    const fullscreenButton = panel.querySelector('[data-action="fullscreen"]');
     if (fullscreenButton) fullscreenButton.hidden = !!dialog;
 
     const events = new AbortController();
