@@ -48,14 +48,17 @@ DOCUMENTATION_CONFIGS = {
     "accreu_sectoral": _damage_config(
         "ACCREU", accreu={"adaptation": "sectoral", "monetise_mortality": True}
     ),
-    "accreu_sectoral_solver_adapt": _damage_config(
-        "ACCREU",
-        accreu={
-            "adaptation": "sectoral",
-            "monetise_mortality": True,
-            "adaptation_determination": "solver_control",
-        },
-    ),
+    "accreu_sectoral_solver_adapt": {
+        **_damage_config(
+            "ACCREU",
+            accreu={
+                "adaptation": "sectoral",
+                "monetise_mortality": True,
+                "adaptation_determination": "solver_control",
+            },
+        ),
+        "emissions": {"baseline carbon intensity": False},
+    },
     "accreu_sectoral_no_mortality_monetisation": _damage_config(
         "ACCREU", accreu={"adaptation": "sectoral", "monetise_mortality": False}
     ),

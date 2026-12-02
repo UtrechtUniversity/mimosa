@@ -18,7 +18,7 @@ variables = {
     "mitigation_costs_abs": 5,
     "mitigation_level": 5,
     "mortality_cold_related": 6,
-    "mortality_damage_costs": 6,
+    "mortality_damage_costs_abs": 6,
     "mortality_heat_related": 6,
     "mortality_net": 6,
     "regional_emissions": 1,

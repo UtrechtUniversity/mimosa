@@ -25,7 +25,6 @@ from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import PythonLexer
 
-
 DEPENDENCY_GRAPH_MARKER = "{dependency_graph::viewer}"
 
 # Card set numbers of workshop subsets. Their colours are defined once as the
@@ -68,12 +67,7 @@ def subset_graph(graph, variables: dict):
     """Keep the listed variables, shortcutting dependencies through removed ones.
 
     If a -> b -> c and b is not kept, the subset gains a direct a -> c edge, so
-    dependencies stay visible without the hidden intermediates. A shortcut u -> v
-    is only kept when it actually shortens the connection: the shortest path from
-    u to v through removed nodes only must be shorter than any path using kept
-    nodes. Otherwise a kept path already displays the dependency at the same or
-    shorter length, and an extra direct edge would only suggest a spurious direct
-    link (for example through the model's baseline chain).
+    dependencies stay visible without the hidden intermediates.
     """
     unknown = set(variables) - set(graph)
     if unknown:
@@ -86,9 +80,6 @@ def subset_graph(graph, variables: dict):
     for source, target, data in graph.edges(data=True):
         if source in keep and target in keep:
             sub.add_edge(source, target, **data)
-    kept_distance = {
-        node: nx.single_source_shortest_path_length(sub, node) for node in keep
-    }
     for source in keep:
         # Breadth-first through removed nodes only, stopping at kept nodes.
         removed_distance = {}
@@ -102,9 +93,11 @@ def subset_graph(graph, variables: dict):
             if node in keep:
                 removed_distance[node] = distance
             else:
-                queue.extend((successor, distance + 1) for successor in graph.successors(node))
+                queue.extend(
+                    (successor, distance + 1) for successor in graph.successors(node)
+                )
         for target, distance in removed_distance.items():
-            if target != source and distance < kept_distance[source].get(target, math.inf):
+            if target != source:
                 sub.add_edge(source, target, type="dependency")
     return sub
 
@@ -116,7 +109,9 @@ def subset_legend_html(sets: dict) -> str:
     )
 
 
-def render_dependency_graph_viewer(context: str = "coacch", subset: Optional[str] = None) -> str:
+def render_dependency_graph_viewer(
+    context: str = "coacch", subset: Optional[str] = None
+) -> str:
     """The interactive graph panel, embedded on a page instead of in a dialog."""
     subset_attribute = f' data-graph-subset="{subset}"' if subset else ""
     return f"""<div class="dependency-graph" id="dependency-graph-viewer" data-variable-context="{context}"{subset_attribute}>
@@ -163,8 +158,11 @@ def render_graph(graph, context=None, sets: Optional[dict] = None):
         rankdir="LR", nodesep="0.35", ranksep="0.8", bgcolor="transparent"
     )
     drawing.node_attr.update(
-        shape="box", style="rounded,filled", fontname="sans-serif",
-        fontsize="13", margin="0.14,0.1",
+        shape="box",
+        style="rounded,filled",
+        fontname="sans-serif",
+        fontsize="13",
+        margin="0.14,0.1",
     )
     drawing.edge_attr.update(color="#999", arrowsize="0.7")
 
@@ -189,8 +187,16 @@ def render_graph(graph, context=None, sets: Optional[dict] = None):
             attributes.update(**{"class": f"set-{sets[name]}"})
         else:
             attributes.update(
-                fillcolor="#89a041" if graph.nodes[name].get("has_equation") else "#ed6a2f",
-                **{"class": "calculated" if graph.nodes[name].get("has_equation") else "control"},
+                fillcolor=(
+                    "#89a041" if graph.nodes[name].get("has_equation") else "#ed6a2f"
+                ),
+                **{
+                    "class": (
+                        "calculated"
+                        if graph.nodes[name].get("has_equation")
+                        else "control"
+                    )
+                },
             )
         node.attr.update(**attributes)
 
@@ -260,7 +266,8 @@ def configuration_example(config, defaults):
     visit(config, defaults)
     code = "\n".join(["params = load_params()", *assignments, "model = MIMOSA(params)"])
     highlighted = highlight(
-        code, PythonLexer(),
+        code,
+        PythonLexer(),
         HtmlFormatter(nowrap=True, hl_lines=list(range(2, len(assignments) + 2))),
     )
     return f'<div class="highlight"><pre><code>{highlighted}</code></pre></div>'
@@ -272,13 +279,17 @@ def context_graph(context):
     added_constraints = []
     try:
         for equation in context.baseline_equations:
-            added_constraints.append(add_constraint(
-                model, equation.to_pyomo_constraint(model), equation.name
-            ))
-        return build_graph(SimpleNamespace(
-            concrete_model=model,
-            equations=context.equations + context.baseline_equations,
-        ))
+            added_constraints.append(
+                add_constraint(
+                    model, equation.to_pyomo_constraint(model), equation.name
+                )
+            )
+        return build_graph(
+            SimpleNamespace(
+                concrete_model=model,
+                equations=context.equations + context.baseline_equations,
+            )
+        )
     finally:
         for name in added_constraints:
             model.del_component(name)
