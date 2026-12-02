@@ -123,8 +123,8 @@ def render_dependency_graph_viewer(
         <output class="dependency-graph-zoom" aria-label="Graph zoom"></output>
         <button type="button" data-action="zoom-in" aria-label="Zoom in">+</button>
         <button type="button" data-action="fit">Fit graph</button>
+        <button type="button" data-action="fullscreen" aria-label="Open the graph in a dialog" title="Open in dialog">⤢ Full screen</button>
         <button type="button" data-action="focus">Focus selected</button>
-        <button type="button" data-action="fullscreen" aria-label="Open the graph in a dialog" title="Open in dialog">⤢</button>
       </div>
       <div class="dependency-graph-legend">
         <span class="dependency-control-key">Control variable</span>
