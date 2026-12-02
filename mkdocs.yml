@@ -52,11 +52,11 @@ nav:
       - Summer school PRISMA 2025: workshops/summerschool_prisma_2025/main.md
       - STSI:
         - workshops/stsi/index.md
+        - "Solution tutorial cards": workshops/stsi/solution_tutorial_cards.md
         - "Setting up MIMOSA": workshops/stsi/setup.md
         - "Part A: running MIMOSA": workshops/stsi/part_a.md
         - "Part B: extending MIMOSA": workshops/stsi/part_b.md
         - "Part B: guided example": workshops/stsi/part_b_guided_example.md
-        - "Solution tutorial cards": workshops/stsi/solution_tutorial_cards.md
 
 repo_url: https://github.com/UtrechtUniversity/mimosa
 site_url: https://utrechtuniversity.github.io/mimosa/
