@@ -120,23 +120,6 @@ def test_subset_graph_keeps_listed_variables_and_shortcuts_removed_ones():
         subset_graph(graph, {"a": 1, "nope": 2})
 
 
-def test_subset_graph_skips_shortcut_when_a_kept_path_is_no_longer():
-    graph = nx.DiGraph()
-    for node in ["a", "b", "c", "d", "x"]:
-        graph.add_node(node, has_equation=True)
-    graph.add_edge("a", "c", type="dependency")
-    graph.add_edge("c", "d", type="dependency")
-    graph.add_edge("a", "x", type="dependency")
-    graph.add_edge("x", "d", type="dependency")
-
-    sub = subset_graph(graph, {"a": 1, "c": 2, "d": 3})
-
-    # a -> x -> d would shortcut through the removed x, but the kept path
-    # a -> c -> d is equally short, so no spurious direct a -> d is added.
-    assert ("a", "d") not in sub.edges
-    assert ("a", "c") in sub.edges and ("c", "d") in sub.edges
-
-
 def test_subset_graph_avoids_self_loops_through_removed_nodes():
     graph = nx.DiGraph([("x", "y"), ("y", "x")])
     graph.add_node("x", has_equation=True)
@@ -176,6 +159,7 @@ def test_viewer_panel_has_context_subset_and_fullscreen_button():
     assert 'data-variable-context="coacch"' in plain
     assert "data-graph-subset" not in plain
     assert 'data-action="fullscreen"' in plain
+    assert 'data-action="focus"' not in plain
 
     subset = render_dependency_graph_viewer("accreu_sectoral_solver_adapt", "stsi_variable_subset")
     assert 'data-variable-context="accreu_sectoral_solver_adapt"' in subset

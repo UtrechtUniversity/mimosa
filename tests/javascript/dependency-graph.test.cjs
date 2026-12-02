@@ -52,7 +52,7 @@ async function viewer(reference) {
     const select = element();
     select.add = () => {};
     const output = {};
-    const controls = Object.fromEntries(["focus", "fit", "zoom-in", "zoom-out"].map(
+    const controls = Object.fromEntries(["fit", "zoom-in", "zoom-out"].map(
         action => [`[data-action="${action}"]`, element()]
     ));
     const panel = element({

@@ -341,7 +341,6 @@ function initializeReferenceLinkTooltips(content, pageContext) {
 async function initializeDependencyGraph(panel, source, dialog = null, reference = document) {
     const viewport = panel.querySelector(".dependency-graph-viewport");
     const select = panel.querySelector("select");
-    const focusButton = panel.querySelector('[data-action="focus"]');
     // The dialog is already the enlarged view; its own panel needs no fullscreen button.
     const fullscreenButton = panel.querySelector('[data-action="fullscreen"]');
     if (fullscreenButton) fullscreenButton.hidden = !!dialog;
@@ -394,7 +393,6 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
         function highlight(name) {
             selected = name;
             select.value = name || "";
-            focusButton.disabled = !name;
             const incoming = edges.filter(edge => edge.dataset.target === name).map(edge => edge.dataset.source);
             const outgoing = edges.filter(edge => edge.dataset.source === name).map(edge => edge.dataset.target);
             nodes.forEach(node => {
@@ -538,7 +536,6 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
         panel.querySelector('[data-action="zoom-in"]').addEventListener("click", () => setZoom(scale * 1.4));
         panel.querySelector('[data-action="zoom-out"]').addEventListener("click", () => setZoom(scale / 1.4));
         panel.querySelector('[data-action="fit"]').addEventListener("click", fitGraph);
-        focusButton.addEventListener("click", focusSelected);
         fitGraph();
         return {
             focusVariable,
