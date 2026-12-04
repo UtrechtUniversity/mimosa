@@ -11,7 +11,7 @@ import pandas as pd
 
 import mimosa
 from mimosa.common import (
-    Var,
+    PyomoVar,
     get_all_variables,
     get_all_time_dependent_params,
     quant,
@@ -197,7 +197,7 @@ def add_derived_global_rows(rows, m, all_variables):
         global_name = f"global_{useful_var.name}"
 
         if (
-            getattr(source_var, "ctype", None) is not Var
+            getattr(source_var, "ctype", None) is not PyomoVar
             or useful_var.indices != ["t", "regions"]
             or global_name in existing_names
         ):

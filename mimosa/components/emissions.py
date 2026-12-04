@@ -192,6 +192,7 @@ def _get_emissions_constraints(
         m.t,
         m.regions,
         units=quant.unit("emissionsrate_unit"),
+        iamc="Emissions|CO2",
         doc="Regional net CO2 emissions after mitigation, calculated as baseline emissions times one minus the mitigation level. Negative values represent net CO2 removal.",
     )
     m.baseline_emissions = Var(

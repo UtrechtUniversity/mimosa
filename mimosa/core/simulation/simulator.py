@@ -6,7 +6,7 @@ import pandas as pd
 import networkx as nx
 from scipy.optimize import minimize
 
-from mimosa.common import RegionalEquation, GlobalEquation, Var, ConcreteModel
+from mimosa.common import RegionalEquation, GlobalEquation, PyomoVar, ConcreteModel
 from .objects import SimulationObjectModel, SimVar
 from .helpers import calc_dependencies, sort_equations, plot_dependency_graph
 
@@ -211,7 +211,7 @@ class Simulator:
         for the corresponding variables in a Pyomo model. This helps the
         optimisation to start from a good initial guess.
         """
-        for var in pyomo_model.component_objects(Var):
+        for var in pyomo_model.component_objects(PyomoVar):
             name = var.name
             if not name.startswith("_"):
                 if var.index_set().dimen > 0:

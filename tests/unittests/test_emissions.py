@@ -8,6 +8,7 @@ def test_initial_mitigation_level_is_fixed_at_zero():
 
     model = MIMOSA(params, prerun=False).concrete_model
 
+    assert model.regional_emissions.iamc_name == "Emissions|CO2"
     for region in model.regions:
         initial_abatement = model.mitigation_level[0, region]
         assert initial_abatement.fixed

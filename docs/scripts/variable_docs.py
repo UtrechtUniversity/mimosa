@@ -10,7 +10,7 @@ from functools import lru_cache
 from typing import Optional, Tuple
 
 from mimosa import MIMOSA
-from mimosa.common import ConcreteModel, Var
+from mimosa.common import ConcreteModel, PyomoVar
 from mimosa.common.config.parseconfig import check_params
 from mimosa.common.pyomo_utils import get_indices, get_unit
 from mimosa.components.after_initialisation import avoided_damages
@@ -105,7 +105,7 @@ def collect_variables(
             has_declared_units=var.get_units() is not None,
             requires_baseline=var.name in baseline_variables,
         )
-        for var in sorted(model.component_objects(Var), key=lambda var: var.name)
+        for var in sorted(model.component_objects(PyomoVar), key=lambda var: var.name)
         if not var.name.startswith("_")
     )
 
