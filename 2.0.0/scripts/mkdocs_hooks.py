@@ -171,9 +171,44 @@ def markdown_parse_region_defs(markdown):
     return markdown
 
 
+def markdown_parse_dependency_graph(markdown, page):
+    """Embed the interactive dependency graph where the marker appears.
+
+    The page's variable_context frontmatter chooses the graph configuration,
+    exactly as it does for variable links and the modal graph. An optional
+    graph_subset frontmatter value restricts the graph to a documented subset
+    of that configuration's variables.
+    """
+    marker = generate_dependency_graph.DEPENDENCY_GRAPH_MARKER
+    if marker not in markdown:
+        return markdown
+    source = page.file.src_uri if page else "unknown page"
+    meta = page.meta if page else {}
+    context = meta.get("variable_context") or "coacch"
+    if context == "default":
+        context = "coacch"
+    if context not in DOCUMENTATION_CONFIGS:
+        raise ValueError(f"{source}: Unknown variable context {context!r}")
+    subset = meta.get("graph_subset") or None
+    if subset is not None:
+        subsets = generate_dependency_graph.GRAPH_SUBSETS
+        if subset not in subsets:
+            raise ValueError(f"{source}: Unknown graph subset {subset!r}")
+        if subsets[subset]["context"] != context:
+            raise ValueError(
+                f"{source}: Graph subset {subset!r} applies to context "
+                f"{subsets[subset]['context']!r}, not {context!r}"
+            )
+    return markdown.replace(
+        marker,
+        generate_dependency_graph.render_dependency_graph_viewer(context, subset),
+    )
+
+
 def on_page_markdown(markdown, **kwargs):
 
     markdown = markdown_parse_param_reference(markdown)
+    markdown = markdown_parse_dependency_graph(markdown, kwargs.get("page"))
     markdown = markdown_parse_regional_param_reference(markdown)
     markdown = markdown_parse_time_regional_param_reference(markdown)
     markdown = markdown_parse_parser_types(markdown)

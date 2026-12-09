@@ -235,7 +235,7 @@ function initializeReferenceLinkTooltips(content, pageContext) {
     const tooltip = createReferenceTooltip(content, "reference-link-tooltip");
     const events = new AbortController();
     const options = { signal: events.signal };
-    const localReference = content.querySelector("#dependency-graph-viewer") ? document : null;
+    const localReference = content.querySelector(".admonition.variable") ? document : null;
     const localParameters = content.querySelector(".param_anchor") ? document : null;
     let showTimer;
     let requestId = 0;
@@ -341,7 +341,9 @@ function initializeReferenceLinkTooltips(content, pageContext) {
 async function initializeDependencyGraph(panel, source, dialog = null, reference = document) {
     const viewport = panel.querySelector(".dependency-graph-viewport");
     const select = panel.querySelector("select");
-    const focusButton = panel.querySelector('[data-action="focus"]');
+    // The dialog is already the enlarged view; its own panel needs no fullscreen button.
+    const fullscreenButton = panel.querySelector('[data-action="fullscreen"]');
+    if (fullscreenButton) fullscreenButton.hidden = !!dialog;
 
     const events = new AbortController();
     try {
@@ -363,7 +365,8 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
             node.dataset.variable = name;
             node.classList.add("dependency-node");
             const link = node.querySelector("a");
-            const url = new URL(dependencyGraphPage);
+            // A subset graph links within its own page; full graphs link to the reference page.
+            const url = new URL(panel.dataset.graphSubset ? location.href : dependencyGraphPage);
             url.searchParams.set("graph_context", panel.dataset.variableContext);
             url.searchParams.set("graph_variable", name);
             url.hash = "dependency-graph";
@@ -390,7 +393,6 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
         function highlight(name) {
             selected = name;
             select.value = name || "";
-            focusButton.disabled = !name;
             const incoming = edges.filter(edge => edge.dataset.target === name).map(edge => edge.dataset.source);
             const outgoing = edges.filter(edge => edge.dataset.source === name).map(edge => edge.dataset.target);
             nodes.forEach(node => {
@@ -534,7 +536,6 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
         panel.querySelector('[data-action="zoom-in"]').addEventListener("click", () => setZoom(scale * 1.4));
         panel.querySelector('[data-action="zoom-out"]').addEventListener("click", () => setZoom(scale / 1.4));
         panel.querySelector('[data-action="fit"]').addEventListener("click", fitGraph);
-        focusButton.addEventListener("click", focusSelected);
         fitGraph();
         return {
             focusVariable,
@@ -549,14 +550,17 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
 async function createDependencyGraphController(panel, reference, dialog = null, downloadLink = null) {
     const manifest = await loadDependencyAsset(new URL("index.json", dependencyGraphAssets), "json");
     const template = panel.cloneNode(true);
+    // A page can restrict its embedded graph to a subset of the context's variables.
+    const subset = template.dataset.graphSubset || null;
     let viewer;
-    let activeContext;
+    let activeKey;
     let requestId = 0;
 
     async function open(context, variable = null) {
         context = context === "default" ? "coacch" : context || manifest.default_context;
         const request = ++requestId;
         const config = manifest.contexts[context];
+        const entry = subset ? config?.subsets?.[subset] : config;
         // Hand-written equation links can also point to a series calculated at export.
         const anchor = variable ? reference.getElementById(`variable-${context}--${variable}`) : null;
         if (anchor?.dataset.exportDerived !== undefined) {
@@ -567,20 +571,24 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
             else location.assign(url.href);
             return;
         }
-        if (context !== activeContext || !viewer) {
+        const key = subset ? `${context}--${subset}` : context;
+        if (key !== activeKey || !viewer) {
             viewer?.destroy();
             viewer = null;
             const nextPanel = template.cloneNode(true);
             panel.replaceWith(nextPanel);
             panel = nextPanel;
             panel.dataset.variableContext = context;
-            activeContext = context;
+            activeKey = key;
             const configuration = panel.querySelector(".dependency-graph-configuration");
             // This HTML is generated locally from configuration parameters at build time.
-            if (config) configuration.innerHTML = config.configuration_html;
-            else configuration.textContent = `Unknown configuration: ${context}`;
-            if (config) {
-                const source = new URL(config.source, dependencyGraphAssets);
+            if (entry) configuration.innerHTML = entry.configuration_html;
+            else configuration.textContent = subset
+                ? `Unknown variable subset: ${subset} in configuration ${context}`
+                : `Unknown configuration: ${context}`;
+            if (entry) {
+                if (entry.legend_html) panel.querySelector(".dependency-graph-legend").innerHTML = entry.legend_html;
+                const source = new URL(entry.source, dependencyGraphAssets);
                 if (downloadLink) downloadLink.href = source.href;
                 const nextViewer = await initializeDependencyGraph(panel, source, dialog, reference);
                 if (request !== requestId) { nextViewer?.destroy(); return; }
@@ -591,7 +599,7 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
         }
         if (request !== requestId) return;
         viewer?.focusVariable(variable);
-        if (!dialog && config?.variables.includes(variable)) {
+        if (!dialog && entry?.variables.includes(variable)) {
             const url = new URL(location.href);
             url.searchParams.set("graph_context", context);
             url.searchParams.set("graph_variable", variable);
@@ -600,10 +608,10 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
         }
         const message = panel.querySelector(".dependency-graph-message");
         message.replaceChildren();
-        message.hidden = !variable || !!config?.variables.includes(variable);
+        message.hidden = !variable || !!entry?.variables.includes(variable);
         if (!message.hidden) {
             const text = document.createElement("p");
-            text.textContent = `${variable} is unavailable in this configuration.`;
+            text.textContent = `${variable} is unavailable in this ${subset ? "variable subset" : "configuration"}.`;
             message.append(text);
             const alternatives = Object.entries(manifest.contexts).filter(([name, entry]) =>
                 entry.variables.includes(variable) || reference.getElementById(`variable-${name}--${variable}`)
@@ -622,7 +630,7 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
             }
         }
     }
-    return { open };
+    return { open, destroy: () => viewer?.destroy() };
 }
 
 let referenceLinkTooltips;
@@ -632,7 +640,12 @@ document$.subscribe(() => {
     const pageContext = document.querySelector("[data-documentation-context]")?.dataset.documentationContext || "coacch";
     const panel = document.querySelector("#dependency-graph-viewer");
     if (panel) {
-        const controller = createDependencyGraphController(panel, document, null, document.querySelector("#dependency-graph-source"));
+        // Node cards live on the variable reference page, locally when this page is it.
+        const reference = document.querySelector(".admonition.variable")
+            ? Promise.resolve(document)
+            : loadVariableReference();
+        const controller = reference.then(referencePage =>
+            createDependencyGraphController(panel, referencePage, null, document.querySelector("#dependency-graph-source")));
         function selectFromUrl() {
             const query = new URLSearchParams(location.search);
             controller.then(graph => graph.open(query.get("graph_context") || pageContext, query.get("graph_variable")));
@@ -643,12 +656,12 @@ document$.subscribe(() => {
 
     let dialog;
     let graphReady;
+    let dialogSubset;
     // MathJax creates equation links later, so handle clicks on the page itself.
     const content = document.querySelector(".md-content");
     if (!content) return;
     referenceLinkTooltips = initializeReferenceLinkTooltips(content, pageContext);
-    async function openVariable(hash) {
-        const { context, variable } = parseDependencyLink(hash, pageContext);
+    async function openGraph(context, variable, subset = null) {
         if (!dialog) {
             dialog = document.createElement("dialog");
             dialog.className = "dependency-graph-modal";
@@ -661,10 +674,20 @@ document$.subscribe(() => {
                 <p>Loading dependency graph…</p>`;
             dialog.querySelector("button").addEventListener("click", () => dialog.close());
             document.body.append(dialog);
+        }
+        if (dialogSubset !== subset) {
+            // Rebuild the dialog's panel when the requested variable subset changes.
+            dialogSubset = subset;
+            const previous = graphReady;
             graphReady = (async () => {
+                try { (await previous)?.destroy?.(); } catch (error) { console.error(error); }
                 const page = await loadVariableReference();
                 const graphPanel = page.querySelector("#dependency-graph-viewer").cloneNode(true);
-                dialog.querySelector("p").replaceWith(graphPanel);
+                if (subset) graphPanel.dataset.graphSubset = subset;
+                else delete graphPanel.dataset?.graphSubset;
+                const current = dialog.querySelector("#dependency-graph-viewer");
+                if (current) current.replaceWith(graphPanel);
+                else dialog.querySelector("p").replaceWith(graphPanel);
                 return createDependencyGraphController(graphPanel, page, dialog);
             })();
         }
@@ -678,7 +701,23 @@ document$.subscribe(() => {
             if (message) message.textContent = "The graph could not be loaded. Please try the variable reference page.";
         }
     }
+    async function openVariable(hash) {
+        const { context, variable } = parseDependencyLink(hash, pageContext);
+        await openGraph(context, variable);
+    }
     content.addEventListener("click", event => {
+        // The embedded graph's fullscreen button opens the same dialog as a variable
+        // link, keeping the panel's context, variable subset and current selection.
+        const fullscreen = event.target.closest('button[data-action="fullscreen"]');
+        if (fullscreen) {
+            const graphPanel = fullscreen.closest("#dependency-graph-viewer");
+            if (graphPanel && event.button === 0) {
+                event.preventDefault();
+                const variable = new URLSearchParams(location.search).get("graph_variable");
+                openGraph(graphPanel.dataset.variableContext, variable, graphPanel.dataset.graphSubset || null);
+            }
+            return;
+        }
         const link = event.target.closest('a[href*="#var__"]');
         if (!link || !link.hash.startsWith("#var__")) return;
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

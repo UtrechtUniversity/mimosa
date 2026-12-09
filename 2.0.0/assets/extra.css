@@ -391,6 +391,14 @@ mjx-container a[href*="parameters/#"] {
 
 /* Interactive dependency graph. */
 .dependency-graph {
+    /* Card set colours of workshop variable subsets, defined once here. */
+    --set-1: #2297d5;
+    --set-2: #ed6a2f;
+    --set-3: #89a041;
+    --set-4: #8e44ad;
+    --set-5: #c9a227;
+    --set-6: #c0392b;
+
     border: 1px solid var(--md-default-fg-color--lightest);
     border-radius: .4rem;
     padding: .8rem;
@@ -492,6 +500,14 @@ mjx-container a[href*="parameters/#"] {
         }
         .dependency-outgoing-key::before { border-color: #ed6a2f; }
         .dependency-previous-key::before { border-color: #999; border-top-style: dashed; }
+
+        /* Card sets of workshop variable subsets. */
+        .dependency-set-1::before { background: var(--set-1); }
+        .dependency-set-2::before { background: var(--set-2); }
+        .dependency-set-3::before { background: var(--set-3); }
+        .dependency-set-4::before { background: var(--set-4); }
+        .dependency-set-5::before { background: var(--set-5); }
+        .dependency-set-6::before { background: var(--set-6); }
     }
 
     .dependency-graph-viewport {
@@ -543,6 +559,14 @@ mjx-container a[href*="parameters/#"] {
             fill: color-mix(in srgb, #ed6a2f 18%, var(--md-default-bg-color));
             stroke: #ed6a2f;
         }
+
+        /* Card sets of workshop variable subsets. */
+        &.set-1 path { fill: color-mix(in srgb, var(--set-1) 18%, var(--md-default-bg-color)); stroke: var(--set-1); }
+        &.set-2 path { fill: color-mix(in srgb, var(--set-2) 18%, var(--md-default-bg-color)); stroke: var(--set-2); }
+        &.set-3 path { fill: color-mix(in srgb, var(--set-3) 18%, var(--md-default-bg-color)); stroke: var(--set-3); }
+        &.set-4 path { fill: color-mix(in srgb, var(--set-4) 18%, var(--md-default-bg-color)); stroke: var(--set-4); }
+        &.set-5 path { fill: color-mix(in srgb, var(--set-5) 18%, var(--md-default-bg-color)); stroke: var(--set-5); }
+        &.set-6 path { fill: color-mix(in srgb, var(--set-6) 18%, var(--md-default-bg-color)); stroke: var(--set-6); }
 
         text {
             fill: var(--md-default-fg-color);
