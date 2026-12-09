@@ -6,8 +6,56 @@ variable_context: accreu_sectoral
 
 For the second part of the assigment, you will extend MIMOSA. Choose a topic you find
 interesting, and that is missing in MIMOSA, or that you want to change/improve in the
-current version of MIMOSA. Here are some ideas to get you started. You can also come
+current version of MIMOSA. Below are some ideas to get you started. You can also come
 up with your own idea.
+
+
+## Steps for this assignment
+
+1. Choose a topic from the topics below – or choose your own idea.
+2. In the MIMOSA causal loop diagram you made last week, identify where your new component
+    fits in the model. Which variables will you add, how do they depend on existing variables,
+    and which existing variables will depend on your new variable?
+3. Using a small literature review, define a simple relationship for your new variable.
+    Make an overview of which data you need, where to get it, and how to include it in MIMOSA.
+4. Implement your new component in MIMOSA, following the steps in the guided exercise. You should at least add one or several variables and define their relationship to existing variables. 
+
+    <div class="grid cards" markdown>
+
+    -   Easier:
+
+        ---
+
+        ![](../../assets/fig/stsi/existing_vs_new_simple.svg)
+
+        Including a new variable that has no effect on other variables is easier to implement, but serves as an output-only variable.
+
+    -   More interesting, but harder:
+
+        ---
+
+        ![](../../assets/fig/stsi/existing_vs_new_interesting.svg)
+
+        If the new variable also has an effect on existing variables, the feedbacks in MIMOSA are also affected. This is more interesting, but can also be more difficult to implement.
+
+    </div>
+
+5. Run MIMOSA with at least two distinct scenarios (for example, a no-policy run and a CBA run or a carbon budget run), in a way that 
+    illustrates how your variable(s) change for different assumptions.
+
+    ??? info "Having trouble implementing your proposed changes in MIMOSA?"
+
+        If you find it is too difficult to implement your variables and equations in MIMOSA, it is also possible to calculate your variables
+        ex-post, using only the MIMOSA output. You can do this in Python, Excel, or other software of your choice. In this case, make sure
+        to first run at least two distinct scenarios, and calculate your extended variables for both scenarios. The downside is that your
+        extension can then, by definition, not affect the dynamics of MIMOSA.
+
+        Keep in mind that the preferred method is still direct implementation in MIMOSA, which likely leads to a higher grade. 
+
+6. Report your findings in a short report, including the relevant part of your causal loop diagram, the literature
+    review, and the results of your new component for the different scenarios of step 5. Your report should also contain the exact equations you implemented/changed in MIMOSA.
+
+
 
 ## Ideas for your own extension
 
@@ -88,47 +136,11 @@ own idea, as long as it is not already included in MIMOSA.
 
 </div>
 
-!!! note "What makes a good extension?"
+!!! info "What makes a good extension?"
 
     The extension you create should be relevant for the model: it should have a strong relation
-    to climate change or climate policy. It should change depending on the variables in the model,
+    to climate change or climate policy. Its value should change depending on the variables in the model,
     or it should change existing variables themselves. 
-
-    An extension like 
-
-
-### Steps for this assignment
-
-1. Choose a topic from the topics above
-2. In the MIMOSA causal loop diagram you made last week, identify where your new component
-    fits in the model. Which variables will you add, how do they depend on existing variables,
-    and which existing variables will depend on your new variable?
-3. Using a small literature review, define a simple relationship for your new variable.
-    Make an overview of which data you need, where to get it, and how to include it in MIMOSA.
-4. Implement your new component in MIMOSA, following the steps in the guided exercise. You should at least add one or several variables and define their relationship to existing variables. 
-
-    <div class="grid cards" markdown>
-
-    -   Easier:
-
-        ---
-
-        ![](../../assets/fig/stsi/existing_vs_new_simple.svg)
-
-        Including a new variable that has no effect on other variables is easier to implement, but serves as an output-only variable.
-
-    -   More interesting, but harder:
-
-        ---
-
-        ![](../../assets/fig/stsi/existing_vs_new_interesting.svg)
-
-        If the new variable also has an effect on existing variables, the feedbacks in MIMOSA are also affected. This is more interesting, but can also be more difficult to implement.
-
-    </div>
-
-5. Report your findings in a short report, including your causal loop diagram, the literature
-    review, and the results of your new component. 
 
 
 [:octicons-arrow-right-24: Follow the guided example on how to extend MIMOSA](part_b_guided_example.md){.md-button}
