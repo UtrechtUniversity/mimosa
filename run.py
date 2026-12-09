@@ -47,7 +47,7 @@ AWSI_tipping_temp = random.lognormal(mean=1.84, sigma=0.20, size=1)
 LABC_tipping_temp = random.lognormal(mean=0.59, sigma=0.33, size=1)
 PFAT_tipping_temp = random.lognormal(mean=0.41, sigma=0.25, size=1)
 
-params["model structure"]["tippingpoints options"]["include ALL"] = True
+#params["model structure"]["tippingpoints options"]["include AMAZ"] = True
 
 #params["tippingpoints"]["AMAZ"]["threshold"] = AMAZ_tipping_temp[0]
 #params["tippingpoints"]["AMOC"]["threshold"] = AMOC_tipping_temp[0]
@@ -55,15 +55,15 @@ params["model structure"]["tippingpoints options"]["include ALL"] = True
 #params["tippingpoints"]["LABC"]["threshold"] = LABC_tipping_temp[0]
 #params["tippingpoints"]["PFAT"]["threshold"] = PFAT_tipping_temp[0]
 
-params["tippingpoints"]["AMAZ"]["threshold"] = 3.0
-params["tippingpoints"]["AMOC"]["threshold"] = 1.6
-params["tippingpoints"]["AWSI"]["threshold"] = 5.0
-params["tippingpoints"]["LABC"]["threshold"] = 1.8
-params["tippingpoints"]["PFAT"]["threshold"] = 1.08
+#params["tippingpoints"]["AMAZ"]["threshold"] = 3.5
+#params["tippingpoints"]["AMOC"]["threshold"] = 1.8
+#params["tippingpoints"]["AWSI"]["threshold"] = 5.0
+#params["tippingpoints"]["LABC"]["threshold"] = 1.8
+#params["tippingpoints"]["PFAT"]["threshold"] = 1.5
 
 model1 = MIMOSA(params)
-#baseline = model1.run_nopolicy_baseline()
-#model1.save_simulation(baseline, "run_NP_28_09_2026_19")
-model1.solve()
-model1.save("new_emissions_test")
+baseline = model1.run_nopolicy_baseline()
+model1.save_simulation(baseline, "no_tipping_nopolicy_09_12_2026")
+#model1.solve()
+#model1.save("new_emissions_test")
 

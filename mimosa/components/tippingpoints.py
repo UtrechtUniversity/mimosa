@@ -142,6 +142,7 @@ def get_AMAZ_constraints(m: AbstractModel):
                 m.tipping_emis_AMAZ,
                 lambda m, t: (
                     calc_global_emis_AMAZ(
+                        m.temperature[t-1],
                         m.tipped_state_AMAZ[t-1],
                         m.AMAZ_severity_quantile,
                         m.AMAZ_threshold,
@@ -431,33 +432,30 @@ def check_tipped_state_AMAZ(tipped, tipped_state_current, m: AbstractModel,):
 
 ###############################
 # calculates the CO2 emission anomaly from exceeding the AMAZ tipping threshold
-# uses estimate of 30-75 GtC (Anderson McKay 2022)
+# uses estimate of 30-75 GtC (Armstrong McKay 2022)
 # TODO: only valid to 2100, use other numbers for up to 2300
-# TODO: Anderson McKay suggests that threshold temperature will likely be lower when accounting for
+# TODO: Armstrong McKay suggests that threshold temperature will likely be lower when accounting for
 #       the effects of deforestation
 def calc_global_emis_AMAZ(
+    temp_current,
     tipped_state_current,
     AMAZ_severity_quantile,
     AMAZ_threshold,
     m: AbstractModel,
 ):
 
-    severity = 52.5
-    if AMAZ_severity_quantile == 0.05:
-        severity = 30.0
-    elif AMAZ_severity_quantile == 0.95:
-        severity = 75.0
-    else:
-        # TODO: Throw error
-        # TODO: Remove severity setting after figuring out how to throw error
-        severity = 52.5
-
     threshold = AMAZ_threshold
+
+    # how much additional carbon is emitted
+    # estimates from Armstrong McKay are between 30 - 75 GtC
+    severity = 30.0
+
+    carbon_release = soft_switch(temp_current - threshold) * severity
 
     # needed to convert from gigatons carbon to gigatons CO2
     CO2_conversion_factor = 44.0 / 12.0
 
-    emis_total = tipped_state_current * CO2_conversion_factor * severity
+    emis_total = CO2_conversion_factor * carbon_release
 
     return emis_total
 
@@ -587,10 +585,10 @@ def check_tipped_state_PFAT(tipped, tipped_state_current, m: AbstractModel,):
 
 
 ###############################
-# calculates the global CO2 emission anomaly from exceeding the PFAT tipping threshold
+# calculates the global CO2-equivalent emission anomaly from exceeding the PFAT tipping threshold
 # uses estimates of carbon-equivalent release from Anderson-McKay (2022)
+# the Anderson-McKay estimate includes both carbon and methane release, expressed as carbon-equivalent
 # severity quantile corresponds to the range of carbon-equivalent release values provided in this paper
-# NOTE: the current implementation treats PFAT as a pulse emission, not a gradual emission
 def calc_global_emis_PFAT(
     temp_current,
     tipped_state_current,
@@ -600,35 +598,54 @@ def calc_global_emis_PFAT(
     m: AbstractModel,
 ):
 
-    # we treat the range of carbon release values in Anderson-McKay as a 95% confidence interval
-    # these values are valid up until the year 2100
-    # units are GtC released per degree C increase above pre-industrial mean temperature
-    carbon_release = 10.5
-    if (PFAT_severity_quantile == 0.05):
-         carbon_release = 7.0
-    elif (PFAT_severity_quantile == 0.95):
-         carbon_release = 14.0
-
-         
-    # if the year is after 2100, calculate the carbon release using the post-2100 values
-    if (year_current > 2100 and PFAT_severity_quantile == 0.5):
-         carbon_release = 26.5
-    elif (year_current > 2100 and PFAT_severity_quantile == 0.05):
-         carbon_release = 18.0
-    elif (year_current > 2100 and PFAT_severity_quantile == 0.95):
-         carbon_release = 35.0
-
-    
     # setting temperature threshold at which tipping occurs
     # this value is provided by the stochastic probability draw in run.py
     threshold = PFAT_threshold
+
+    # the variable 'severity' represents the amount of estimated carbon-equivalent release due to PFAT
+    # it is calculated based on two factors: the user's severity selection, and the year
+    # the literature estimate for the carbon release value also increases after the year 2100
+
+    # Turetsky et al. 2020: under RCP4.5, 2.3 PgC per degree C pre 2100, 11.6 PgC per degree C after 2100
+    # Schuur et al. 2022: 55-232 PgCO2e *cumulative* by 2100, depending on warming scenario
+    # Anderson-McKay middle value: 10.5 PgC per degree C pre 2100
+    severity = 10.5
+
+    """
+    # if the year is 2100 or before
+    if (year_current <= 2100):
+        # if the severity quantile is the 5th percentile
+        if (PFAT_severity_quantile == 0.05):
+            severity = 7.0
+        # if the severity quantile is the 95th percentile    
+        elif (PFAT_severity_quantile == 0.95):
+            severity = 14.0
+         
+    # if the year is after 2100
+    if (year_current > 2100):
+        # if the severity quantile is the 50th percentile
+        if (PFAT_severity_quantile == 0.5):
+            severity = 26.5
+        # if the severity quantile is the 5th percentile
+        elif (PFAT_severity_quantile == 0.05):
+            severity = 18.0
+        # if the severity quantile is the 95th percentile
+        elif (PFAT_severity_quantile == 0.95):
+            severity = 35.0
+    """
+    # we treat the range of carbon release values in Anderson-McKay as a 95% confidence interval
+    # these values are valid up until the year 2100
+    # units are GtC released per degree C increase above pre-industrial mean temperature
+    # carbon released is proportional to the amount by which the current temperature exceeds
+    # the tipping threshold
+    carbon_release = soft_switch(temp_current - threshold) * severity
     
     # conversion factor to convert carbon to CO2 (molecular weight of CO2 / molecular weight of C)
     CO2_conversion_factor = 44.0 / 12.0
 
     # temperature increase above PFAT threshold multiplied by amount of carbon release
     # this is then multiplied by a conversion factor to get value in terms of CO2
-    emis_total = (tipped_state_current * carbon_release * CO2_conversion_factor) 
+    emis_total = CO2_conversion_factor * carbon_release
 
     return emis_total
 
