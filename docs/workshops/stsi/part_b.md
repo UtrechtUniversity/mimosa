@@ -4,7 +4,7 @@ variable_context: accreu_sectoral
 
 # Part B: extending MIMOSA
 
-For the second part of the assigment, you will extend MIMOSA. Choose a topic you find
+For the second part of the assignment, you will extend MIMOSA. Choose a topic you find
 interesting, and that is missing in MIMOSA, or that you want to change/improve in the
 current version of MIMOSA. Below are some ideas to get you started. You can also come
 up with your own idea.
@@ -13,12 +13,11 @@ up with your own idea.
 ## Steps for this assignment
 
 1. Choose a topic from the topics below – or choose your own idea.
-2. In the MIMOSA causal loop diagram you made last week, identify where your new component
-    fits in the model. Which variables will you add, how do they depend on existing variables,
-    and which existing variables will depend on your new variable?
-3. Using a small literature review, define a simple relationship for your new variable.
-    Make an overview of which data you need, where to get it, and how to include it in MIMOSA.
-4. Implement your new component in MIMOSA, following the steps in the guided exercise. You should at least add one or several variables and define their relationship to existing variables. 
+2. Find 3-5 sources in the literature that describe your topic and its relation to climate change. You can use scientific articles, reports, or other sources. Make sure to include the references in your report.
+3. Formulate a research question that you want to answer with your extension. This should be a question that is relevant for climate change and/or climate policy, and that can be answered with MIMOSA. [Tips for formulating a research question](./research_questions.pdf)       
+4. Using the literature review from step 2, define a simple relationship for your new variable. Make an overview of which data you need, where to get it, and how to include it in MIMOSA.
+5. In the MIMOSA causal loop diagram you made last week, identify where your new component fits in the model. Which variables will you add, how do they depend on existing variables, and which existing variables will depend on your new variable? Keep the extension as simple as possible, but not too simple.
+6. Implement your new component in MIMOSA, following the steps in the guided exercise. You should at least add one or several variables and define their relationship to existing variables. 
 
     <div class="grid cards" markdown>
 
@@ -40,7 +39,7 @@ up with your own idea.
 
     </div>
 
-5. Run MIMOSA with at least two distinct scenarios (for example, a no-policy run and a CBA run or a carbon budget run), in a way that 
+7. Run MIMOSA with at least two distinct scenarios (for example, a no-policy run and a CBA run or a carbon budget run), in a way that 
     illustrates how your variable(s) change for different assumptions.
 
     ??? info "Having trouble implementing your proposed changes in MIMOSA?"
@@ -52,7 +51,7 @@ up with your own idea.
 
         Keep in mind that the preferred method is still direct implementation in MIMOSA, which likely leads to a higher grade. 
 
-6. Report your findings in a short report, including the relevant part of your causal loop diagram, the literature
+8. Report your findings in a short report, including the relevant part of your causal loop diagram, the literature
     review, and the results of your new component for the different scenarios of step 5. Your report should also contain the exact equations you implemented/changed in MIMOSA.
 
 
@@ -89,7 +88,7 @@ own idea, as long as it is not already included in MIMOSA.
 
     - **New impact sector**: Add a damage sector like agriculture, morbidity/health, or 
       ecosystem services, or explore biodiversity loss.
-    - **Extreme events**: model the occurence of extreme events like heatwaves,
+    - **Extreme events**: model the occurrence of extreme events like heatwaves,
       droughts, or cyclones, and how they produce damages.
     - **Who is affected?** Explore how the same warming causes different damages
       within regions, or how impacts are distributed across different groups.

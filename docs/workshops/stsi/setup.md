@@ -12,13 +12,7 @@ Navigate to the folder where you extracted MIMOSA:
 cd path/to/mimosa-stsi
 ```
 
-Then activate the STSI conda environment:
-
-```bash
-conda activate STSI
-```
-
-Install MIMOSA in editable mode so you can make changes to the code and run them without reinstalling:
+Install MIMOSA in editable mode so you can make changes to the code and run them without reinstalling (*don't forget the dot at the end of the command*):
 
 ```bash
 pip install -e .
