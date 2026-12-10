@@ -2,7 +2,7 @@
 variable_context: accreu_sectoral
 ---
 
-For the first part of this assignment, you will do several MIMOSA runs to investigate the economic impacts of climate change, and how these are affected by different policy choices. You will also investigate the effect of different effort sharing approaches on the distribution of mitigation costs across regions. 
+For the first part of this assignment, you will do several MIMOSA runs to investigate the economic impacts of climate change, and how these are affected by different policy choices.
 
 **What to hand in:** a short report with your answers to the questions on this page (marked with a :octicons-question-16: icon).
 
