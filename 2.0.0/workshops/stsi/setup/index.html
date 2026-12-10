@@ -2192,14 +2192,11 @@
 <p>Navigate to the folder where you extracted MIMOSA:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>path/to/mimosa-stsi
 </span></code></pre></div>
-<p>Then activate the STSI conda environment:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>conda<span class="w"> </span>activate<span class="w"> </span>STSI
-</span></code></pre></div>
-<p>Install MIMOSA in editable mode so you can make changes to the code and run them without reinstalling:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+<p>Install MIMOSA in editable mode so you can make changes to the code and run them without reinstalling (<em>don't forget the dot at the end of the command</em>):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
 </span></code></pre></div>
 <p>Finally, install IPOPT, which is required to run the model:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>ipopt
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>conda<span class="w"> </span>install<span class="w"> </span>-c<span class="w"> </span>conda-forge<span class="w"> </span>ipopt
 </span></code></pre></div>
 <h2 id="google-colab-installation">Google Colab installation</h2>
 <p>If the above instructions don't work, you can run MIMOSA in Google Colab. This is a cloud-based Python environment that runs in your browser and does not require any installation. It is slower than running MIMOSA locally, requires a Google account, but it is easier to set up.</p>
