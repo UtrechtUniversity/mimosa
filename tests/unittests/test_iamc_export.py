@@ -5,7 +5,7 @@ import pandas as pd
 from pyomo.environ import ConcreteModel, Set, Param
 
 from mimosa import MIMOSA, load_params
-from mimosa.common import Var, get_all_variables, quant
+from mimosa.common import PyomoVar, Var, get_all_variables, get_indices, quant
 from mimosa.export.save import save_output, var_to_row
 
 
@@ -140,6 +140,44 @@ def test_simulation_export_uses_iamc_name_and_world(tmp_path):
     assert dataframe.columns[0] == "model"
     variable_order = list(dict.fromkeys(dataframe["variable"]))
     assert variable_order == sorted(variable_order)
+
+
+def test_iamc_names_unique_within_same_index_structure():
+    params = load_params()
+    params["time"]["end"] = 2030
+    params["time"]["periods"] = {}
+    model = MIMOSA(params, prerun=False).concrete_model
+
+    seen = {}
+    for var in model.component_objects(PyomoVar):
+        iamc_name = getattr(var, "iamc_name", None)
+        if iamc_name is None or var.name.startswith("_"):
+            continue
+        # Regional and global counterparts may share an IAMC name (they are
+        # distinguished by region), but two variables with the same indices
+        # may not.
+        key = (iamc_name, tuple(get_indices(var)))
+        assert key not in seen, (
+            f"IAMC name {iamc_name!r} used by both {seen[key]!r} and {var.name!r} "
+            f"with identical indices {key[1]}"
+        )
+        seen[key] = var.name
+
+
+def test_iamc_export_has_no_duplicate_variable_region_rows(tmp_path):
+    params = load_params()
+    params["time"]["end"] = 2030
+    params["time"]["periods"] = {}
+
+    model = MIMOSA(params, prerun=False)
+    simulation = model.run_simulation(mitigation_level=0.5)
+    model.save_simulation(simulation, "sim", folder=str(tmp_path), iamc=True)
+
+    dataframe = pd.read_csv(tmp_path / "sim.csv")
+    duplicated = dataframe.duplicated(subset=["variable", "region"])
+    assert not duplicated.any(), dataframe[duplicated][
+        ["variable", "region"]
+    ].drop_duplicates().to_string(index=False)
 
 
 def test_simulation_export_default_keeps_pyomo_names(tmp_path):
