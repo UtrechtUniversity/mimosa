@@ -70,9 +70,10 @@ def save_output(
             useful_var.is_regional,
             useful_var.unit,
             iamc_name=iamc_name,
+            iamc=iamc,
         )
-    add_derived_global_rows(rows, m, all_variables)
-    dataframe = rows_to_dataframe(rows, m)
+    add_derived_global_rows(rows, m, all_variables, iamc=iamc)
+    dataframe = rows_to_dataframe(rows, m, iamc=iamc, scenario=filename)
 
     # add_param_columns(df, params, id, experiment)
 
@@ -114,7 +115,7 @@ def save_output(
             pass
 
 
-def var_to_row(rows, m, var, is_regional, unit, iamc_name=None):
+def var_to_row(rows, m, var, is_regional, unit, iamc_name=None, iamc=False):
     # If var is a list, second element is the name
     if isinstance(var, list):
         name = var[1]
@@ -126,15 +127,18 @@ def var_to_row(rows, m, var, is_regional, unit, iamc_name=None):
     if iamc_name is not None:
         name = iamc_name
 
+    # In IAMC mode, non-regional series use the World region
+    global_region = "World" if iamc else "Global"
+
     # Check if var is a function or a pyomo variable
     if is_regional:
         for r in m.regions:
             rows.append([name, r, unit] + [value(var[t, r]) for t in m.t])
     else:
-        rows.append([name, "Global", unit] + [value(var[t]) for t in m.t])
+        rows.append([name, global_region, unit] + [value(var[t]) for t in m.t])
 
 
-def add_derived_global_rows(rows, m, all_variables):
+def add_derived_global_rows(rows, m, all_variables, iamc=False):
     r"""
     Add derived regional and missing global series to the exported results.
 
@@ -199,11 +203,15 @@ def add_derived_global_rows(rows, m, all_variables):
     are not added as Pyomo components and therefore cannot be accessed as
     attributes of the model. Global variables that already exist in the model are
     exported normally and are not replaced by this calculation.
+
+    In IAMC mode (`iamc=True`), the derived values are not written as separate
+    `global_*` rows: they are appended to the source variable's rows with
+    region `World` instead, using the source variable's IAMC name if it has one.
     """
     variables_by_name = {useful_var.name: useful_var for useful_var in all_variables}
     existing_names = set(variables_by_name)
 
-    add_indirect_cost_rows(rows, m, variables_by_name)
+    add_indirect_cost_rows(rows, m, variables_by_name, iamc=iamc)
 
     people_dimensionality = quant.unit("people", pyomo=False).dimensionality
 
@@ -266,10 +274,14 @@ def add_derived_global_rows(rows, m, all_variables):
         else:
             continue
 
-        rows.append([global_name, "Global", useful_var.unit, *global_values])
+        if iamc:
+            export_name = getattr(useful_var, "iamc_name", None) or useful_var.name
+            rows.append([export_name, "World", useful_var.unit, *global_values])
+        else:
+            rows.append([global_name, "Global", useful_var.unit, *global_values])
 
 
-def add_indirect_cost_rows(rows, m, variables_by_name):
+def add_indirect_cost_rows(rows, m, variables_by_name, iamc=False):
     """Attribute indirect costs to direct cost categories in exported rows."""
     required_names = (
         "indirect_costs",
@@ -345,18 +357,33 @@ def add_indirect_cost_rows(rows, m, variables_by_name):
             )
             global_values.append(numerator / value(m.global_baseline_GDP[t]))
 
-        rows.append(
-            [
-                f"global_indirect_{cost_type}_costs",
-                "Global",
-                indirect_costs.unit,
-                *global_values,
-            ]
-        )
+        if iamc:
+            rows.append(
+                [
+                    f"indirect_{cost_type}_costs",
+                    "World",
+                    indirect_costs.unit,
+                    *global_values,
+                ]
+            )
+        else:
+            rows.append(
+                [
+                    f"global_indirect_{cost_type}_costs",
+                    "Global",
+                    indirect_costs.unit,
+                    *global_values,
+                ]
+            )
 
 
-def rows_to_dataframe(rows, m):
+def rows_to_dataframe(rows, m, iamc=False, model="MIMOSA", scenario=None):
     years = ["{:g}".format(year) for year in m.year(np.array(m.t))]
+    if iamc:
+        dataframe = pd.DataFrame(rows, columns=["variable", "region", "unit"] + years)
+        dataframe.insert(0, "scenario", scenario)
+        dataframe.insert(0, "model", model)
+        return dataframe
     columns = ["Variable", "Region", "Unit"] + years
     return pd.DataFrame(rows, columns=columns)
 

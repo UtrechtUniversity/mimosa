@@ -365,8 +365,10 @@ class MIMOSA:
             filename: Base filename without an extension.
             **kwargs: Output options. `folder` selects the output directory,
                 `hash_suffix=True` adds a configuration hash to the filename,
-                and `iamc=True` writes the IAMC name (when defined on the
-                variable) in the `Variable` column of the CSV.
+                and `iamc=True` exports in IAMC format: IAMC variable names,
+                region `World` for non-regional series, derived `global_*`
+                series folded into their variable, and `model`/`scenario`
+                columns in the CSV.
 
         Example:
             ```python
@@ -402,8 +404,10 @@ class MIMOSA:
             filename: Base filename without an extension.
             **kwargs: Output options. `folder` selects the output directory,
                 `hash_suffix=True` adds a configuration hash to the filename,
-                and `iamc=True` writes the IAMC name (when defined on the
-                variable) in the `Variable` column of the CSV.
+                and `iamc=True` exports in IAMC format: IAMC variable names,
+                region `World` for non-regional series, derived `global_*`
+                series folded into their variable, and `model`/`scenario`
+                columns in the CSV.
 
         Example:
             ```python
