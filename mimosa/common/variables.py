@@ -1,5 +1,7 @@
 """Variable construction with optional IAMC metadata."""
 
+import inspect
+
 from pyomo.environ import Var as PyomoVar
 
 
@@ -11,4 +13,11 @@ def Var(*args, iamc=None, **kwargs) -> PyomoVar:
     """
     variable = PyomoVar(*args, **kwargs)
     variable.iamc_name = iamc
+
+    # Add the filename and line number of the Var(...) call to the variable object
+    frame = inspect.currentframe().f_back  # the function containing the Var(...) call
+    variable.definition_file = frame.f_code.co_filename
+    variable.definition_line = frame.f_lineno
+
+    del frame  # avoid a reference cycle
     return variable
