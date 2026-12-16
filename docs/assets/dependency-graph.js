@@ -158,7 +158,26 @@ function createReferenceTooltip(container, id) {
     };
 }
 
-function initializeDependencyTooltips(panel, nodes, reference, signal) {
+// Append the captured declaration and equation locations to a reference card.
+function appendSourceFooter(card, source) {
+    if (!card || !source) return;
+    const lines = [];
+    if (source.variable) lines.push(["Defined in ", source.variable]);
+    if (source.equation) lines.push(["Equation defined in ", source.equation]);
+    if (!lines.length) return;
+    const footer = document.createElement("p");
+    footer.className = "variable-source";
+    lines.forEach(([label, location], index) => {
+        if (index) footer.append(document.createElement("br"));
+        footer.append(label);
+        const code = document.createElement("code");
+        code.textContent = location;
+        footer.append(code);
+    });
+    card.append(footer);
+}
+
+function initializeDependencyTooltips(panel, nodes, reference, signal, sources = null) {
     const id = panel.closest("dialog") ? "dependency-graph-modal-tooltip" : "dependency-graph-tooltip";
     const tooltip = createReferenceTooltip(panel, id);
     let showTimer;
@@ -170,7 +189,8 @@ function initializeDependencyTooltips(panel, nodes, reference, signal) {
     function show(node) {
         clearTimeout(showTimer);
         const anchor = reference.getElementById(`variable-${panel.dataset.variableContext}--${node.dataset.variable}`);
-        tooltip.show(node, node.querySelector("a"), anchor?.closest(".admonition.variable"));
+        const card = tooltip.show(node, node.querySelector("a"), anchor?.closest(".admonition.variable"));
+        appendSourceFooter(card, sources?.[node.dataset.variable]);
     }
     function scheduleHide() {
         clearTimeout(showTimer);
@@ -323,7 +343,7 @@ function initializeReferenceLinkTooltips(content, pageContext) {
     return { destroy() { hide(); events.abort(); tooltip.destroy(); } };
 }
 
-async function initializeDependencyGraph(panel, source, dialog = null, reference = document) {
+async function initializeDependencyGraph(panel, source, dialog = null, reference = document, sources = null) {
     const viewport = panel.querySelector(".dependency-graph-viewport");
     const select = panel.querySelector("select");
     const focusButton = panel.querySelector('[data-action="focus"]');
@@ -360,7 +380,7 @@ async function initializeDependencyGraph(panel, source, dialog = null, reference
                 if (scale < focusZoom) focusSelected();
             });
         });
-        const tooltips = initializeDependencyTooltips(panel, nodes, reference, events.signal);
+        const tooltips = initializeDependencyTooltips(panel, nodes, reference, events.signal, sources);
         const hideTooltip = tooltips.hide;
         select.add(new Option("No selection", ""));
         nodes.map(node => node.dataset.variable).sort().forEach(name => {
@@ -557,7 +577,7 @@ async function createDependencyGraphController(panel, reference, dialog = null, 
             if (config) {
                 const source = new URL(config.source, dependencyGraphAssets);
                 if (downloadLink) downloadLink.href = source.href;
-                const nextViewer = await initializeDependencyGraph(panel, source, dialog, reference);
+                const nextViewer = await initializeDependencyGraph(panel, source, dialog, reference, config?.sources);
                 if (request !== requestId) { nextViewer?.destroy(); return; }
                 viewer = nextViewer;
             } else {

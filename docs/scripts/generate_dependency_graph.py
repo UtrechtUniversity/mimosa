@@ -71,6 +71,13 @@ def write_graph(graph, output, context=None):
     return graph
 
 
+def _location(definition_file, definition_line):
+    """Format a captured source location as file:line, or None if unknown."""
+    if definition_file is None:
+        return None
+    return f"{definition_file}:{definition_line}" if definition_line is not None else definition_file
+
+
 def build_graph(model):
     """Use the simulator's dependency analysis, including graphs with cycles."""
     equations = {equation.name: equation for equation in model.equations}
@@ -78,7 +85,15 @@ def build_graph(model):
     graph = nx.DiGraph()
     for variable in model.concrete_model.component_objects(PyomoVar):
         if not variable.name.startswith("_"):
-            graph.add_node(variable.name, has_equation=variable.name in equations)
+            equation = equations.get(variable.name)
+            graph.add_node(
+                variable.name,
+                has_equation=equation is not None,
+                definition_file=getattr(variable, "definition_file", None),
+                definition_line=getattr(variable, "definition_line", None),
+                equation_file=getattr(equation, "definition_file", None) if equation else None,
+                equation_line=getattr(equation, "definition_line", None) if equation else None,
+            )
     for name, equation in equations.items():
         for dependencies, kind in (
             (equation.dependencies, "dependency"),
@@ -157,6 +172,19 @@ def get_dependency_graph_assets():
             "configuration_html": configuration_example(settings, defaults),
             "source": source,
             "variables": sorted(graph),
+            "sources": {
+                node: {
+                    "variable": _location(
+                        graph.nodes[node].get("definition_file"),
+                        graph.nodes[node].get("definition_line"),
+                    ),
+                    "equation": _location(
+                        graph.nodes[node].get("equation_file"),
+                        graph.nodes[node].get("equation_line"),
+                    ),
+                }
+                for node in sorted(graph)
+            },
         }
     manifest = {"default_context": "coacch", "contexts": contexts}
     assets["assets/dependency-graphs/index.json"] = json.dumps(manifest)
