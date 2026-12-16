@@ -261,7 +261,7 @@ def collect_export_variables(model, context):
     """Describe the exporter's additional rows without consuming their values."""
     variables = {
         var.name: UsefulVar(model, var)
-        for var in model.component_objects(Var)
+        for var in model.component_objects(PyomoVar)
         if not var.name.startswith("_") and "t" in get_indices(var)
     }
     variables.update((p.name, p) for p in get_all_time_dependent_params(model))

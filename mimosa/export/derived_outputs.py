@@ -5,7 +5,7 @@ from typing import Tuple
 
 import numpy as np
 
-from mimosa.common import Var, quant, value
+from mimosa.common import PyomoVar, quant, value
 
 
 @dataclass(frozen=True)
@@ -43,14 +43,19 @@ def _adaptation_fraction(m, level, damages):
         yield np.nan if np.isclose(total, 0.0) else avoided / total
 
 
-def global_aggregations(m, variables):
-    """Yield each missing global output and a lazy iterator over its values."""
+def global_aggregations(m, variables, iamc=False):
+    """Yield each missing global output and a lazy iterator over its values.
+
+    In IAMC mode (`iamc=True`), the output name is the source variable's IAMC
+    name (or its Pyomo name) instead of `global_<name>`, so the derived series
+    folds into the source variable when the caller uses region `World`.
+    """
     people = quant.unit("people", pyomo=False).dimensionality
     for name, regional in variables.items():
         source = getattr(regional.var, "_var", regional.var)
         global_name = f"global_{name}"
         if (
-            getattr(source, "ctype", None) is not Var
+            getattr(source, "ctype", None) is not PyomoVar
             or regional.indices != ["t", "regions"]
             or global_name in variables
         ):
@@ -85,8 +90,9 @@ def global_aggregations(m, variables):
             continue
 
         description = source.doc or name.replace("_", " ").capitalize() + "."
+        output_name = (getattr(regional, "iamc_name", None) or name) if iamc else global_name
         yield DerivedOutput(
-            global_name, regional.unit, ("t",), description, calculation
+            output_name, regional.unit, ("t",), description, calculation
         ), values
 
 
@@ -137,8 +143,12 @@ def indirect_cost_outputs(variables):
     return outputs
 
 
-def add_indirect_cost_rows(rows, m, variables_by_name):
-    """Attribute indirect costs to direct cost categories in exported rows."""
+def add_indirect_cost_rows(rows, m, variables_by_name, iamc=False):
+    """Attribute indirect costs to direct cost categories in exported rows.
+
+    In IAMC mode (`iamc=True`), the worldwide attribution uses the regional
+    output's name with region `World` instead of a separate `global_*` row.
+    """
     outputs = indirect_cost_outputs(variables_by_name)
     if not outputs:
         return
@@ -204,11 +214,21 @@ def add_indirect_cost_rows(rows, m, variables_by_name):
             )
             global_values.append(numerator / value(m.global_baseline_GDP[t]))
 
-        rows.append(
-            [
-                outputs[cost_type][1].name,
-                "Global",
-                indirect_costs.unit,
-                *global_values,
-            ]
-        )
+        if iamc:
+            rows.append(
+                [
+                    outputs[cost_type][0].name,
+                    "World",
+                    indirect_costs.unit,
+                    *global_values,
+                ]
+            )
+        else:
+            rows.append(
+                [
+                    outputs[cost_type][1].name,
+                    "Global",
+                    indirect_costs.unit,
+                    *global_values,
+                ]
+            )
