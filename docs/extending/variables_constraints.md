@@ -42,8 +42,11 @@ The `Var` factory from `mimosa.common` accepts optional IAMC name metadata:
 m.regional_emissions = Var(m.t, m.regions, iamc="Emissions|CO2")
 ```
 
-The name is available as `m.regional_emissions.iamc_name`; it does not change
-the current output format. `Var` returns a native Pyomo variable. For component
+The name is available as `m.regional_emissions.iamc_name`. By default the
+exports keep the Pyomo variable names; pass `iamc=True` when saving (for
+example `model.save("run1", iamc=True)` or `model.save_simulation(sim, "sim", iamc=True)`)
+to write the IAMC name in the `Variable` column of the CSV instead, for
+variables that define one. `Var` returns a native Pyomo variable. For component
 filters and type checks, import `PyomoVar` from `mimosa.common`.
 
 !!! warning "Use `m.regions`, not `m.r`, in a variable definition"

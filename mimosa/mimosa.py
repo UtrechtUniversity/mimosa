@@ -363,8 +363,10 @@ class MIMOSA:
 
         Args:
             filename: Base filename without an extension.
-            **kwargs: Output options. `folder` selects the output directory and
-                `hash_suffix=True` adds a configuration hash to the filename.
+            **kwargs: Output options. `folder` selects the output directory,
+                `hash_suffix=True` adds a configuration hash to the filename,
+                and `iamc=True` writes the IAMC name (when defined on the
+                variable) in the `Variable` column of the CSV.
 
         Example:
             ```python
@@ -398,8 +400,10 @@ class MIMOSA:
             simulation_obj: Results returned by `run_simulation()` or
                 `run_nopolicy_baseline()`.
             filename: Base filename without an extension.
-            **kwargs: Output options. `folder` selects the output directory and
-                `hash_suffix=True` adds a configuration hash to the filename.
+            **kwargs: Output options. `folder` selects the output directory,
+                `hash_suffix=True` adds a configuration hash to the filename,
+                and `iamc=True` writes the IAMC name (when defined on the
+                variable) in the `Variable` column of the CSV.
 
         Example:
             ```python

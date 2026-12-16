@@ -390,6 +390,7 @@ class UsefulVar:
         self.unit = get_unit(self.var)
         self.indices = get_indices(self.var)
         self.is_regional = len(self.indices) > 1
+        self.iamc_name = getattr(var, "iamc_name", None)
 
         self.index_values = {index: list(getattr(m, index)) for index in self.indices}
 

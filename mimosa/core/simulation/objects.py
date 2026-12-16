@@ -142,15 +142,15 @@ class SimulationObjectModel:
 class SimulationUsefulVar(UsefulVar):
     def __init__(self, sim_m: SimulationObjectModel, name: str):
         self.m = sim_m
-        self.var = getattr(
-            sim_m, name
-        ).copy()  # Use copy to avoid modifying the original SimVar
+        original = getattr(sim_m, name)
+        self.var = original.copy()  # Use copy to avoid modifying the original SimVar
         self.var.use_indexed = True
 
         self.name = name
         self.indices = self.var.indices
         self.is_regional = len(self.indices) > 1
         self.unit = self.var.unit
+        self.iamc_name = getattr(getattr(original, "_var", original), "iamc_name", None)
 
         self.index_values = {
             index: list(getattr(sim_m, index)) for index in self.indices

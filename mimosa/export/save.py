@@ -26,6 +26,7 @@ def save_output_pyomo(
     hash_suffix=False,
     folder="output",
     runtime=None,
+    iamc=False,
 ):
     # 2. Save the Pyomo variables and data functions
     all_variables = get_all_variables(m) + get_all_time_dependent_params(m)
@@ -38,6 +39,7 @@ def save_output_pyomo(
         hash_suffix,
         folder,
         runtime=runtime,
+        iamc=iamc,
     )
 
 
@@ -50,6 +52,7 @@ def save_output(
     hash_suffix=False,
     folder="output",
     runtime=None,
+    iamc=False,
 ):
     # 1. Create a unique identifier
     if hash_suffix:
@@ -59,7 +62,15 @@ def save_output(
 
     rows = []
     for useful_var in all_variables:
-        var_to_row(rows, m, useful_var.var, useful_var.is_regional, useful_var.unit)
+        iamc_name = getattr(useful_var, "iamc_name", None) if iamc else None
+        var_to_row(
+            rows,
+            m,
+            useful_var.var,
+            useful_var.is_regional,
+            useful_var.unit,
+            iamc_name=iamc_name,
+        )
     add_derived_global_rows(rows, m, all_variables)
     dataframe = rows_to_dataframe(rows, m)
 
@@ -103,13 +114,17 @@ def save_output(
             pass
 
 
-def var_to_row(rows, m, var, is_regional, unit):
+def var_to_row(rows, m, var, is_regional, unit, iamc_name=None):
     # If var is a list, second element is the name
     if isinstance(var, list):
         name = var[1]
         var = var[0]
     else:
         name = var.name
+
+    # In IAMC mode, use the IAMC name from the variable definition if present
+    if iamc_name is not None:
+        name = iamc_name
 
     # Check if var is a function or a pyomo variable
     if is_regional:
