@@ -106,6 +106,13 @@ def test_save_output_iamc_layout_folds_global_rows_into_world(tmp_path):
     temperature = iamc_df[iamc_df["variable"] == "temperature"]
     assert temperature["region"].tolist() == ["World"]
 
+    # Variables are sorted alphabetically by exported name ...
+    variable_order = list(dict.fromkeys(iamc_df["variable"]))
+    assert variable_order == sorted(variable_order)
+    # ... while the original region order is kept within a variable
+    emissions_regions = emissions["region"].tolist()
+    assert emissions_regions == ["A", "B", "World"]
+
     # Default output is unchanged: capitalised columns, Global region, global_ row
     assert list(plain_df.columns)[:3] == ["Variable", "Region", "Unit"]
     assert "global_regional_emissions" in plain_df["Variable"].values
@@ -126,8 +133,13 @@ def test_simulation_export_uses_iamc_name_and_world(tmp_path):
     dataframe = pd.read_csv(tmp_path / "sim.csv")
     assert "Emissions|CO2" in dataframe["variable"].values
     assert "regional_emissions" not in dataframe["variable"].values
-    assert "World" in dataframe["region"].values
+    assert "global_emissions" not in dataframe["variable"].values
+    # The model-defined global_emissions variable is exported as the World row
+    emissions = dataframe[dataframe["variable"] == "Emissions|CO2"]
+    assert "World" in emissions["region"].values
     assert dataframe.columns[0] == "model"
+    variable_order = list(dict.fromkeys(dataframe["variable"]))
+    assert variable_order == sorted(variable_order)
 
 
 def test_simulation_export_default_keeps_pyomo_names(tmp_path):

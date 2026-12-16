@@ -247,6 +247,7 @@ def _get_emissions_constraints(
     m.global_emissions = Var(
         m.t,
         units=quant.unit("emissionsrate_unit"),
+        iamc="Emissions|CO2",
         doc="Global net CO2 emissions, calculated as the sum of regional net emissions. Negative values represent net CO2 removal.",
     )
 

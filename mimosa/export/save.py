@@ -73,6 +73,10 @@ def save_output(
             iamc=iamc,
         )
     add_derived_global_rows(rows, m, all_variables, iamc=iamc)
+    if iamc:
+        # Sort variables alphabetically by exported name. The sort is stable,
+        # so the original region order is kept within each variable.
+        rows.sort(key=lambda row: row[0])
     dataframe = rows_to_dataframe(rows, m, iamc=iamc, scenario=filename)
 
     # add_param_columns(df, params, id, experiment)
