@@ -1,8 +1,13 @@
 import typing
 import re
+import functools
+import inspect
+import os
 from abc import ABC, abstractmethod
 import numpy as np
 from pyomo.core.base.units_container import PintUnitExtractionVisitor
+
+from mimosa.common.utils import relative_source
 
 from pyomo.environ import Var, Constraint, Param as PyomoParam
 import pyomo.environ
@@ -80,12 +85,42 @@ def soft_max(x, maxval, scale=1.0):
 ####### Equations
 
 
+def _rhs_source(rhs):
+    """Return (file, line) where an equation's rhs callable is defined.
+
+    Uses the callable's own code object, so for a lambda this is the line of the
+    lambda and for a named function the line of its def. For callables without a
+    code object (e.g. functools.partial), falls back to the first caller frame
+    outside this module, i.e. the Equation(...) construction site.
+    """
+    func = rhs
+    while isinstance(func, functools.partial):
+        func = func.func
+    code = getattr(func, "__code__", None)
+    if code is not None:
+        return relative_source(code.co_filename), code.co_firstlineno
+
+    this_file = os.path.abspath(__file__)
+    frame = inspect.currentframe()
+    try:
+        caller = frame.f_back if frame is not None else None
+        while caller is not None and os.path.abspath(caller.f_code.co_filename) == this_file:
+            caller = caller.f_back
+        if caller is not None:
+            return relative_source(caller.f_code.co_filename), caller.f_lineno
+        return None, None
+    finally:
+        del frame
+
+
 class Equation(ABC):
 
     lhs: str
     rhs: typing.Callable
     name: str
     dependencies: typing.List[str]
+    definition_file: typing.Optional[str]
+    definition_line: typing.Optional[int]
 
     # Soft dependencies are dependencies to the previous time step, which should
     # not affect order of execution, but are important to plot
@@ -146,6 +181,8 @@ class Equation(ABC):
 
         self.lhs = lhs
         self.rhs = rhs
+
+        self.definition_file, self.definition_line = _rhs_source(rhs)
 
         self.name = lhs
 
@@ -353,6 +390,7 @@ class UsefulVar:
         self.unit = get_unit(self.var)
         self.indices = get_indices(self.var)
         self.is_regional = len(self.indices) > 1
+        self.iamc_name = getattr(var, "iamc_name", None)
 
         self.index_values = {index: list(getattr(m, index)) for index in self.indices}
 
