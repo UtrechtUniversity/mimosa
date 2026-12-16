@@ -111,6 +111,25 @@ def test_missing_metadata_scalar_and_baseline_requirement_are_visible(catalogue)
     assert "Requires a no-policy baseline." in html
 
 
+def test_reference_shows_definition_and_equation_locations(catalogue):
+    variable = replace(
+        catalogue[0],
+        definition_file="mimosa/components/damages/coacch.py",
+        definition_line=51,
+        equation_file="mimosa/components/damages/coacch.py",
+        equation_line=82,
+    )
+    html = render_variable_reference((variable,))
+
+    assert "- Defined in <code>mimosa/components/damages/coacch.py:51</code>" in html
+    assert "- Equation defined in <code>mimosa/components/damages/coacch.py:82</code>" in html
+
+    plain = replace(catalogue[0], context="plain")
+    html = render_variable_reference((plain,))
+    assert "Defined in" not in html
+    assert "Equation defined in" not in html
+
+
 def test_reference_keeps_variants_and_all_merged_anchors(catalogue):
     html = render_variable_reference(catalogue)
 

@@ -143,13 +143,6 @@ nav.md-nav a[target=_blank]::after {
     mask-image: var(--md-admonition-icon--variable);
 }
 
-/* Declaration and equation source locations on variable cards. */
-.md-typeset .variable-source {
-    margin-bottom: 0;
-    font-size: 0.68rem;
-    color: var(--md-default-fg-color--light);
-}
-
 /* Regional functions admonition */
 .md-typeset .admonition.regional-fct,
 .md-typeset details.regional-fct {

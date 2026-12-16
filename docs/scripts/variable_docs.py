@@ -73,6 +73,13 @@ DOCUMENTATION_CONFIGS = {
 }
 
 
+def format_location(definition_file: Optional[str], definition_line: Optional[int]) -> Optional[str]:
+    """Format a captured source location as file:line, or None if unknown."""
+    if definition_file is None:
+        return None
+    return f"{definition_file}:{definition_line}" if definition_line is not None else definition_file
+
+
 @dataclass(frozen=True)
 class VariableMetadata:
     """Declaration metadata, with no model references or variable values."""
@@ -84,19 +91,33 @@ class VariableMetadata:
     context: str
     has_declared_units: bool
     requires_baseline: bool = False
+    definition_file: Optional[str] = None
+    definition_line: Optional[int] = None
+    equation_file: Optional[str] = None
+    equation_line: Optional[int] = None
 
 
 def collect_variables(
-    model: ConcreteModel, context: str, baseline_variables: Tuple[str, ...] = ()
+    model: ConcreteModel,
+    context: str,
+    baseline_variables: Tuple[str, ...] = (),
+    equations: Tuple = (),
 ) -> Tuple[VariableMetadata, ...]:
     """Snapshot public Var declarations without reading their values.
 
     Missing descriptions and units are preserved for later validation. In
     particular, Pyomo can report dimensionless units even when none were declared.
     Parameters and export-derived output series are not model variables.
+
+    ``definition_file``/``definition_line`` record where the Var was declared and
+    ``equation_file``/``equation_line`` where its equation's rhs is defined, both
+    captured at construction time; they are None when unavailable.
     """
-    return tuple(
-        VariableMetadata(
+    equations_by_name = {equation.name: equation for equation in equations}
+
+    def metadata(var) -> VariableMetadata:
+        equation = equations_by_name.get(var.name)
+        return VariableMetadata(
             name=var.name,
             description=var.doc,
             unit=get_unit(var),
@@ -104,7 +125,14 @@ def collect_variables(
             context=context,
             has_declared_units=var.get_units() is not None,
             requires_baseline=var.name in baseline_variables,
+            definition_file=getattr(var, "definition_file", None),
+            definition_line=getattr(var, "definition_line", None),
+            equation_file=getattr(equation, "definition_file", None),
+            equation_line=getattr(equation, "definition_line", None),
         )
+
+    return tuple(
+        metadata(var)
         for var in sorted(model.component_objects(PyomoVar), key=lambda var: var.name)
         if not var.name.startswith("_")
     )
@@ -143,10 +171,12 @@ def get_documentation_context(context: str = "default") -> DocumentationContext:
     model = engine.concrete_model
     baseline_equations = tuple(avoided_damages.get_constraints(model))
     baseline_variables = tuple(equation.lhs for equation in baseline_equations)
+    # Same join order as the dependency graph: baseline equations win name clashes.
+    all_equations = tuple(engine.equations) + baseline_equations
     return DocumentationContext(
         model=model,
         parser_tree=parser_tree,
-        variables=collect_variables(model, context, baseline_variables),
+        variables=collect_variables(model, context, baseline_variables, all_equations),
         params=params,
         equations=tuple(engine.equations),
         baseline_equations=baseline_equations,

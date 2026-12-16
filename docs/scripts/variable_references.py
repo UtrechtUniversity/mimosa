@@ -39,6 +39,10 @@ def group_variables(catalogue: Tuple[VariableMetadata, ...]) -> Tuple[VariableEn
             variable.dimensions,
             variable.has_declared_units,
             variable.requires_baseline,
+            variable.definition_file,
+            variable.definition_line,
+            variable.equation_file,
+            variable.equation_line,
         )
         groups.setdefault(signature, []).append(variable)
 

@@ -7,7 +7,7 @@ from textwrap import indent
 from urllib.parse import quote
 
 from docs.scripts.variable_availability import render_availability_examples
-from docs.scripts.variable_docs import get_documentation_context
+from docs.scripts.variable_docs import format_location, get_documentation_context
 from docs.scripts.variable_references import (
     group_variables,
     resolve_variable_reference,
@@ -65,6 +65,12 @@ def render_variable_reference(catalogue, context_params=None):
             f"- Units: <code>{escape(unit)}</code>",
             f"- Dimensions: <code>{escape(dimensions)}</code>",
         ]
+        defined_in = format_location(variable.definition_file, variable.definition_line)
+        if defined_in:
+            content.append(f"- Defined in <code>{escape(defined_in)}</code>")
+        equation_in = format_location(variable.equation_file, variable.equation_line)
+        if equation_in:
+            content.append(f"- Equation defined in <code>{escape(equation_in)}</code>")
         if variable.requires_baseline:
             content.append("- Requires a no-policy baseline.")
         if available_contexts[variable.name] != all_contexts:

@@ -82,6 +82,44 @@ def test_collects_only_public_variables_and_snapshots_the_metadata():
     assert catalogue[0].description == "Original description"
 
 
+def test_collects_definition_and_equation_locations():
+    from mimosa.common import GlobalEquation
+    from mimosa.common import Var as MimosaVar
+
+    model = ConcreteModel()
+    model.t = Set(initialize=[0, 1])
+    model.calculated = MimosaVar(model.t)
+    model.control = MimosaVar(model.t)
+    equation = GlobalEquation(model.calculated, lambda m, t: m.control[t])
+
+    catalogue = variable_docs.collect_variables(
+        model, context="example", equations=[equation]
+    )
+    variables = {variable.name: variable for variable in catalogue}
+
+    test_file = "tests/unittests/test_variable_docs.py"
+    assert variables["calculated"].definition_file == test_file
+    assert isinstance(variables["calculated"].definition_line, int)
+    assert variables["calculated"].equation_file == test_file
+    assert variables["calculated"].equation_line == equation.definition_line
+    # A variable without an equation has no equation location.
+    assert variables["control"].equation_file is None
+    assert variables["control"].equation_line is None
+    assert variables["control"].definition_file == test_file
+
+
+def test_plain_pyomo_vars_have_no_locations():
+    model = ConcreteModel()
+    model.plain = Var()
+
+    (variable,) = variable_docs.collect_variables(model, context="example")
+
+    assert variable.definition_file is None
+    assert variable.definition_line is None
+    assert variable.equation_file is None
+    assert variable.equation_line is None
+
+
 @pytest.fixture
 def documentation_model(monkeypatch):
     variable_docs.clear_documentation_cache()

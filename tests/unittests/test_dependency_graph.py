@@ -7,8 +7,9 @@ import networkx as nx
 import pytest
 
 from docs.scripts.generate_dependency_graph import (
-    _location, build_graph, write_graph, configuration_example, context_graph,
+    build_graph, write_graph, configuration_example, context_graph,
 )
+from docs.scripts.variable_docs import format_location
 from mimosa.common import ConcreteModel, Set, Var, GlobalEquation, add_constraint
 
 
@@ -92,10 +93,10 @@ def test_build_graph_records_variable_and_equation_sources():
 
 
 def test_location_formats_file_line_and_tolerates_missing_values():
-    assert _location("mimosa/components/emissions.py", 191) == "mimosa/components/emissions.py:191"
-    assert _location("mimosa/components/emissions.py", None) == "mimosa/components/emissions.py"
-    assert _location(None, 191) is None
-    assert _location(None, None) is None
+    assert format_location("mimosa/components/emissions.py", 191) == "mimosa/components/emissions.py:191"
+    assert format_location("mimosa/components/emissions.py", None) == "mimosa/components/emissions.py"
+    assert format_location(None, 191) is None
+    assert format_location(None, None) is None
 
 
 def test_configuration_example_only_sets_overrides_and_is_executable():
