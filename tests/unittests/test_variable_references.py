@@ -54,6 +54,8 @@ def test_groups_identical_entries_and_keeps_differing_variants(catalogue):
         {"dimensions": ("t",)},
         {"has_declared_units": False},
         {"requires_baseline": True},
+        {"definition_file": "mimosa/components/damages/coacch.py", "definition_line": 51},
+        {"equation_file": "mimosa/components/damages/coacch.py", "equation_line": 82},
     ],
 )
 def test_metadata_differences_are_not_merged(catalogue, change):

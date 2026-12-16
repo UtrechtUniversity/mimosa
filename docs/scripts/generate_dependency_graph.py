@@ -17,7 +17,7 @@ from urllib.parse import urlencode
 import networkx as nx
 from networkx.drawing.nx_agraph import to_agraph
 
-from mimosa.common import Var, add_constraint
+from mimosa.common import PyomoVar, add_constraint
 from mimosa.common.config.parseconfig import check_params
 from mimosa.core.simulation.helpers import calc_dependencies
 from docs.scripts import variable_docs
@@ -223,9 +223,17 @@ def build_graph(model):
     equations = {equation.name: equation for equation in model.equations}
     calc_dependencies(equations, model.concrete_model)
     graph = nx.DiGraph()
-    for variable in model.concrete_model.component_objects(Var):
+    for variable in model.concrete_model.component_objects(PyomoVar):
         if not variable.name.startswith("_"):
-            graph.add_node(variable.name, has_equation=variable.name in equations)
+            equation = equations.get(variable.name)
+            graph.add_node(
+                variable.name,
+                has_equation=equation is not None,
+                definition_file=getattr(variable, "definition_file", None),
+                definition_line=getattr(variable, "definition_line", None),
+                equation_file=getattr(equation, "definition_file", None) if equation else None,
+                equation_line=getattr(equation, "definition_line", None) if equation else None,
+            )
     for name, equation in equations.items():
         for dependencies, kind in (
             (equation.dependencies, "dependency"),

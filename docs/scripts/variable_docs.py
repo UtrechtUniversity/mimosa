@@ -4,15 +4,23 @@ Named configurations cover selectable modules and variable-declaring options.
 They are documentation examples, not an exhaustive combination of all settings.
 """
 
+import os
+import re
 from copy import deepcopy
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Optional, Tuple
 
-from mimosa import MIMOSA
-from mimosa.common import ConcreteModel, UsefulVar, Var, get_all_time_dependent_params
+from mimosa import MIMOSA, __version__
+from mimosa.common import (
+    ConcreteModel,
+    UsefulVar,
+    PyomoVar,
+    get_all_time_dependent_params,
+)
 from mimosa.common.config.parseconfig import check_params
 from mimosa.common.pyomo_utils import get_indices, get_unit
+from mimosa.common.utils import SOURCE_ROOT
 from mimosa.components.after_initialisation import avoided_damages
 from mimosa.export.derived_outputs import global_aggregations, indirect_cost_outputs
 
@@ -85,6 +93,66 @@ DOCUMENTATION_CONFIGS = {
 }
 
 
+def format_location(
+    definition_file: Optional[str], definition_line: Optional[int]
+) -> Optional[str]:
+    """Format a captured source location as file:line, or None if unknown."""
+    if definition_file is None:
+        return None
+    return (
+        f"{definition_file}:{definition_line}"
+        if definition_line is not None
+        else definition_file
+    )
+
+
+def _read_text(path: str) -> Optional[str]:
+    try:
+        with open(path, encoding="utf8") as handle:
+            return handle.read()
+    except OSError:
+        return None
+
+
+@lru_cache(maxsize=1)
+def _github_repo_url() -> Optional[str]:
+    """The repository URL declared in mkdocs.yml, without a trailing slash.
+
+    mkdocs.yml uses Python-specific YAML tags, so the repo_url line is extracted
+    with a regex instead of parsing the whole file.
+    """
+    config_text = _read_text(os.path.join(SOURCE_ROOT, "mkdocs.yml")) or ""
+    match = re.search(r"^repo_url:\s*(\S+)\s*$", config_text, re.MULTILINE)
+    return match.group(1).rstrip("/") if match else None
+
+
+_RELEASE_VERSION = re.compile(r"^\d+\.\d+\.\d+$")
+
+
+def _source_ref() -> Optional[str]:
+    """The release tag matching mimosa.__version__, or None for dev versions."""
+    if _RELEASE_VERSION.match(__version__):
+        return f"v{__version__}"
+    return None
+
+
+def github_source_url(path: Optional[str], line: Optional[int]) -> Optional[str]:
+    """GitHub blob URL for a repo-relative source path at the current release tag.
+
+    Returns None when the location should not be linked: absolute paths (files
+    outside this repository), a missing repo URL, or a non-release version
+    with no matching tag.
+    """
+    if not path or os.path.isabs(path):
+        return None
+    repo_url = _github_repo_url()
+    ref = _source_ref()
+    if repo_url is None or ref is None:
+        return None
+    url = f"{repo_url}/blob/{ref}/{path}"
+    return f"{url}#L{line}" if line is not None else url
+
+
 @dataclass(frozen=True)
 class VariableMetadata:
     """Reference card metadata, with no model references or variable values."""
@@ -96,20 +164,34 @@ class VariableMetadata:
     context: str
     has_declared_units: bool
     requires_baseline: bool = False
+    definition_file: Optional[str] = None
+    definition_line: Optional[int] = None
+    equation_file: Optional[str] = None
+    equation_line: Optional[int] = None
     export_calculation: str = ""
 
 
 def collect_variables(
-    model: ConcreteModel, context: str, baseline_variables: Tuple[str, ...] = ()
+    model: ConcreteModel,
+    context: str,
+    baseline_variables: Tuple[str, ...] = (),
+    equations: Tuple = (),
 ) -> Tuple[VariableMetadata, ...]:
     """Snapshot public Var declarations without reading their values.
 
     Missing descriptions and units are preserved for later validation. In
     particular, Pyomo can report dimensionless units even when none were declared.
     Parameters and export-derived output series are not model variables.
+
+    ``definition_file``/``definition_line`` record where the Var was declared and
+    ``equation_file``/``equation_line`` where its equation's rhs is defined, both
+    captured at construction time; they are None when unavailable.
     """
-    return tuple(
-        VariableMetadata(
+    equations_by_name = {equation.name: equation for equation in equations}
+
+    def metadata(var) -> VariableMetadata:
+        equation = equations_by_name.get(var.name)
+        return VariableMetadata(
             name=var.name,
             description=var.doc,
             unit=get_unit(var),
@@ -117,8 +199,15 @@ def collect_variables(
             context=context,
             has_declared_units=var.get_units() is not None,
             requires_baseline=var.name in baseline_variables,
+            definition_file=getattr(var, "definition_file", None),
+            definition_line=getattr(var, "definition_line", None),
+            equation_file=getattr(equation, "definition_file", None),
+            equation_line=getattr(equation, "definition_line", None),
         )
-        for var in sorted(model.component_objects(Var), key=lambda var: var.name)
+
+    return tuple(
+        metadata(var)
+        for var in sorted(model.component_objects(PyomoVar), key=lambda var: var.name)
         if not var.name.startswith("_")
     )
 
@@ -156,10 +245,12 @@ def get_documentation_context(context: str = "default") -> DocumentationContext:
     model = engine.concrete_model
     baseline_equations = tuple(avoided_damages.get_constraints(model))
     baseline_variables = tuple(equation.lhs for equation in baseline_equations)
+    # Same join order as the dependency graph: baseline equations win name clashes.
+    all_equations = tuple(engine.equations) + baseline_equations
     return DocumentationContext(
         model=model,
         parser_tree=parser_tree,
-        variables=collect_variables(model, context, baseline_variables),
+        variables=collect_variables(model, context, baseline_variables, all_equations),
         params=params,
         equations=tuple(engine.equations),
         baseline_equations=baseline_equations,
@@ -206,3 +297,4 @@ def clear_documentation_cache():
     """Release contexts and metadata at command startup and shutdown."""
     get_variable_catalogue.cache_clear()
     get_documentation_context.cache_clear()
+    _github_repo_url.cache_clear()

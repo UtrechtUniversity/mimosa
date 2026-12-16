@@ -111,6 +111,53 @@ def test_missing_metadata_scalar_and_baseline_requirement_are_visible(catalogue)
     assert "Requires a no-policy baseline." in html
 
 
+def test_reference_shows_definition_and_equation_locations(catalogue, monkeypatch):
+    monkeypatch.setattr(
+        variable_docs, "_github_repo_url", lambda: "https://github.com/UtrechtUniversity/mimosa"
+    )
+    monkeypatch.setattr(variable_docs, "__version__", "9.9.9")
+    variable = replace(
+        catalogue[0],
+        definition_file="mimosa/components/damages/coacch.py",
+        definition_line=51,
+        equation_file="mimosa/components/damages/coacch.py",
+        equation_line=82,
+    )
+    html = render_variable_reference((variable,))
+
+    base = "https://github.com/UtrechtUniversity/mimosa/blob/v9.9.9/"
+    link_attrs = ' target="_blank" rel="noopener noreferrer">'
+    assert (
+        f'- Defined in <a href="{base}mimosa/components/damages/coacch.py#L51"{link_attrs}'
+        "<code>mimosa/components/damages/coacch.py:51</code></a>" in html
+    )
+    assert (
+        f'- Equation defined in <a href="{base}mimosa/components/damages/coacch.py#L82"{link_attrs}'
+        "<code>mimosa/components/damages/coacch.py:82</code></a>" in html
+    )
+
+    plain = replace(catalogue[0], context="plain")
+    html = render_variable_reference((plain,))
+    assert "Defined in" not in html
+    assert "Equation defined in" not in html
+
+
+def test_reference_does_not_link_paths_outside_the_repo(catalogue, monkeypatch):
+    monkeypatch.setattr(
+        variable_docs, "_github_repo_url", lambda: "https://github.com/UtrechtUniversity/mimosa"
+    )
+    monkeypatch.setattr(variable_docs, "__version__", "9.9.9")
+    variable = replace(
+        catalogue[0],
+        definition_file="/home/user/custom_constraints.py",
+        definition_line=7,
+    )
+    html = render_variable_reference((variable,))
+
+    assert "- Defined in <code>/home/user/custom_constraints.py:7</code>" in html
+    assert "href" not in html.split("Defined in", 1)[1].split("\n", 1)[0]
+
+
 def test_reference_keeps_variants_and_all_merged_anchors(catalogue):
     html = render_variable_reference(catalogue)
 

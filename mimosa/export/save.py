@@ -11,6 +11,7 @@ import pandas as pd
 
 import mimosa
 from mimosa.common import (
+    PyomoVar,
     get_all_variables,
     get_all_time_dependent_params,
     value,
@@ -26,6 +27,7 @@ def save_output_pyomo(
     hash_suffix=False,
     folder="output",
     runtime=None,
+    iamc=False,
 ):
     # 2. Save the Pyomo variables and data functions
     all_variables = get_all_variables(m) + get_all_time_dependent_params(m)
@@ -38,6 +40,7 @@ def save_output_pyomo(
         hash_suffix,
         folder,
         runtime=runtime,
+        iamc=iamc,
     )
 
 
@@ -50,6 +53,7 @@ def save_output(
     hash_suffix=False,
     folder="output",
     runtime=None,
+    iamc=False,
 ):
     # 1. Create a unique identifier
     if hash_suffix:
@@ -59,9 +63,22 @@ def save_output(
 
     rows = []
     for useful_var in all_variables:
-        var_to_row(rows, m, useful_var.var, useful_var.is_regional, useful_var.unit)
-    add_derived_global_rows(rows, m, all_variables)
-    dataframe = rows_to_dataframe(rows, m)
+        iamc_name = getattr(useful_var, "iamc_name", None) if iamc else None
+        var_to_row(
+            rows,
+            m,
+            useful_var.var,
+            useful_var.is_regional,
+            useful_var.unit,
+            iamc_name=iamc_name,
+            iamc=iamc,
+        )
+    add_derived_global_rows(rows, m, all_variables, iamc=iamc)
+    if iamc:
+        # Sort variables alphabetically by exported name. The sort is stable,
+        # so the original region order is kept within each variable.
+        rows.sort(key=lambda row: row[0])
+    dataframe = rows_to_dataframe(rows, m, iamc=iamc, scenario=filename)
 
     # add_param_columns(df, params, id, experiment)
 
@@ -103,7 +120,7 @@ def save_output(
             pass
 
 
-def var_to_row(rows, m, var, is_regional, unit):
+def var_to_row(rows, m, var, is_regional, unit, iamc_name=None, iamc=False):
     # If var is a list, second element is the name
     if isinstance(var, list):
         name = var[1]
@@ -111,15 +128,22 @@ def var_to_row(rows, m, var, is_regional, unit):
     else:
         name = var.name
 
+    # In IAMC mode, use the IAMC name from the variable definition if present
+    if iamc_name is not None:
+        name = iamc_name
+
+    # In IAMC mode, non-regional series use the World region
+    global_region = "World" if iamc else "Global"
+
     # Check if var is a function or a pyomo variable
     if is_regional:
         for r in m.regions:
             rows.append([name, r, unit] + [value(var[t, r]) for t in m.t])
     else:
-        rows.append([name, "Global", unit] + [value(var[t]) for t in m.t])
+        rows.append([name, global_region, unit] + [value(var[t]) for t in m.t])
 
 
-def add_derived_global_rows(rows, m, all_variables):
+def add_derived_global_rows(rows, m, all_variables, iamc=False):
     r"""
     Add derived regional and missing global series to the exported results.
 
@@ -184,15 +208,187 @@ def add_derived_global_rows(rows, m, all_variables):
     are not added as Pyomo components and therefore cannot be accessed as
     attributes of the model. Global variables that already exist in the model are
     exported normally and are not replaced by this calculation.
+
+    In IAMC mode (`iamc=True`), the derived values are not written as separate
+    `global_*` rows: they are appended to the source variable's rows with
+    region `World` instead, using the source variable's IAMC name if it has one.
     """
-    variables_by_name = {var.name: var for var in all_variables}
-    add_indirect_cost_rows(rows, m, variables_by_name)
-    for output, values in global_aggregations(m, variables_by_name):
-        rows.append([output.name, "Global", output.unit, *values])
+    variables_by_name = {useful_var.name: useful_var for useful_var in all_variables}
+    existing_names = set(variables_by_name)
+
+    add_indirect_cost_rows(rows, m, variables_by_name, iamc=iamc)
+
+    people_dimensionality = quant.unit("people", pyomo=False).dimensionality
+
+    for useful_var in all_variables:
+        source_var = getattr(useful_var.var, "_var", useful_var.var)
+        global_name = f"global_{useful_var.name}"
+
+        if (
+            getattr(source_var, "ctype", None) is not PyomoVar
+            or useful_var.indices != ["t", "regions"]
+            or global_name in existing_names
+        ):
+            continue
+
+        unit_str = str(useful_var.unit) if useful_var.unit is not None else ""
+        unit_dimensionality = (
+            quant.unit(unit_str, pyomo=False).dimensionality if unit_str else None
+        )
+
+        if unit_dimensionality == people_dimensionality:
+            global_values = [
+                sum(value(useful_var.var[t, r]) for r in m.regions) for t in m.t
+            ]
+        elif unit_str == "fraction_of_GDP" and "costs" in useful_var.name:
+            absolute_costs = variables_by_name.get(f"{useful_var.name}_abs")
+            global_values = []
+            for t in m.t:
+                if absolute_costs is not None:
+                    numerator = sum(value(absolute_costs.var[t, r]) for r in m.regions)
+                else:
+                    numerator = sum(
+                        value(useful_var.var[t, r]) * value(m.GDP_gross[t, r])
+                        for r in m.regions
+                    )
+                global_values.append(numerator / value(m.global_GDP_gross[t]))
+        elif unit_str == "fraction_of_gross_damages":
+            adapt_level_suffix = "_adaptation_level"
+            if not useful_var.name.endswith(adapt_level_suffix):
+                continue
+
+            sector_name = useful_var.name[: -len(adapt_level_suffix)]
+            gross_damages = variables_by_name.get(f"{sector_name}_damage_costs_gross")
+            if gross_damages is None:
+                continue
+
+            global_values = []
+            for t in m.t:
+                gross_damages_abs = {
+                    r: value(gross_damages.var[t, r]) * value(m.GDP_gross[t, r])
+                    for r in m.regions
+                }
+                denominator = sum(gross_damages_abs.values())
+                numerator = sum(
+                    value(useful_var.var[t, r]) * gross_damages_abs[r]
+                    for r in m.regions
+                )
+                global_values.append(
+                    np.nan if np.isclose(denominator, 0.0) else numerator / denominator
+                )
+        else:
+            continue
+
+        if iamc:
+            export_name = getattr(useful_var, "iamc_name", None) or useful_var.name
+            rows.append([export_name, "World", useful_var.unit, *global_values])
+        else:
+            rows.append([global_name, "Global", useful_var.unit, *global_values])
 
 
-def rows_to_dataframe(rows, m):
+def add_indirect_cost_rows(rows, m, variables_by_name, iamc=False):
+    """Attribute indirect costs to direct cost categories in exported rows."""
+    required_names = (
+        "indirect_costs",
+        "damage_costs_abs",
+        "mitigation_costs_abs",
+        "baseline_GDP",
+    )
+    if any(name not in variables_by_name for name in required_names):
+        return
+
+    indirect_costs = variables_by_name["indirect_costs"]
+    cost_variables = {
+        "damage": variables_by_name["damage_costs_abs"].var,
+        "mitigation": variables_by_name["mitigation_costs_abs"].var,
+        "adaptation": (
+            variables_by_name["adaptation_costs_abs"].var
+            if "adaptation_costs_abs" in variables_by_name
+            else None
+        ),
+    }
+    baseline_gdp = variables_by_name["baseline_GDP"].var
+    time_steps = list(m.t)
+    ignore_damages = bool(value(getattr(m, "ignore_damages", False)))
+
+    regional_values = {cost_type: {} for cost_type in cost_variables}
+    for region in m.regions:
+        cumulative_costs = {cost_type: 0.0 for cost_type in cost_variables}
+        values = {cost_type: [] for cost_type in cost_variables}
+
+        for position, t in enumerate(time_steps):
+            cumulative_total_costs = sum(cumulative_costs.values())
+            for cost_type in cost_variables:
+                if np.isclose(cumulative_total_costs, 0.0):
+                    attributed_costs = 0.0
+                else:
+                    cost_share = cumulative_costs[cost_type] / cumulative_total_costs
+                    attributed_costs = value(indirect_costs.var[t, region]) * cost_share
+                values[cost_type].append(attributed_costs)
+
+            if position + 1 < len(time_steps):
+                next_t = time_steps[position + 1]
+                interval_length = value(m.period_length[next_t])
+                for cost_type, cost_var in cost_variables.items():
+                    excluded_by_configuration = ignore_damages and cost_type in (
+                        "damage",
+                        "adaptation",
+                    )
+                    direct_costs = (
+                        0.0
+                        if cost_var is None or excluded_by_configuration
+                        else value(cost_var[t, region])
+                    )
+                    cumulative_costs[cost_type] += interval_length * direct_costs
+
+        for cost_type in cost_variables:
+            regional_values[cost_type][region] = values[cost_type]
+            rows.append(
+                [
+                    f"indirect_{cost_type}_costs",
+                    region,
+                    indirect_costs.unit,
+                    *values[cost_type],
+                ]
+            )
+
+    for cost_type in cost_variables:
+        global_values = []
+        for position, t in enumerate(time_steps):
+            numerator = sum(
+                regional_values[cost_type][region][position]
+                * value(baseline_gdp[t, region])
+                for region in m.regions
+            )
+            global_values.append(numerator / value(m.global_baseline_GDP[t]))
+
+        if iamc:
+            rows.append(
+                [
+                    f"indirect_{cost_type}_costs",
+                    "World",
+                    indirect_costs.unit,
+                    *global_values,
+                ]
+            )
+        else:
+            rows.append(
+                [
+                    f"global_indirect_{cost_type}_costs",
+                    "Global",
+                    indirect_costs.unit,
+                    *global_values,
+                ]
+            )
+
+
+def rows_to_dataframe(rows, m, iamc=False, model="MIMOSA", scenario=None):
     years = ["{:g}".format(year) for year in m.year(np.array(m.t))]
+    if iamc:
+        dataframe = pd.DataFrame(rows, columns=["variable", "region", "unit"] + years)
+        dataframe.insert(0, "scenario", scenario)
+        dataframe.insert(0, "model", model)
+        return dataframe
     columns = ["Variable", "Region", "Unit"] + years
     return pd.DataFrame(rows, columns=columns)
 

@@ -8,6 +8,16 @@ import yaml
 from functools import wraps
 from mimosa.common import logger
 
+# Directory that source-location paths are relative to: the parent of the mimosa
+# package, i.e. the repository root in a checkout (site-packages when installed).
+SOURCE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def relative_source(filename: str) -> str:
+    """Return filename relative to the repo root, or absolute if outside it."""
+    relative = os.path.relpath(os.path.abspath(filename), SOURCE_ROOT)
+    return filename if relative.startswith("..") else relative
+
 
 def firstk(dictionary):
     """Returns the first key of a dictionary"""

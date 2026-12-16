@@ -10,6 +10,7 @@ from docs.scripts.generate_dependency_graph import (
     build_graph, write_graph, configuration_example, context_graph,
     render_graph, subset_graph, subset_legend_html, load_subset_variables,
 )
+from docs.scripts.variable_docs import format_location
 from mimosa.common import ConcreteModel, Set, Var, GlobalEquation, add_constraint
 
 
@@ -69,6 +70,34 @@ def test_graph_analysis_supports_cycles_and_previous_time_without_running_model(
     assert graph.edges["a", "a"]["type"] == "prev_time_dependency"
     assert graph.edges["a", "b"]["type"] == "dependency"
     assert graph.edges["b", "a"]["type"] == "dependency"
+
+
+def test_build_graph_records_variable_and_equation_sources():
+    m = ConcreteModel()
+    m.t = Set(initialize=[0, 1])
+    m.a = Var(m.t)
+    m.control = Var(m.t)
+    equation = GlobalEquation(m.a, lambda m, t: m.control[t])
+    add_constraint(m, equation.to_pyomo_constraint(m), equation.name)
+    graph = build_graph(SimpleNamespace(concrete_model=m, equations=[equation]))
+
+    test_file = "tests/unittests/test_dependency_graph.py"
+    node = graph.nodes["a"]
+    assert node["definition_file"] == test_file
+    assert isinstance(node["definition_line"], int)
+    assert node["equation_file"] == test_file
+    assert node["equation_line"] == equation.definition_line
+    # Control variables have no equation, so no equation location either.
+    assert graph.nodes["control"]["equation_file"] is None
+    assert graph.nodes["control"]["equation_line"] is None
+    assert graph.nodes["control"]["definition_file"] == test_file
+
+
+def test_location_formats_file_line_and_tolerates_missing_values():
+    assert format_location("mimosa/components/emissions.py", 191) == "mimosa/components/emissions.py:191"
+    assert format_location("mimosa/components/emissions.py", None) == "mimosa/components/emissions.py"
+    assert format_location(None, 191) is None
+    assert format_location(None, None) is None
 
 
 def test_configuration_example_only_sets_overrides_and_is_executable():
