@@ -148,6 +148,19 @@ def test_source_ref_matches_installed_release_version():
     assert variable_docs._source_ref() == f"v{variable_docs.__version__}"
 
 
+def test_relative_source_normalizes_windows_separators(monkeypatch):
+    from mimosa.common import utils
+
+    # Simulate Windows: ntpath.relpath joins with backslashes and os.sep is "\\".
+    monkeypatch.setattr(utils.os.path, "relpath", lambda path, root: r"tests\unittests\test_x.py")
+    monkeypatch.setattr(utils.os, "sep", "\\")
+    assert utils.relative_source("/repo/mimosa/common/variables.py") == "tests/unittests/test_x.py"
+
+    # Paths outside the repo root still fall back to the original absolute path.
+    monkeypatch.setattr(utils.os.path, "relpath", lambda path, root: r"..\outside\custom.py")
+    assert utils.relative_source("/elsewhere/custom.py") == "/elsewhere/custom.py"
+
+
 @pytest.fixture
 def documentation_model(monkeypatch):
     variable_docs.clear_documentation_cache()
