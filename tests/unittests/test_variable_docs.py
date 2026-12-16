@@ -120,6 +120,34 @@ def test_plain_pyomo_vars_have_no_locations():
     assert variable.equation_line is None
 
 
+def test_github_source_url_links_repo_relative_paths_at_release_tag(monkeypatch):
+    monkeypatch.setattr(
+        variable_docs, "_github_repo_url", lambda: "https://github.com/UtrechtUniversity/mimosa"
+    )
+    monkeypatch.setattr(variable_docs, "__version__", "2.0.0")
+
+    assert variable_docs.github_source_url("mimosa/components/emissions.py", 191) == (
+        "https://github.com/UtrechtUniversity/mimosa/blob/v2.0.0/mimosa/components/emissions.py#L191"
+    )
+    # Without a line there is no anchor.
+    assert variable_docs.github_source_url("mimosa/components/emissions.py", None) == (
+        "https://github.com/UtrechtUniversity/mimosa/blob/v2.0.0/mimosa/components/emissions.py"
+    )
+    # Files outside the repository and missing data are not linked.
+    assert variable_docs.github_source_url("/tmp/custom.py", 3) is None
+    assert variable_docs.github_source_url(None, None) is None
+    # A non-release version has no matching tag: fall back to no link.
+    monkeypatch.setattr(variable_docs, "__version__", "2.1.0.dev3")
+    assert variable_docs.github_source_url("mimosa/components/emissions.py", 191) is None
+    monkeypatch.setattr(variable_docs, "__version__", "2.0.0")
+    monkeypatch.setattr(variable_docs, "_github_repo_url", lambda: None)
+    assert variable_docs.github_source_url("mimosa/components/emissions.py", 191) is None
+
+
+def test_source_ref_matches_installed_release_version():
+    assert variable_docs._source_ref() == f"v{variable_docs.__version__}"
+
+
 @pytest.fixture
 def documentation_model(monkeypatch):
     variable_docs.clear_documentation_cache()

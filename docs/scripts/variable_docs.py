@@ -4,15 +4,18 @@ Named configurations cover selectable modules and variable-declaring options.
 They are documentation examples, not an exhaustive combination of all settings.
 """
 
+import os
+import re
 from copy import deepcopy
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import Optional, Tuple
 
-from mimosa import MIMOSA
+from mimosa import MIMOSA, __version__
 from mimosa.common import ConcreteModel, PyomoVar
 from mimosa.common.config.parseconfig import check_params
 from mimosa.common.pyomo_utils import get_indices, get_unit
+from mimosa.common.utils import SOURCE_ROOT
 from mimosa.components.after_initialisation import avoided_damages
 
 
@@ -78,6 +81,53 @@ def format_location(definition_file: Optional[str], definition_line: Optional[in
     if definition_file is None:
         return None
     return f"{definition_file}:{definition_line}" if definition_line is not None else definition_file
+
+
+def _read_text(path: str) -> Optional[str]:
+    try:
+        with open(path, encoding="utf8") as handle:
+            return handle.read()
+    except OSError:
+        return None
+
+
+@lru_cache(maxsize=1)
+def _github_repo_url() -> Optional[str]:
+    """The repository URL declared in mkdocs.yml, without a trailing slash.
+
+    mkdocs.yml uses Python-specific YAML tags, so the repo_url line is extracted
+    with a regex instead of parsing the whole file.
+    """
+    config_text = _read_text(os.path.join(SOURCE_ROOT, "mkdocs.yml")) or ""
+    match = re.search(r"^repo_url:\s*(\S+)\s*$", config_text, re.MULTILINE)
+    return match.group(1).rstrip("/") if match else None
+
+
+_RELEASE_VERSION = re.compile(r"^\d+\.\d+\.\d+$")
+
+
+def _source_ref() -> Optional[str]:
+    """The release tag matching mimosa.__version__, or None for dev versions."""
+    if _RELEASE_VERSION.match(__version__):
+        return f"v{__version__}"
+    return None
+
+
+def github_source_url(path: Optional[str], line: Optional[int]) -> Optional[str]:
+    """GitHub blob URL for a repo-relative source path at the current release tag.
+
+    Returns None when the location should not be linked: absolute paths (files
+    outside this repository), a missing repo URL, or a non-release version
+    with no matching tag.
+    """
+    if not path or os.path.isabs(path):
+        return None
+    repo_url = _github_repo_url()
+    ref = _source_ref()
+    if repo_url is None or ref is None:
+        return None
+    url = f"{repo_url}/blob/{ref}/{path}"
+    return f"{url}#L{line}" if line is not None else url
 
 
 @dataclass(frozen=True)
@@ -197,3 +247,4 @@ def clear_documentation_cache():
     """Release contexts and metadata at command startup and shutdown."""
     get_variable_catalogue.cache_clear()
     get_documentation_context.cache_clear()
+    _github_repo_url.cache_clear()
