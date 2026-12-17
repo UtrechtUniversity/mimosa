@@ -20,8 +20,8 @@ from mimosa.components import (
     objective,
     sealevelrise,
     welfare,
+    new_component,
 )
-
 
 ########################
 # Build concrete model
@@ -67,6 +67,9 @@ def create_model(
     # Production, consumption and welfare
     constraints.extend(cobbdouglas.get_constraints(m, inputs))
     constraints.extend(welfare.get_constraints(m, inputs))
+
+    # Add new objective
+    constraints.extend(new_component.get_constraints(m, inputs))
 
     # Objective of optimisation
     model_objective, objective_constraints = objective.get_constraints(m, inputs)
