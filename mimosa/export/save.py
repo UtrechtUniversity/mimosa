@@ -27,10 +27,11 @@ def save_output_pyomo(
     folder="output",
     runtime=None,
     iamc=False,
+    return_values=False,
 ):
     # 2. Save the Pyomo variables and data functions
     all_variables = get_all_variables(m) + get_all_time_dependent_params(m)
-    save_output(
+    return save_output(
         all_variables,
         params,
         m,
@@ -40,6 +41,7 @@ def save_output_pyomo(
         folder,
         runtime=runtime,
         iamc=iamc,
+        return_values=return_values,
     )
 
 
@@ -53,6 +55,7 @@ def save_output(
     folder="output",
     runtime=None,
     iamc=False,
+    return_values=False,
 ):
     # 1. Create a unique identifier
     if hash_suffix:
@@ -117,6 +120,9 @@ def save_output(
             files.download(path)
         except ImportError:
             pass
+
+    if return_values:
+        return dataframe
 
 
 def var_to_row(rows, m, var, is_regional, unit, iamc_name=None, iamc=False):
