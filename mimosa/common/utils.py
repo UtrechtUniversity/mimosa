@@ -14,9 +14,15 @@ SOURCE_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__
 
 
 def relative_source(filename: str) -> str:
-    """Return filename relative to the repo root, or absolute if outside it."""
+    """Return filename relative to the repo root, or absolute if outside it.
+
+    Separators are normalized to "/" so the result is stable across platforms
+    and safe to embed in URLs (e.g. GitHub blob links in the documentation).
+    """
     relative = os.path.relpath(os.path.abspath(filename), SOURCE_ROOT)
-    return filename if relative.startswith("..") else relative
+    if relative.startswith(".."):
+        return filename
+    return relative.replace(os.sep, "/")
 
 
 def firstk(dictionary):
