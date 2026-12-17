@@ -355,7 +355,9 @@ class MIMOSA:
 
         return control_values
 
-    def save(self, filename: Optional[str] = None, **kwargs: Any) -> None:
+    def save(
+        self, filename: Optional[str] = None, return_values: bool = False, **kwargs: Any
+    ) -> None:
         """
         Save optimisation results and their configuration.
 
@@ -379,11 +381,12 @@ class MIMOSA:
         """
         self.last_saved_filename = filename
         logger.info("Saving to %s", filename)
-        save_output_pyomo(
+        return save_output_pyomo(
             self._params,
             self.concrete_model,
             filename,
             runtime=self.solve_runtime,
+            return_values=return_values,
             **kwargs,
         )
 
@@ -391,6 +394,7 @@ class MIMOSA:
         self,
         simulation_obj: SimulationObjectModel,
         filename: str,
+        return_values: bool = False,
         **kwargs: Any,
     ) -> None:
         """
@@ -418,13 +422,14 @@ class MIMOSA:
         """
         self.last_saved_simulation_filename = filename
         logger.info("Saving simulation to %s", filename)
-        save_output(
+        return save_output(
             simulation_obj.all_vars_for_export(),
             getattr(simulation_obj, "params", None) or self._params,
             simulation_obj,
             filename,
             scenario_type="simulation",
             runtime=simulation_obj.runtime,
+            return_values=return_values,
             **kwargs,
         )
 
