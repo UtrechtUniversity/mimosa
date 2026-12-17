@@ -21,7 +21,7 @@ from pyomo.environ import (
     SolverManagerFactory,
     Objective,
     Param as PyomoParam,
-    Var,
+    Var as PyomoVar,
     log,
     sqrt,
     tanh,
@@ -35,6 +35,7 @@ from pyomo.environ import (
 from pyomo.opt.base.solvers import OptSolver
 
 from .parameters import Param, SourcedValue
+from .variables import Var
 
 # Pyomo utils
 from .pyomo_utils import (

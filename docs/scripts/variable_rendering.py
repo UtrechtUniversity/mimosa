@@ -7,7 +7,11 @@ from textwrap import indent
 from urllib.parse import quote
 
 from docs.scripts.variable_availability import render_availability_examples
-from docs.scripts.variable_docs import get_documentation_context
+from docs.scripts.variable_docs import (
+    format_location,
+    get_documentation_context,
+    github_source_url,
+)
 from docs.scripts.variable_references import (
     group_variables,
     resolve_variable_reference,
@@ -19,6 +23,20 @@ VARIABLE_MARKER = re.compile(r"(?<![\w:])(?:varref|var)::[\w.]*(?:::[\w.]*)*")
 
 def _description(variable):
     return escape(variable.description or "Description not provided.")
+
+
+def _source_bullet(label, path, line):
+    """A reference bullet for a source location, linked to GitHub when possible."""
+    location = format_location(path, line)
+    if location is None:
+        return None
+    url = github_source_url(path, line)
+    if url is None:
+        return f"- {label} <code>{escape(location)}</code>"
+    return (
+        f'- {label} <a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">'
+        f"<code>{escape(location)}</code></a>"
+    )
 
 
 def _details(variable):
@@ -65,6 +83,14 @@ def render_variable_reference(catalogue, context_params=None):
             f"- Units: <code>{escape(unit)}</code>",
             f"- Dimensions: <code>{escape(dimensions)}</code>",
         ]
+        defined_in = _source_bullet("Defined in", variable.definition_file, variable.definition_line)
+        if defined_in:
+            content.append(defined_in)
+        equation_in = _source_bullet(
+            "Equation defined in", variable.equation_file, variable.equation_line
+        )
+        if equation_in:
+            content.append(equation_in)
         if variable.requires_baseline:
             content.append("- Requires a no-policy baseline.")
         if available_contexts[variable.name] != all_contexts:

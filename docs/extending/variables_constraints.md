@@ -36,6 +36,21 @@ m.regional_by_time = Var(m.t, m.regions)     # One value per time step and regio
 The order of the sets determines the order used when accessing a value. For example,
 `m.regional_by_time[t, r]` matches `Var(m.t, m.regions)`.
 
+The `Var` factory from `mimosa.common` accepts optional IAMC name metadata:
+
+```python
+m.regional_emissions = Var(m.t, m.regions, iamc="Emissions|CO2")
+```
+
+The name is available as `m.regional_emissions.iamc_name`. By default the
+exports keep the Pyomo variable names; pass `iamc=True` when saving (for
+example `model.save("run1", iamc=True)` or `model.save_simulation(sim, "sim", iamc=True)`)
+to export in IAMC format instead: variables that define an IAMC name use it
+in the `variable` column, non-regional series get region `World`, and derived
+`global_*` series are appended to their variable as `World` rows. `Var` returns
+a native Pyomo variable. For component filters and type checks, import
+`PyomoVar` from `mimosa.common`.
+
 !!! warning "Use `m.regions`, not `m.r`, in a variable definition"
 
     There is no standard model set called `m.r`. In later equation functions, `r` is only the

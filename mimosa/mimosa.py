@@ -363,8 +363,12 @@ class MIMOSA:
 
         Args:
             filename: Base filename without an extension.
-            **kwargs: Output options. `folder` selects the output directory and
-                `hash_suffix=True` adds a configuration hash to the filename.
+            **kwargs: Output options. `folder` selects the output directory,
+                `hash_suffix=True` adds a configuration hash to the filename,
+                and `iamc=True` exports in IAMC format: IAMC variable names,
+                region `World` for non-regional series, derived `global_*`
+                series folded into their variable, and `model`/`scenario`
+                columns in the CSV.
 
         Example:
             ```python
@@ -398,8 +402,12 @@ class MIMOSA:
             simulation_obj: Results returned by `run_simulation()` or
                 `run_nopolicy_baseline()`.
             filename: Base filename without an extension.
-            **kwargs: Output options. `folder` selects the output directory and
-                `hash_suffix=True` adds a configuration hash to the filename.
+            **kwargs: Output options. `folder` selects the output directory,
+                `hash_suffix=True` adds a configuration hash to the filename,
+                and `iamc=True` exports in IAMC format: IAMC variable names,
+                region `World` for non-regional series, derived `global_*`
+                series folded into their variable, and `model`/`scenario`
+                columns in the CSV.
 
         Example:
             ```python
