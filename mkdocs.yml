@@ -29,7 +29,7 @@ nav:
       - Doing an ACCREU run: run/accreu.md
       - Doing an effort-sharing run: run/effortsharing.md
       - "Advanced: logging": run/logging.md
-      - Python reference: run/python_reference.md
+      - "Advanced: Python reference": run/python_reference.md
   - MIMOSA Dashboard: "https://dashboard-mimosa.onrender.com/"
   - Extending MIMOSA:
       - Getting started: extending/getting_started.md
@@ -52,9 +52,11 @@ nav:
       - Summer school PRISMA 2025: workshops/summerschool_prisma_2025/main.md
       - STSI:
         - workshops/stsi/index.md
+        - "Solution tutorial cards": workshops/stsi/solution_tutorial_cards.md
         - "Setting up MIMOSA": workshops/stsi/setup.md
         - "Part A: running MIMOSA": workshops/stsi/part_a.md
         - "Part B: extending MIMOSA": workshops/stsi/part_b.md
+        - "Part B: guided example": workshops/stsi/part_b_guided_example.md
 
 repo_url: https://github.com/UtrechtUniversity/mimosa
 site_url: https://utrechtuniversity.github.io/mimosa/

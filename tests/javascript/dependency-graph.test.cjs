@@ -21,6 +21,7 @@ function element(children = {}) {
             contains: name => classes.has(name),
         },
         querySelector: selector => children[selector],
+        querySelectorAll: () => [],
         closest: () => null,
         setAttribute(name, value) { this.attributes[name] = value; },
         removeAttribute(name) { delete this.attributes[name]; },
@@ -51,7 +52,7 @@ async function viewer(reference) {
     const select = element();
     select.add = () => {};
     const output = {};
-    const controls = Object.fromEntries(["focus", "fit", "zoom-in", "zoom-out"].map(
+    const controls = Object.fromEntries(["fit", "zoom-in", "zoom-out"].map(
         action => [`[data-action="${action}"]`, element()]
     ));
     const panel = element({
@@ -296,7 +297,9 @@ test("context changes replace the graph, preserve its settings, and offer valid 
         };
     };
     const download = {};
-    const controller = await context.createDependencyGraphController(graphPanel(), {}, null, download);
+    const derivedId = "variable-accreu_sectoral--global_damage_costs";
+    const reference = { getElementById: id => id === derivedId ? { id, dataset: { exportDerived: "" } } : null };
+    const controller = await context.createDependencyGraphController(graphPanel(), reference, null, download);
     await controller.open("accreu_sectoral", "sectoral");
     await controller.open("accreu_sectoral", "shared");
     assert.deepEqual(initialized, ["accreu_sectoral"]);
@@ -316,6 +319,11 @@ test("context changes replace the graph, preserve its settings, and offer valid 
     await new Promise(setImmediate);
     assert.deepEqual(initialized, ["accreu_sectoral", "coacch", "accreu_sectoral"]);
     assert.equal(focused.at(-1), "sectoral");
+    const redirects = [];
+    context.location.hash = "#var__accreu_sectoral::global_damage_costs";
+    context.location.replace = url => redirects.push(url);
+    await controller.open("accreu_sectoral", "global_damage_costs");
+    assert.deepEqual(redirects, [`https://example.org/variables/#${derivedId}`]);
     await controller.open("unknown", "shared");
     assert.match(panels.at(-1).querySelector(".dependency-graph-viewport").textContent, /no documented graph/);
 });
@@ -368,6 +376,7 @@ for (const prefix of ["", "/mimosa"]) {
             const click = Object.assign(new Event("click", { cancelable: true }), { button: 0 });
             Object.defineProperty(click, "target", { value: {
                 closest(selector) {
+                    if (selector === 'button[data-action="fullscreen"]') return null;
                     assert.equal(selector, 'a[href*="#var__"]');
                     return link;
                 },
@@ -392,6 +401,160 @@ for (const prefix of ["", "/mimosa"]) {
         assert.equal(opens, 3);
     });
 }
+
+test("a page graph subset loads the filtered graph, legend and variables", async () => {
+    const panels = [];
+    function graphPanel() {
+        const panel = element({
+            ".dependency-graph-configuration": element(),
+            ".dependency-graph-legend": element(),
+            ".dependency-graph-message": element(),
+            ".dependency-graph-viewport": element(),
+        });
+        panel.dataset.graphSubset = "stsi_variable_subset";
+        panel.cloneNode = graphPanel;
+        panel.replaceWith = next => { panel.isConnected = false; panels.push(next); };
+        return panel;
+    }
+    const manifest = { default_context: "coacch", contexts: {
+        coacch: {
+            label: "damage module: COACCH", configuration_html: "<pre>full</pre>",
+            source: "coacch.svg", variables: ["shared", "full_only"],
+            subsets: { stsi_variable_subset: {
+                label: "damage module: COACCH - STSI tutorial variables",
+                configuration_html: "<pre>full</pre>",
+                legend_html: '<span class="dependency-set-key dependency-set-1">Card set 1</span>',
+                source: "coacch--stsi_variable_subset.svg", variables: ["shared"],
+            } },
+        },
+    } };
+    const initialized = [];
+    const focused = [];
+    const context = {
+        URL, console,
+        document$: { subscribe() {} },
+        location: { href: "https://example.org/workshops/stsi/solution_tutorial_cards/" },
+        history: { replaceState(state, title, url) { context.location.href = String(url); } },
+        document: {
+            currentScript: { src: "https://example.org/assets/dependency-graph.js" },
+            createElement() {
+                const node = element();
+                node.add = option => { node.value ||= option.value; };
+                return node;
+            },
+        },
+        Option: class { constructor(label, value) { this.value = value; } },
+        fetch: async () => ({ ok: true, json: async () => manifest }),
+    };
+    vm.createContext(context);
+    vm.runInContext(source, context);
+    context.initializeDependencyGraph = async panel => {
+        initialized.push(panel.dataset.variableContext);
+        return { focusVariable: name => focused.push(name), destroy() {} };
+    };
+    const download = {};
+    const reference = { getElementById: () => null };
+    const controller = await context.createDependencyGraphController(graphPanel(), reference, null, download);
+    await controller.open("coacch", "shared");
+    assert.equal(download.href, "https://example.org/assets/dependency-graphs/coacch--stsi_variable_subset.svg");
+    const panel = panels.at(-1);
+    assert.equal(panel.dataset.variableContext, "coacch");
+    assert.equal(panel.dataset.graphSubset, "stsi_variable_subset");
+    assert.equal(panel.querySelector(".dependency-graph-legend").innerHTML, manifest.contexts.coacch.subsets.stsi_variable_subset.legend_html);
+    assert.equal(panel.querySelector(".dependency-graph-message").hidden, true);
+    assert.deepEqual(focused, ["shared"]);
+    assert.match(context.location.href, /graph_variable=shared/);
+
+    // Variables outside the subset are reported as unavailable in the subset.
+    await controller.open("coacch", "full_only");
+    assert.equal(panels.at(-1).querySelector(".dependency-graph-message").hidden, false);
+    assert.equal(initialized.length, 1);
+});
+
+test("an embedded graph reuses local variable cards or fetches the reference page", async () => {
+    for (const localCards of [true, false]) {
+        let onPage;
+        const requests = [];
+        const selections = [];
+        const graphPanel = { dataset: { variableContext: "accreu_sectoral_solver_adapt", graphSubset: "stsi_variable_subset" }, cloneNode() { return this; } };
+        const referencePage = { parsed: true, dataset: {}, querySelector: () => referencePage, cloneNode: () => referencePage };
+        const content = element();
+        const dialog = element({ button: element(), p: { replaceWith() {} } });
+        dialog.showModal = () => { dialog.open = true; };
+        const context = {
+            URL, URLSearchParams, console,
+            location: { href: "https://example.org/mimosa/workshops/stsi/solution_tutorial_cards/", hash: "", search: "" },
+            window: new EventTarget(),
+            document$: { subscribe(callback) { onPage = callback; } },
+            document: {
+                currentScript: { src: "https://example.org/mimosa/assets/dependency-graph.js" },
+                querySelector: selector => {
+                    if (selector === "#dependency-graph-viewer") return graphPanel;
+                    if (selector === ".admonition.variable" && localCards) return {};
+                    if (selector === ".md-content") return content;
+                    if (selector === "[data-documentation-context]") {
+                        return { dataset: { documentationContext: "accreu_sectoral_solver_adapt" } };
+                    }
+                    return null;
+                },
+                createElement: () => dialog,
+                body: { append() {} },
+            },
+            fetch: async url => {
+                requests.push(String(url));
+                return { ok: true, text: async () => "reference page", json: async () => ({}) };
+            },
+            DOMParser: class { parseFromString() { return referencePage; } },
+        };
+        vm.createContext(context);
+        vm.runInContext(source, context);
+        const controllers = [];
+        context.createDependencyGraphController = async (panel, reference, dialog) => {
+            controllers.push({ panel, reference, dialog });
+            return { open: (configuration, name) => selections.push([configuration, name]) };
+        };
+        context.initializeReferenceLinkTooltips = () => ({ destroy() {} });
+        onPage();
+        await new Promise(setImmediate);
+        await new Promise(setImmediate);
+        assert.equal(controllers.length, 1);
+        assert.equal(controllers[0].panel, graphPanel);
+        assert.equal(controllers[0].dialog, null);
+        assert.equal(controllers[0].reference === (localCards ? context.document : referencePage), true);
+        assert.deepEqual(requests, localCards ? [] : ["https://example.org/mimosa/variables/"]);
+        assert.deepEqual(selections, [["accreu_sectoral_solver_adapt", null]]);
+
+        // The fullscreen button opens the modal with the panel's context and selection.
+        context.location.search = "?graph_variable=shared";
+        const button = { closest: selector => selector === "#dependency-graph-viewer" ? graphPanel : null };
+        const click = Object.assign(new Event("click", { cancelable: true }), { button: 0 });
+        Object.defineProperty(click, "target", { value: {
+            closest: selector => selector === 'button[data-action="fullscreen"]' ? button : null,
+        } });
+        content.dispatchEvent(click);
+        await new Promise(setImmediate);
+        await new Promise(setImmediate);
+        await new Promise(setImmediate);
+        assert.equal(click.defaultPrevented, true);
+        assert.deepEqual(selections.at(-1), ["accreu_sectoral_solver_adapt", "shared"]);
+        assert.equal(controllers.at(-1).dialog, dialog);
+        // The dialog's graph keeps the page panel's variable subset.
+        assert.equal(controllers.at(-1).panel.dataset.graphSubset, "stsi_variable_subset");
+
+        // A plain variable link reopens the dialog without the subset.
+        const link = { hash: "#var__accreu_sectoral_solver_adapt::shared" };
+        const linkClick = Object.assign(new Event("click", { cancelable: true }), { button: 0 });
+        Object.defineProperty(linkClick, "target", { value: {
+            closest: selector => selector === 'a[href*="#var__"]' ? link : null,
+        } });
+        content.dispatchEvent(linkClick);
+        await new Promise(setImmediate);
+        await new Promise(setImmediate);
+        await new Promise(setImmediate);
+        assert.deepEqual(selections.at(-1), ["accreu_sectoral_solver_adapt", "shared"]);
+        assert.equal(controllers.at(-1).panel.dataset.graphSubset, undefined);
+    }
+});
 
 function documentationTooltips({ waitForReference, localReference = false, localParameters = false, sitePrefix = "/mimosa" } = {}) {
     const content = element();
@@ -436,7 +599,7 @@ function documentationTooltips({ waitForReference, localReference = false, local
         DOMParser: class { parseFromString() { parsed++; return reference; } },
     };
     content.querySelector = selector =>
-        (selector === "#dependency-graph-viewer" && localReference) ||
+        (selector === ".admonition.variable" && localReference) ||
         (selector === ".param_anchor" && localParameters) ? {} : null;
     vm.createContext(context);
     vm.runInContext(source, context);
@@ -472,6 +635,14 @@ function documentationTooltips({ waitForReference, localReference = false, local
         },
     };
 }
+
+test("native export-card links show their context-specific card on hover", async () => {
+    const page = documentationTooltips();
+    page.event("pointerover", page.link("#variable-accreu_sectoral--global_damage_costs"));
+    await page.tick(250);
+    assert.deepEqual(page.requestedEntries, ["variable-accreu_sectoral--global_damage_costs"]);
+    assert.equal(page.tooltip.hidden, false);
+});
 
 test("late equation links inherit context, respect overrides, and share cached reference HTML", async () => {
     const page = documentationTooltips();

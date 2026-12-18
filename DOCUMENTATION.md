@@ -124,8 +124,10 @@ and component-docstring edits can use the normal live rebuilds.
 
 Models are constructed with `prerun=False`; no simulations or solves
 are performed. Avoided-damage variables are declared separately and marked as
-requiring a baseline, without attaching or evaluating their equations. Parameters
-and series created only during export are excluded from the catalogue.
+requiring a baseline, without attaching or evaluating their equations. The catalogue
+adds the series described by `mimosa/export/derived_outputs.py`,
+which also supplies the CSV writer. Documentation reads the descriptions without
+evaluating the numeric series. Parameters retain their own reference.
 
 ## Variable reference resolution
 
@@ -166,7 +168,7 @@ Use `var::damage_costs` for a linked name, description, units and dimensions, or
 `var::coacch::damage_costs` overrides the page default. These markers also work in
 component docstrings rendered on that page. Markers in inline code, code blocks,
 existing links, HTML attributes, comments, scripts and styles remain literal.
-Both forms generate graph links such as `#var__damage_costs`. An explicit context is preserved in the link, for example
+For model variables, both forms generate graph links such as `#var__damage_costs`. An explicit context is preserved in the link, for example
 `#var__coacch::damage_costs`. Otherwise, the graph uses the page context,
 defaulting to `coacch` when none is supplied.
 
@@ -184,6 +186,9 @@ The reference shows availability only for variable names absent from at least on
 documented configuration. It shows public configuration requirements as assignments
 to `params`, rather than internal context names. Variables present everywhere omit
 availability details, even when their descriptions differ between configurations.
+Export-derived cards show the calculation and link to documented inputs. When
+the calculation differs by configuration, each card identifies where it applies.
+Both marker forms link directly to these cards and support hover previews.
 All anchors are retained.
 
 `variable_availability.py` finds the shortest combination of module choices and
@@ -253,6 +258,37 @@ Unavailable variables offer configurations that contain them.
 Node hover cards clone the matching variable-reference admonition, using the
 graph panel's `data-variable-context` to choose the metadata variant. They reuse
 the reference page already loaded for the modal, including availability examples.
+
+Any page can embed the graph directly instead of opening it in a dialog, by
+placing the `{dependency_graph::viewer}` marker in its Markdown. The panel is
+rendered with the page's `variable_context` frontmatter as its
+`data-variable-context`, so the embedded graph opens in that configuration,
+for example `accreu_sectoral_solver_adapt` on a workshop page. On pages without
+the variable admonitions (only `variables.md` has them), node cards and
+variable-link hover cards are resolved from the fetched variable reference
+page, exactly as in the modal.
+
+A page can also restrict its embedded graph to a subset of the configuration's
+variables by setting the `graph_subset` frontmatter value, for example
+`graph_subset: stsi_variable_subset`. Subsets are declared in `GRAPH_SUBSETS` in
+[`docs/scripts/generate_dependency_graph.py`](docs/scripts/generate_dependency_graph.py);
+each names its context and a Python file mapping variable names to card set
+numbers (see `docs/workshops/stsi/list_variables_stsi.py`). The subset graph is
+generated automatically from the full dependency analysis: dependencies that run
+through a removed variable are drawn directly between the remaining ones, so
+a -> b -> c with only a and c kept shows a -> c. A shortcut is only kept when it
+shortens the connection, i.e. when the path through removed nodes is shorter than
+any path using the remaining nodes; this avoids spurious direct edges that a kept
+path already shows (for example `GDP_net -> mitigation_costs` via the baseline
+chain). Nodes are coloured by card set
+through the `set-N` SVG class; the palette is defined once as the `--set-N`
+custom properties in `docs/assets/extra.css`, which also style the legend.
+
+The panel toolbar's fullscreen button (`data-action="fullscreen"`) opens the same
+dialog as a variable link, keeping the panel's context and variable subset (so on
+a subset page the dialog shows the subset graph, not the full one) and the current
+node selected. Plain variable links open the dialog without the subset. The button
+is hidden inside the dialog itself.
 
 Activate the `accreu` Conda environment, then run:
 

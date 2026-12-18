@@ -7,12 +7,11 @@ const vm = require("node:vm");
 const source = readFileSync(`${__dirname}/../../docs/assets/plotly-resize.js`, "utf8");
 
 function page(plots) {
-    let change;
+    const listeners = new Map();
     const resized = [];
     const context = {
-        document: { addEventListener(type, handler) {
-            assert.equal(type, "change");
-            change = handler;
+        document: { addEventListener(type, handler, options) {
+            listeners.set(type, { handler, capture: options === true || options?.capture === true });
         } },
         requestAnimationFrame() { assert.fail("Tab sizing must finish before the next paint"); },
         window: { Plotly: { relayout(plot, update) {
@@ -25,12 +24,21 @@ function page(plots) {
     return {
         context, resized,
         change(isTab = true) {
-            change({ target: {
+            listeners.get("change").handler({ target: {
                 matches: selector => {
                     assert.equal(selector, '.tabbed-set > input[type="radio"]');
                     return isTab;
                 },
                 parentElement: { querySelectorAll: () => plots },
+            } });
+        },
+        toggle(open) {
+            const listener = listeners.get("toggle");
+            assert.ok(listener.capture, "A document listener must capture non-bubbling toggle events");
+            listener.handler({ target: {
+                open,
+                matches: selector => selector === "details",
+                querySelectorAll: () => plots,
             } });
         },
     };
@@ -53,13 +61,23 @@ test("a tab switch sizes plots immediately and skips hidden or unloaded plots", 
 });
 
 test("other form changes do not resize plots", () => {
-    const current = page([]);
+    const current = page([{ _fullLayout: {}, clientWidth: 300, clientHeight: 250 }]);
     current.change(false);
     assert.deepEqual(current.resized, []);
 });
 
+test("opening a details section resizes its visible plot once and closing it skips resizing", () => {
+    const visible = { _fullLayout: {}, clientWidth: 300, clientHeight: 250 };
+    const current = page([visible]);
+
+    current.toggle(true);
+    assert.deepEqual(current.resized, [visible]);
+    current.toggle(false);
+    assert.deepEqual(current.resized, [visible]);
+});
+
 test("tabs remain usable when Plotly has not loaded", () => {
-    const current = page([]);
+    const current = page([{ _fullLayout: {}, clientWidth: 300, clientHeight: 250 }]);
     delete current.context.window.Plotly;
     assert.doesNotThrow(() => current.change());
 });

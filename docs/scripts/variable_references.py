@@ -28,10 +28,14 @@ class VariableEntry:
         )
 
 
-def group_variables(catalogue: Tuple[VariableMetadata, ...]) -> Tuple[VariableEntry, ...]:
+def group_variables(
+    catalogue: Tuple[VariableMetadata, ...],
+) -> Tuple[VariableEntry, ...]:
     """Merge identical metadata while preserving differing variants and contexts."""
     groups = {}
-    for variable in sorted(catalogue, key=lambda variable: (variable.name, variable.context)):
+    for variable in sorted(
+        catalogue, key=lambda variable: (variable.name, variable.context)
+    ):
         signature = (
             variable.name,
             variable.description,
@@ -43,6 +47,7 @@ def group_variables(catalogue: Tuple[VariableMetadata, ...]) -> Tuple[VariableEn
             variable.definition_line,
             variable.equation_file,
             variable.equation_line,
+            variable.export_calculation,
         )
         groups.setdefault(signature, []).append(variable)
 
@@ -82,10 +87,16 @@ def resolve_variable_reference(
     if catalogue is None:
         catalogue = get_variable_catalogue()
     contexts = {variable.context for variable in catalogue}
-    if context is not None and (not isinstance(context, str) or context not in contexts):
-        raise ValueError(f"{location}Unknown variable context {context!r} in {marker!r}")
+    if context is not None and (
+        not isinstance(context, str) or context not in contexts
+    ):
+        raise ValueError(
+            f"{location}Unknown variable context {context!r} in {marker!r}"
+        )
 
-    entries = [entry for entry in group_variables(catalogue) if entry.metadata.name == name]
+    entries = [
+        entry for entry in group_variables(catalogue) if entry.metadata.name == name
+    ]
     if not entries:
         raise ValueError(f"{location}Unknown variable {name!r} in {marker!r}")
     available = ", ".join(
@@ -115,7 +126,9 @@ def variable_reference_url(
     if current_page_url == reference_page_url:
         return f"#{anchor}"
     directory = (
-        current_page_url if current_page_url.endswith("/") else posixpath.dirname(current_page_url)
+        current_page_url
+        if current_page_url.endswith("/")
+        else posixpath.dirname(current_page_url)
     )
     relative_url = posixpath.relpath(reference_page_url, start=directory or ".")
     if reference_page_url.endswith("/"):

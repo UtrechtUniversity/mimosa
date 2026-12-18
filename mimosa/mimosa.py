@@ -365,6 +365,7 @@ class MIMOSA:
 
         Args:
             filename: Base filename without an extension.
+            return_values: If `True`, return the saved values as a Pandas dataframe.
             **kwargs: Output options. `folder` selects the output directory,
                 `hash_suffix=True` adds a configuration hash to the filename,
                 and `iamc=True` exports in IAMC format: IAMC variable names,
@@ -406,6 +407,7 @@ class MIMOSA:
             simulation_obj: Results returned by `run_simulation()` or
                 `run_nopolicy_baseline()`.
             filename: Base filename without an extension.
+            return_values: If `True`, return the saved values as a Pandas dataframe.
             **kwargs: Output options. `folder` selects the output directory,
                 `hash_suffix=True` adds a configuration hash to the filename,
                 and `iamc=True` exports in IAMC format: IAMC variable names,

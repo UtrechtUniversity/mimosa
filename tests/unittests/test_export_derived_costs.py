@@ -1,7 +1,10 @@
 import numpy as np
+import pandas as pd
 import pytest
 from pyomo.environ import ConcreteModel, Param, Set, Var
 
+from docs.scripts.variable_docs import collect_export_variables, get_documentation_context
+from mimosa import MIMOSA
 from mimosa.common import get_all_time_dependent_params, get_all_variables, quant
 from mimosa.core.simulation import SimulationObjectModel
 from mimosa.export.save import add_derived_global_rows
@@ -360,3 +363,34 @@ def test_missing_adaptation_costs_are_treated_as_zero(simulation):
     assert rows_by_name_and_region[("global_indirect_adaptation_costs", "Global")][
         3:
     ] == [0, 0, 0]
+
+
+@pytest.mark.parametrize("name", ["coacch", "accreu_sectoral"])
+def test_documented_derived_outputs_match_saved_results(tmp_path, name):
+    context = get_documentation_context(name)
+    documented = {
+        var.name: (var.unit, var.dimensions)
+        for var in collect_export_variables(context.model, name)
+    }
+    assert "global_market_and_non_market_damage_costs" in documented
+
+    engine = MIMOSA(context.params, prerun=False)
+    engine.run_nopolicy_baseline()
+    simulation = engine.run_simulation(mitigation_level=0.5)
+    engine.save_simulation(simulation, name, folder=str(tmp_path))
+    rows = pd.read_csv(tmp_path / f"{name}.csv")
+    derived = rows[~rows.Variable.isin(simulation.all_vars)]
+
+    assert not derived.duplicated(["Variable", "Region"]).any()
+    assert set(derived.Variable) == set(documented)
+    for variable, group in derived.groupby("Variable"):
+        unit, dimensions = documented[variable]
+        # Pint (simulator) and Pyomo (catalogue) format compound units differently.
+        assert set(group.Unit.str.replace(" ", "", regex=False)) == {
+            unit.replace(" ", "")
+        }
+        if set(group.Region) == {"Global"}:
+            assert dimensions == ("t",)
+        else:
+            assert dimensions == ("t", "regions")
+            assert set(group.Region) == set(simulation.regions)
