@@ -208,7 +208,7 @@ class MIMOSA:
 
     @utils.timer("Model solve", True, store_as="solve_runtime")
     def solve(
-        self, verbose: bool = True, use_neos: bool = False, **kwargs: Any
+        self, verbose: bool = False, use_neos: bool = False, **kwargs: Any
     ) -> None:
         """
         Optimise the Pyomo model locally with IPOPT or remotely through NEOS.
