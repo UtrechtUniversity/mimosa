@@ -12,6 +12,7 @@ AD-RICE/*
 extra_scripts/*
 /Future changes/
 *.ipynb
+!Run_and_install_MIMOSA.ipynb
 *.html
 None
 
