@@ -12,11 +12,17 @@ from functools import lru_cache
 from typing import Optional, Tuple
 
 from mimosa import MIMOSA, __version__
-from mimosa.common import ConcreteModel, PyomoVar
+from mimosa.common import (
+    ConcreteModel,
+    UsefulVar,
+    PyomoVar,
+    get_all_time_dependent_params,
+)
 from mimosa.common.config.parseconfig import check_params
 from mimosa.common.pyomo_utils import get_indices, get_unit
 from mimosa.common.utils import SOURCE_ROOT
 from mimosa.components.after_initialisation import avoided_damages
+from mimosa.export.derived_outputs import global_aggregations, indirect_cost_outputs
 
 
 def _damage_config(module, **options):
@@ -50,6 +56,17 @@ DOCUMENTATION_CONFIGS = {
     "accreu_sectoral": _damage_config(
         "ACCREU", accreu={"adaptation": "sectoral", "monetise_mortality": True}
     ),
+    "accreu_sectoral_solver_adapt": {
+        **_damage_config(
+            "ACCREU",
+            accreu={
+                "adaptation": "sectoral",
+                "monetise_mortality": True,
+                "adaptation_determination": "solver_control",
+            },
+        ),
+        "emissions": {"baseline carbon intensity": False},
+    },
     "accreu_sectoral_no_mortality_monetisation": _damage_config(
         "ACCREU", accreu={"adaptation": "sectoral", "monetise_mortality": False}
     ),
@@ -76,11 +93,17 @@ DOCUMENTATION_CONFIGS = {
 }
 
 
-def format_location(definition_file: Optional[str], definition_line: Optional[int]) -> Optional[str]:
+def format_location(
+    definition_file: Optional[str], definition_line: Optional[int]
+) -> Optional[str]:
     """Format a captured source location as file:line, or None if unknown."""
     if definition_file is None:
         return None
-    return f"{definition_file}:{definition_line}" if definition_line is not None else definition_file
+    return (
+        f"{definition_file}:{definition_line}"
+        if definition_line is not None
+        else definition_file
+    )
 
 
 def _read_text(path: str) -> Optional[str]:
@@ -132,7 +155,7 @@ def github_source_url(path: Optional[str], line: Optional[int]) -> Optional[str]
 
 @dataclass(frozen=True)
 class VariableMetadata:
-    """Declaration metadata, with no model references or variable values."""
+    """Reference card metadata, with no model references or variable values."""
 
     name: str
     description: Optional[str]
@@ -145,6 +168,7 @@ class VariableMetadata:
     definition_line: Optional[int] = None
     equation_file: Optional[str] = None
     equation_line: Optional[int] = None
+    export_calculation: str = ""
 
 
 def collect_variables(
@@ -233,14 +257,40 @@ def get_documentation_context(context: str = "default") -> DocumentationContext:
     )
 
 
+def collect_export_variables(model, context):
+    """Describe the exporter's additional rows without consuming their values."""
+    variables = {
+        var.name: UsefulVar(model, var)
+        for var in model.component_objects(PyomoVar)
+        if not var.name.startswith("_") and "t" in get_indices(var)
+    }
+    variables.update((p.name, p) for p in get_all_time_dependent_params(model))
+    outputs = [output for output, _ in global_aggregations(model, variables)]
+    for regional, worldwide in indirect_cost_outputs(variables).values():
+        outputs.extend((regional, worldwide))
+    return tuple(
+        VariableMetadata(
+            name=output.name,
+            description=output.description,
+            unit=str(output.unit),
+            dimensions=output.dimensions,
+            context=context,
+            has_declared_units=output.unit is not None,
+            export_calculation=output.calculation,
+        )
+        for output in outputs
+    )
+
+
 @lru_cache(maxsize=1)
 def get_variable_catalogue() -> Tuple[VariableMetadata, ...]:
-    """Collect the configured contexts, preserving entries with the same name."""
-    return tuple(
-        variable
-        for context in DOCUMENTATION_CONFIGS
-        for variable in get_documentation_context(context).variables
-    )
+    """Collect model variables and export-derived series in each configuration."""
+    catalogue = []
+    for name in DOCUMENTATION_CONFIGS:
+        context = get_documentation_context(name)
+        catalogue.extend(context.variables)
+        catalogue.extend(collect_export_variables(context.model, name))
+    return tuple(catalogue)
 
 
 def clear_documentation_cache():
