@@ -5,6 +5,8 @@ existing run scripts or model extensions.
 
 ## Latest release
 
+- [MIMOSA 2.1.0](2.1.0.md) — IAMC-formatted CSV export, avoided market and non-market damages,
+  and returning saved output as a dataframe.
 - [MIMOSA 2.0.0](2.0.0.md) — ACCREU damages and adaptation, direct concrete-model
   construction and updated parameter initialization for model extensions.
 - [MIMOSA 1.4.0](1.4.0.md) — variable model-period lengths, derived global cost output, runtime
