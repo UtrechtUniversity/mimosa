@@ -4,11 +4,19 @@ variable_context: accreu_sectoral
 
 # Part B: extending MIMOSA
 
-For the second part of the assignment, you will extend MIMOSA. Choose a topic you find
-interesting, and that is missing in MIMOSA, or that you want to change/improve in the
+For the second part of the assignment, you will design an extension to MIMOSA and, optionally, implement it. Choose a topic you find
+interesting, and that is missing in MIMOSA, or that you would want to change/improve in the
 current version of MIMOSA. Below are some ideas to get you started. You can also come
 up with your own idea.
 
+There are two ways to complete Part B:
+
+| Option | What you do | Grade |
+| --- | --- | --- |
+| Design only (default) | Steps 1-6, 8 and 9 below: literature review, research question, causal loop diagram, exact design of your extension, and report | Full marks for Part B |
+| Design + implement | Everything in the design-only option, plus step 7: implement your extension in MIMOSA and run scenarios | Part B grade plus bonus points |
+
+You can decide at any point, even after starting the implementation, to hand in only the design; you then simply forgo the bonus points.
 
 ## Steps for this assignment
 
@@ -17,7 +25,7 @@ up with your own idea.
 3. Formulate a research question that you want to answer with your extension. This should be a question that is relevant for climate change and/or climate policy, and that can be answered with MIMOSA. [Tips for formulating a research question](./research_questions.pdf)       
 4. Using the literature review from step 2, define a simple relationship for your new variable. Make an overview of which data you need, where to get it, and how to include it in MIMOSA.
 5. In the MIMOSA causal loop diagram you made last week, identify where your new component fits in the model. Which variables will you add, how do they depend on existing variables, and which existing variables will depend on your new variable? Keep the extension as simple as possible, but not too simple.
-6. Implement your new component in MIMOSA, following the steps in the guided exercise. You should at least add one or several variables and define their relationship to existing variables. 
+6. Specify your extension exactly (required for everyone): list each new variable and whether it is time- and/or region-dependent, and write the exact equations that link the new variables to each other and to the existing MIMOSA variables (use the names of the existing variables).
 
     <div class="grid cards" markdown>
 
@@ -39,20 +47,37 @@ up with your own idea.
 
     </div>
 
-7. Run MIMOSA with at least two distinct scenarios (for example, a no-policy run and a CBA run or a carbon budget run), in a way that 
+7. (Optional, bonus points) Implement your extension in MIMOSA, following the steps in the guided exercise. The minimum is one new variable and one equation; an output-only variable (see "Easier" above) is an acceptable minimal implementation. Then run MIMOSA with at least two distinct scenarios (for example, a no-policy run and a CBA run or a carbon budget run), in a way that
     illustrates how your variable(s) change for different assumptions.
 
     ??? info "Having trouble implementing your proposed changes in MIMOSA?"
 
-        If you find it is too difficult to implement your variables and equations in MIMOSA, it is also possible to calculate your variables
+        If you find it is too difficult to implement your variables and equations in MIMOSA, you can stay on the design-only option and calculate your variables
         ex-post, using only the MIMOSA output. You can do this in Python, Excel, or other software of your choice. In this case, make sure
-        to first run at least two distinct scenarios, and calculate your extended variables for both scenarios. The downside is that your
+        to run at least two distinct scenarios, and calculate your extended variables for both scenarios. The downside is that your
         extension can then, by definition, not affect the dynamics of MIMOSA.
 
-        Keep in mind that the preferred method is still direct implementation in MIMOSA, which likely leads to a higher grade. 
+        Only direct implementation in MIMOSA earns the bonus points of the design + implement option.
 
-8. Report your findings in a short report, including the relevant part of your causal loop diagram, the literature
-    review, and the results of your new component for the different scenarios of step 5. Your report should also contain the exact equations you implemented/changed in MIMOSA.
+8. If you did not implement your extension (design-only option), describe the same two or more scenarios you would run, which MIMOSA output variables you would inspect, and the expected direction and rough magnitude of change of your new variables, justified directly from the equations of step 6.
+
+9. Report your findings in a short report, including the relevant part of your causal loop diagram, the literature
+    review, and the results of your new component for the scenarios of step 7 (design + implement) or the expected results of step 8 (design only). Your report should also contain the exact equations of your extension.
+
+What to hand in?
+
+*Everyone (design only):*
+
+* Extended causal loop diagram
+* Name of new variables, and whether they are time and/or region dependent
+* The exact equations that link the variables to each other and the rest of the original MIMOSA model
+* Overview of the data you need, where to get it, and how to include it in MIMOSA
+* Short report: literature review, research question, expected results for your chosen scenarios, and the exact equations of your extension
+
+*Additionally, for the bonus points (design + implement only):*
+
+* Your implementation (code and configuration changes)
+* The actual results of your new component for at least two scenarios
 
 
 
@@ -142,4 +167,4 @@ own idea, as long as it is not already included in MIMOSA.
     or it should change existing variables themselves. 
 
 
-[:octicons-arrow-right-24: Follow the guided example on how to extend MIMOSA](part_b_guided_example.md){.md-button}
+[:octicons-arrow-right-24: Optional: guided example for the implementation (bonus points)](part_b_guided_example.md){.md-button}
