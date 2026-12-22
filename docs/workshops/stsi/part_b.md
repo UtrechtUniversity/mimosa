@@ -52,12 +52,12 @@ You can decide at any point, even after starting the implementation, to hand in 
 
     ??? info "Having trouble implementing your proposed changes in MIMOSA?"
 
-        If you find it is too difficult to implement your variables and equations in MIMOSA, you can stay on the design-only option and calculate your variables
+        If you find it is too difficult to implement your variables and equations in MIMOSA, you can instead calculate your variables
         ex-post, using only the MIMOSA output. You can do this in Python, Excel, or other software of your choice. In this case, make sure
         to run at least two distinct scenarios, and calculate your extended variables for both scenarios. The downside is that your
         extension can then, by definition, not affect the dynamics of MIMOSA.
 
-        Only direct implementation in MIMOSA earns the bonus points of the design + implement option.
+        Ex-post calculation also earns bonus points.
 
 8. If you did not implement your extension (design-only option), describe the same two or more scenarios you would run, which MIMOSA output variables you would inspect, and the expected direction and rough magnitude of change of your new variables, justified directly from the equations of step 6.
 
